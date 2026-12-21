@@ -115,7 +115,7 @@ function supaStore(){
   return {
     demo: false,
     async init(){
-      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'; s.onload = res; s.onerror = () => rej(new Error('इंटरनेट चेक करें')); document.head.appendChild(s); });
+      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'; s.onload = res; s.onerror = () => rej(new Error('इंटरनेट चेक करें')); document.head.appendChild(s); });
       sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
     },
     async getSettings(){ const { data } = await sb.from('settings').select('data').eq('id', 1).maybeSingle(); return {...DEFAULT_SETTINGS, ...(data?.data || {})}; },

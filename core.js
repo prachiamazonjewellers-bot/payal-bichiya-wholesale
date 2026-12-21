@@ -139,7 +139,7 @@ function supaStore(){
       return { type, path, url: sb.storage.from(B).getPublicUrl(path).data.publicUrl };
     },
     async removeMedia(...paths){ paths = paths.filter(Boolean); if (paths.length) await sb.storage.from(B).remove(paths); },
-    async login(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) throw new Error(email ? 'पासवर्ड गलत है' : 'config.js में ADMIN_EMAIL नहीं भरा है'); },
+    async login(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) { const c = error.code || ''; throw new Error(!email ? 'config.js में ADMIN_EMAIL नहीं भरा है' : c === 'email_not_confirmed' ? 'यूज़र कन्फ़र्म नहीं है: Supabase में Auto Confirm के साथ दोबारा बनाएँ' : c === 'invalid_credentials' ? 'पासवर्ड गलत है, या ' + email + ' नाम का यूज़र Supabase में नहीं है' : 'लॉगिन नहीं हुआ: ' + (error.message || c)); } },
     async logout(){ await sb.auth.signOut(); },
     async isAdmin(){ const { data } = await sb.auth.getSession(); return !!data.session; }
   };

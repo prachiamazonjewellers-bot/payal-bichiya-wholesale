@@ -40,7 +40,7 @@ function drawShopInfo(){
   const info = String(S.info || '').trim(), wa = String(S.whatsapp || '').replace(/\D/g, '');
   const lines = info ? info.split(/\n+/).map(l => `<li>${esc(l)}</li>`).join('') : '';
   $('#shopInfo').hidden = !lines && !wa;
-  $('#shopInfo').innerHTML = `<h2>${esc(S.shopName)}</h2>${lines ? `<ul>${lines}</ul>` : ''}${wa ? `<p class="wa-num">📞 WhatsApp: ${esc(wa.length === 12 && wa.startsWith('91') ? wa.slice(2) : wa)}</p>` : ''}`;
+  $('#shopInfo').innerHTML = `<h2>${ic('store')}${esc(S.shopName)}</h2>${lines ? `<ul>${lines}</ul>` : ''}${wa ? `<p class="wa-num">${ic('phone')}WhatsApp: ${esc(wa.length === 12 && wa.startsWith('91') ? wa.slice(2) : wa)}</p>` : ''}`;
 }
 
 // पुराने लिंक (#p-…) खुलें तो उसी डिज़ाइन तक स्क्रॉल हो जाए
@@ -61,7 +61,7 @@ function route(){
 
 /* sort menu (iOS pull-down) */
 const menu = $('#sortMenu');
-function drawMenu(){ menu.innerHTML = Object.entries(SORTS).map(([k,l]) => `<button role="menuitemradio" aria-checked="${view.sort===k}" data-s="${k}"><span class="tick">${view.sort===k ? '✓' : ''}</span>${l}</button>`).join(''); }
+function drawMenu(){ menu.innerHTML = Object.entries(SORTS).map(([k,l]) => `<button role="menuitemradio" aria-checked="${view.sort===k}" data-s="${k}"><span class="tick">${view.sort===k ? ic('check') : ''}</span>${l}</button>`).join(''); }
 $('#sortBtn').onclick = e => { e.stopPropagation(); drawMenu(); menu.hidden = !menu.hidden; $('#sortBtn').setAttribute('aria-expanded', !menu.hidden); };
 menu.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; view.sort = b.dataset.s; try { localStorage.setItem('shop-sort', view.sort); } catch {} menu.hidden = true; render(); if ($('#fbar').classList.contains('stuck')) scrollTo(0, $('#count').offsetTop + $('#count').offsetHeight); };
 addEventListener('click', () => { menu.hidden = true; });

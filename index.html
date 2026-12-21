@@ -8,20 +8,20 @@
 <meta name="description" content="पायल और बिछिया होलसेल — फ़ोटो और रेट।">
 <meta property="og:title" content="पायल और बिछिया होलसेल">
 <meta property="og:description" content="हर डिज़ाइन की फ़ोटो और रेट।">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef1fa">
+<meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="पायल घर">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612210750">
+<link rel="stylesheet" href="style.css?v=202612210757">
 </head>
 <body>
 <div class="gate" id="gate" hidden>
   <form class="gate-box" id="gf">
-    <div class="lock-ico"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg></div>
+    <div class="lock-ico" data-ic="lock"></div>
     <h1 id="gateName"></h1>
     <p>डिज़ाइन देखने के लिए पासवर्ड डालें</p>
     <div class="group"><label class="field"><span>पासवर्ड</span><input id="gp" type="password" inputmode="numeric" autocomplete="off" required></label></div>
@@ -39,10 +39,10 @@
       <div class="seg" id="catSeg" role="tablist">
         <button data-cat="payal" role="tab">पायल</button>
         <button data-cat="bichiya" role="tab">बिछिया</button>
-        <button data-cat="new" role="tab" id="newTab" class="new-tab" hidden>🆕 नया</button>
+        <button data-cat="new" role="tab" id="newTab" class="new-tab" hidden><span data-ic="spark"></span>नया</button>
       </div>
       <div class="sort-wrap">
-        <button class="sort-btn" id="sortBtn" aria-haspopup="menu" aria-expanded="false" aria-label="क्रम बदलें"><svg viewBox="0 0 24 24"><path d="M7 4 3 8h3v12h2V8h3L7 4Zm10 16 4-4h-3V4h-2v12h-3l4 4Z"/></svg><span id="sortLabel"></span></button>
+        <button class="sort-btn" id="sortBtn" aria-haspopup="menu" aria-expanded="false" aria-label="क्रम बदलें"><span data-ic="sort"></span><span id="sortLabel"></span></button>
         <div class="menu" id="sortMenu" role="menu" hidden></div>
       </div>
     </div>
@@ -53,8 +53,8 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="config.js?v=202612210750"></script>
-<script src="core.js?v=202612210750"></script>
-<script src="shop.js?v=202612210750"></script>
+<script src="config.js?v=202612210757"></script>
+<script src="core.js?v=202612210757"></script>
+<script src="shop.js?v=202612210757"></script>
 </body>
 </html>

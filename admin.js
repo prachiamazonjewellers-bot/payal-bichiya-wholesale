@@ -35,6 +35,65 @@ async function uploadPhoto(file){
 // एक साथ 4 फ़ोटो अपलोड
 function queue(jobs, n = 4){ let i = 0; const run = async () => { while (i < jobs.length) { const j = jobs[i++]; await j(); } }; return Promise.all(Array.from({ length: n }, run)); }
 
+/* ---------- बैकअप: सारी फ़ोटो + रेट एक ZIP में ---------- */
+let zipLib;
+function loadZip(){
+  return zipLib ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'; s.onload = () => res(window.JSZip); s.onerror = () => { zipLib = null; rej(new Error('इंटरनेट चेक करें')); }; document.head.appendChild(s); });
+}
+const fileSafe = t => String(t || '').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'design';
+async function mediaBlob(m){ if (m.blob) return m.blob; const r = await fetch(mediaUrl(m)); if (!r.ok) throw new Error('फ़ोटो नहीं मिली'); return r.blob(); }
+async function backupDownload(btn){
+  btn.disabled = true; const stat = $('#bkStat');
+  const JSZip = await loadZip(), zip = new JSZip();
+  const list = await store.listProducts(), used = new Set();
+  let done = 0, miss = 0;
+  const rows = list.map(p => ({ ...p, media: (p.media||[]).map(m => ({ type: m.type, url: m.url, path: m.path })) }));
+  await queue(list.map((p, i) => async () => {
+    const m = (p.media||[])[0];
+    if (m) {
+      let name = `photos/${p.category}/${fileSafe(p.code)}.${m.type === 'video' ? 'mp4' : 'jpg'}`;
+      for (let k = 2; used.has(name); k++) name = name.replace(/(-\d+)?\.(\w+)$/, `-${k}.$2`);
+      used.add(name);
+      try { zip.file(name, await mediaBlob(m)); rows[i].file = name; } catch { miss++; }
+    }
+    stat.textContent = `बैकअप बन रहा है… ${++done}/${list.length}`;
+  }));
+  zip.file('data.json', JSON.stringify({ app: 'payal-bichiya', version: 1, date: new Date().toISOString(), settings: S, products: rows }, null, 1));
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  zip.file('rate-list.csv', '\ufeff' + [['कोड','प्रकार','किलो रेट','जोड़ी रेट','स्टॉक','फ़ोटो'].map(q).join(','),
+    ...rows.map(p => [p.code, CATS[p.category], p.rate_kg, p.rate_pair, p.in_stock === false ? 'खत्म' : 'है', p.file || ''].map(q).join(','))].join('\r\n'));
+  stat.textContent = 'ZIP बन रहा है…';
+  const blob = await zip.generateAsync({ type: 'blob' });
+  const d = new Date(), name = `payal-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  stat.textContent = `✅ बैकअप सेव हुआ: ${name} (${list.length} डिज़ाइन, ${(blob.size/1048576).toFixed(1)} MB)${miss ? ` · ${miss} फ़ोटो नहीं मिली` : ''}`;
+  btn.disabled = false;
+}
+async function backupRestore(file){
+  const stat = $('#bkStat');
+  stat.textContent = 'बैकअप पढ़ रहे हैं…';
+  const JSZip = await loadZip(), zip = await JSZip.loadAsync(file);
+  const dj = zip.file('data.json'); if (!dj) throw new Error('यह हमारी बैकअप फ़ाइल नहीं है');
+  const data = JSON.parse(await dj.async('string'));
+  const have = new Set((await store.listProducts()).map(p => p.id));
+  const todo = (data.products || []).filter(p => p.id && !have.has(p.id) && (p.category === 'payal' || p.category === 'bichiya'));
+  if (!todo.length) { stat.textContent = 'सारे डिज़ाइन पहले से वेबसाइट पर हैं, कुछ जोड़ने की ज़रूरत नहीं।'; return; }
+  if (!confirm(`${todo.length} डिज़ाइन बैकअप से वापस जोड़ें?`)) { stat.textContent = ''; return; }
+  let done = 0, fail = 0;
+  await queue(todo.map(p => async () => {
+    try {
+      const zf = p.file && zip.file(p.file); let media = [];
+      if (zf) { const b = await zf.async('blob'); media = [await uploadPhoto(b).catch(() => store.upload(b, 'image'))]; }
+      const { file: _f, ...row } = p;
+      await store.saveProduct({ ...row, media });
+    } catch { fail++; }
+    stat.textContent = `वापस ला रहे हैं… ${++done}/${todo.length}`;
+  }), 3);
+  PRODUCTS = await store.listProducts(); PRODUCTS.sort(byOrder);
+  stat.textContent = `✅ ${todo.length - fail} डिज़ाइन वापस आ गए${fail ? ` · ${fail} नहीं आए, दोबारा कोशिश करें` : ''}`;
+}
+
 /* ---------- होम: सिर्फ़ माल डालना ---------- */
 let addCat = 'payal';
 function renderHome(){
@@ -226,7 +285,7 @@ function renderSettings(){
         <label class="field"><span>दुकान का नाम</span><input id="s-shopName" value="${esc(S.shopName)}"></label>
         <label class="field"><span>WhatsApp नंबर</span><input id="s-whatsapp" type="tel" inputmode="tel" value="${esc(S.whatsapp)}" placeholder="10 अंक का नंबर"></label>
       </div>
-      <p class="hint">ग्राहक "WhatsApp पर पूछें" दबाएगा तो इसी नंबर पर मैसेज आएगा।</p>
+      <p class="hint">यह नंबर रिकॉर्ड के लिए है।</p>
       <div class="group-h">ग्राहकों के लिए कॉमन पासवर्ड (चाहें तो)</div>
       <div class="group">
         <label class="field"><span style="flex:1">ग्राहक लिंक पर पासवर्ड लगाएँ</span><input id="s-lock" class="switch" type="checkbox" ${S.custPass ? 'checked' : ''}></label>
@@ -235,7 +294,15 @@ function renderSettings(){
       <p class="hint">चालू करने पर ग्राहक को लिंक खोलते समय यह पासवर्ड डालना होगा। एक बार डाल दे तो उसके फ़ोन में याद रहता है।</p>
       <div class="actions"><button class="btn blue" type="submit">सेटिंग सेव करें</button></div>
     </form>
+    <div class="group-h">बैकअप</div>
+    <div class="actions">
+      <button class="btn blue" id="bkDown">बैकअप डाउनलोड करें (फ़ोटो + रेट)</button>
+      <label class="btn" id="bkUpL">बैकअप से वापस लाएँ<input type="file" id="bkUp" accept=".zip,application/zip" hidden></label>
+    </div>
+    <p class="hint" id="bkStat">एक ZIP फ़ाइल फ़ोन में सेव होगी: सारी फ़ोटो (photos फ़ोल्डर में payal/bichiya, डिज़ाइन कोड के नाम से), rate-list.csv (Excel में खुलती है) और data.json। महीने में एक बार ले लें और Google Drive पर रख दें। "वापस लाएँ" सिर्फ़ वही डिज़ाइन जोड़ता है जो अभी वेबसाइट पर नहीं हैं, कुछ हटाता नहीं।</p>
     <div class="actions"><button class="btn red" id="logout">एडमिन से लॉगआउट</button></div>`;
+  $('#bkDown').onclick = () => backupDownload($('#bkDown')).catch(err => { $('#bkDown').disabled = false; toast('बैकअप नहीं बना: ' + (err.message||err)); });
+  $('#bkUp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) backupRestore(f).catch(err => toast('वापस नहीं आया: ' + (err.message||err))); };
   $('#cpLink').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('ग्राहक लिंक कॉपी हो गया'); } catch { toast(link); } };
   $('#shLink').onclick = () => share(S.shopName + ' — पायल और बिछिया होलसेल', link);
   $('#s-lock').onchange = () => { $('#cpRow').hidden = !$('#s-lock').checked; if ($('#s-lock').checked) $('#s-custPass').focus(); };

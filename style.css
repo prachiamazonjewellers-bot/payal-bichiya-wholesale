@@ -227,3 +227,18 @@ body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
 .save-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + var(--safe-b));background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:.5px solid var(--sep)}
 .save-bar .btn{max-width:720px;margin:0 auto;min-height:54px}
 .car-item.one{aspect-ratio:1;max-height:60vh}
+
+/* ===== ग्राहक: एक के नीचे एक फ़ोटो (feed) ===== */
+.feed{display:flex;flex-direction:column;gap:18px}
+.post{background:var(--card);border-radius:18px;overflow:hidden;scroll-margin-top:60px}
+.pimg{position:relative;background:var(--card2);min-height:260px}
+.pimg.ok{min-height:0;background:transparent}
+.pimg img,.pimg video{display:block;width:100%;height:auto;max-height:85vh;object-fit:contain}
+.post.soldout .pimg img{opacity:.5}
+.pinfo{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:12px 16px 14px}
+.pr{display:flex;align-items:baseline;gap:5px}
+.pr b{font-size:22px;font-weight:700;letter-spacing:-.3px}
+.pr small{font-size:14px;color:var(--ink2);font-weight:500}
+.pr small::before{content:"/ "}
+.pcode{margin-left:auto;font-size:13px;color:var(--ink2);font-weight:600;letter-spacing:.3px}
+.feed .empty{padding:50px 10px}

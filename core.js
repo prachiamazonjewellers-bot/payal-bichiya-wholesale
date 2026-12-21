@@ -47,7 +47,7 @@ let toastT;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,2400); }
 
 const DEFAULT_SETTINGS = {
-  shopName: 'चांदी पायल घर',
+  shopName: 'प्राची ज्वेलर्स, रानीपुरा इंदौर',
   whatsapp: '',
   custPass: '',  // खाली = ग्राहक लिंक बिना पासवर्ड खुलेगा
   notice: '',    // ग्राहक पेज पर सबसे ऊपर दिखने वाली सूचना (खाली = नहीं दिखेगी)

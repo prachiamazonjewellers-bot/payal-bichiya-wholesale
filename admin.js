@@ -211,7 +211,7 @@ function bulkAdd(cat, mode, files){
         const saved = await store.saveMany(rows);
         PRODUCTS.unshift(...saved); PRODUCTS.sort(byOrder);
         items.length = 0; bulkOpen = false; closeSheet();
-        toast(`${saved.length} ${CATS[cat]} जुड़ गईं — ग्राहक पेज पर दिखने लगीं`); catCat = cat; location.hash = '#catalog'; route();
+        toast(`${saved.length} ${CATS[cat]} जुड़ गईं`); catCat = addCat = cat; if (location.hash !== '#add') history.replaceState(null, '', '#add'); route();
       } catch (err) { toast('सेव नहीं हुआ: ' + (err.message || err)); $('#bs2').disabled = false; $('#bs2').innerHTML = ic('check') + 'सेव (' + items.length + ')'; }
     };
   };
@@ -256,14 +256,14 @@ function openItem(id){
       const saved = await store.saveProduct(d);
       if (newMedia && m) store.removeMedia(m.path, m.tpath).catch(()=>{});
       PRODUCTS[PRODUCTS.findIndex(x => x.id === p.id)] = saved;
-      toast('सेव हो गया'); location.hash = '#catalog';
+      toast('सेव हो गया'); cameIn ? history.back() : (location.hash = '#catalog');
     } catch (err) { toast('सेव नहीं हुआ: ' + (err.message || err)); }
   };
   $('#es').onclick = save; $('#es2').onclick = save;
   let armed = false;
   $('#edel').onclick = async () => {
     if (!armed) { armed = true; $('#edel').textContent = 'पक्का?'; return; }
-    try { await store.deleteProduct(p.id, p.media); PRODUCTS = PRODUCTS.filter(x => x.id !== p.id); toast('हटा दिया'); location.hash = '#catalog'; } catch (err) { toast(err.message); }
+    try { await store.deleteProduct(p.id, p.media); PRODUCTS = PRODUCTS.filter(x => x.id !== p.id); toast('हटा दिया'); cameIn ? history.back() : (location.hash = '#catalog'); } catch (err) { toast(err.message); }
   };
 }
 function closeSheet(){ const sh = $('#sheet'); sh.hidden = true; sh.innerHTML = ''; document.body.classList.remove('sheet-open'); }

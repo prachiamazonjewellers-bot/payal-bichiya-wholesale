@@ -99,42 +99,32 @@ let addCat = 'payal';
 function renderHome(){
   const n = c => PRODUCTS.filter(p => p.category === c).length;
   $('#view').innerHTML = `
-    <section class="hero"><h1>नया माल डालें</h1><p>3 आसान कदम · 3 तरीके</p></section>
-    <div class="step"><span class="num">1</span><b>क्या डालना है?</b></div>
-    <div class="pick2">
-      ${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}">
-        ${ic(k)}
-        <b>${l}</b><small>अभी ${n(k)} डिज़ाइन</small></button>`).join('')}
+    <div class="c-cats">${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}">${ic(k)}<b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>
+    <div class="c-ways">
+      <label class="way"><input type="file" accept="image/*" multiple data-mode="one"><span class="way-ico t-orange">${ic('rupee')}</span><b>एक रेट</b></label>
+      <label class="way"><input type="file" accept="image/*" multiple data-mode="each"><span class="way-ico t-blue">${ic('tag')}</span><b>अलग रेट</b></label>
+      <label class="way"><input type="file" accept="image/*" capture="environment" data-mode="each"><span class="way-ico t-green">${ic('camera')}</span><b>कैमरा</b></label>
     </div>
-    <div class="step"><span class="num">2</span><b>कैसे डालना है?</b></div>
-    <label class="way"><input type="file" accept="image/*" multiple data-mode="one">
-      <span class="way-ico t-orange">${ic('rupee')}</span>
-      <span><b>सबका एक ही रेट</b><small>बहुत सारी ${CATS[addCat]} की फ़ोटो चुनें, फिर एक बार रेट लिखें</small></span><i>›</i></label>
-    <label class="way"><input type="file" accept="image/*" multiple data-mode="each">
-      <span class="way-ico t-blue">${ic('tag')}</span>
-      <span><b>हर एक का अलग रेट</b><small>फ़ोटो चुनें, फिर हर फ़ोटो के नीचे उसका रेट लिखें</small></span><i>›</i></label>
-    <label class="way"><input type="file" accept="image/*" capture="environment" data-mode="each">
-      <span class="way-ico t-green">${ic('camera')}</span>
-      <span><b>अभी फ़ोटो खींचें</b><small>कैमरा खुलेगा: फ़ोटो खींचें, रेट लिखें, "और खींचें" से अगली</small></span><i>›</i></label>
-    <div class="step"><span class="num">3</span><b>रेट लिखकर "सब सेव करें" दबाएँ</b></div>
-    <p class="hint" style="margin:4px 4px 0">सेव होते ही माल ग्राहक वाले पेज पर दिखने लगेगा। पुराना माल देखने या बदलने के लिए नीचे "कैटलॉग" दबाएँ।</p>`;
+    ${PRODUCTS.length ? `<div class="c-recent-h">${ic('spark')}नया डाला</div><div class="c-recent">${PRODUCTS.slice(0, 8).map(p => `<a href="#e-${esc(p.id)}">${p.media?.[0] ? mediaTag(p.media[0], '', true) : ''}<i>${esc(p.code)}</i></a>`).join('')}</div>` : ''}`;
   document.querySelectorAll('.pick').forEach(b => b.onclick = () => { addCat = b.dataset.cat; renderHome(); });
   document.querySelectorAll('.way input').forEach(inp => inp.onchange = () => { const f = [...inp.files]; inp.value = ''; if (f.length) bulkAdd(addCat, inp.dataset.mode, f); });
 }
 
 /* ---------- कैटलॉग: सारा माल ---------- */
-let catCat = 'payal';
+let catCat = 'payal', catQ = '';
 function renderCatalog(){
-  const list = PRODUCTS.filter(p => p.category === catCat);
+  const norm = x => String(x).toUpperCase().replace(/[^A-Z0-9]/g, ''), q = norm(catQ);
+  const list = PRODUCTS.filter(p => q ? norm(p.code).includes(q) : p.category === catCat);
   $('#view').innerHTML = `
-    <section class="hero"><h1>कैटलॉग</h1><p>किसी फ़ोटो पर दबाकर रेट बदलें, स्टॉक खत्म करें या हटाएँ</p></section>
-    <div class="seg">${Object.entries(CATS).map(([k,l]) => `<button data-c="${k}" aria-pressed="${catCat===k}">${l} (${PRODUCTS.filter(p => p.category === k).length})</button>`).join('')}</div>
-    <div class="grid">${list.map(p => `
+    <div class="c-top"><div class="seg">${Object.entries(CATS).map(([k,l]) => `<button data-c="${k}" aria-pressed="${catCat===k}">${l} <small>${PRODUCTS.filter(p => p.category === k).length}</small></button>`).join('')}</div>
+    <label class="c-find">${ic('search')}<input id="cq" inputmode="text" placeholder="कोड" value="${esc(catQ)}"></label></div>
+    <div class="grid c-grid">${list.map(p => `
       <a class="card" href="#e-${esc(p.id)}">
         <div class="ph">${p.media?.[0] ? mediaTag(p.media[0], '', true) : ''}${p.in_stock === false ? '<span class="badge out">स्टॉक खत्म</span>' : ''}<span class="badge code">${esc(p.code)}</span></div>
         <div class="meta">${rk(p) ? `<b>${esc(rateKgTxt(p))}</b>` : ''}${rp(p) ? `<span>${esc(ratePairTxt(p))}</span>` : ''}</div>
-      </a>`).join('') || `<p class="empty">अभी कोई ${CATS[catCat]} नहीं। "डालें" टैब से फ़ोटो डालें।</p>`}</div>`;
-  document.querySelectorAll('.seg [data-c]').forEach(b => b.onclick = () => { catCat = b.dataset.c; renderCatalog(); });
+      </a>`).join('') || `<p class="empty">${q ? 'नहीं मिला' : 'अभी कुछ नहीं'}</p>`}</div>`;
+  document.querySelectorAll('.seg [data-c]').forEach(b => b.onclick = () => { catCat = b.dataset.c; catQ = ''; renderCatalog(); });
+  const cq = $('#cq'); cq.oninput = () => { catQ = cq.value; const pos = cq.selectionStart; renderCatalog(); const n = $('#cq'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
 /* ---------- एक साथ बहुत सारे डिज़ाइन ---------- */
@@ -166,15 +156,14 @@ function bulkAdd(cat, mode, files){
   };
   const draw = () => {
     sh.innerHTML = `
-    <div class="sheet-top"><button class="icon-btn" id="bx">रद्द करें</button><b>${items.length} नई ${CATS[cat]}</b><span style="min-width:60px"></span></div>
+    <div class="sheet-top"><button class="icon-btn" id="bx" aria-label="रद्द करें">${ic('x')}</button><b>${items.length} ${CATS[cat]}</b><span style="display:flex;gap:6px"><label class="icon-btn" aria-label="गैलरी से और"><input type="file" accept="image/*" multiple id="bMore" hidden>${ic('photos')}</label><label class="icon-btn" aria-label="और खींचें"><input type="file" accept="image/*" capture="environment" id="bCam" hidden>${ic('camera')}</label></span></div>
     <div class="sheet-body bulk">
-      <div class="seg"><button data-m="one" aria-pressed="${st.mode==='one'}">सबका एक रेट</button><button data-m="each" aria-pressed="${st.mode==='each'}">हर एक का अलग रेट</button></div>
-      <div class="progress big-p" id="bProg"><i></i></div><p class="hint" id="bStat" style="margin:6px 2px 0"></p>
+      <div class="seg"><button data-m="one" aria-pressed="${st.mode==='one'}">${ic('rupee')}एक रेट</button><button data-m="each" aria-pressed="${st.mode==='each'}">${ic('tag')}अलग रेट</button></div>
+      <div class="progress big-p" id="bProg"><i></i></div><p class="hint c-stat" id="bStat"></p>
       ${st.mode === 'one' ? `
         <div class="rate-box">
-          <b>सब ${items.length} ${CATS[cat]} का रेट</b>
-          <div class="bins big"><label><small>किलो का रेट ₹</small><input id="b-kg" type="number" inputmode="decimal" value="${esc(st.kg)}" placeholder="जैसे 2200"></label>
-          <label><small>जोड़ी का रेट ₹</small><input id="b-pair" type="number" inputmode="decimal" value="${esc(st.pair)}" placeholder="जैसे 95"></label></div>
+          <div class="bins big"><label><small>₹ किलो</small><input id="b-kg" type="number" inputmode="decimal" value="${esc(st.kg)}" placeholder="जैसे 2200"></label>
+          <label><small>₹ जोड़ी</small><input id="b-pair" type="number" inputmode="decimal" value="${esc(st.pair)}" placeholder="जैसे 95"></label></div>
         </div>
         <div class="bgrid">${items.map((it, i) => `<div class="bthumb"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>`).join('')}</div>`
       : (() => { const i = Math.min(st.cur, items.length - 1), it = items[i], last = i === items.length - 1; return `
@@ -187,10 +176,8 @@ function bulkAdd(cat, mode, files){
           </div>
           <div class="strip">${items.map((x, k) => `<button type="button" class="${k === i ? 'cur' : ''}" data-k="${k}"><img src="${esc(x.preview)}" alt="फ़ोटो ${k+1}"><i>${num(x.pair) ? '₹' + esc(x.pair) : (num(x.kg) ? 'किलो' : '')}</i></button>`).join('')}</div>
         </div>`; })()}
-      <div class="two" style="margin-top:14px"><label class="btn"><input type="file" accept="image/*" multiple id="bMore" hidden>${ic('photos')} गैलरी से</label><label class="btn"><input type="file" accept="image/*" capture="environment" id="bCam" hidden>${ic('camera')} और खींचें</label></div>
-      <p class="hint" style="margin:10px 2px 0">डिज़ाइन कोड अपने आप लगेंगे (${esc(nextCode(cat))} से आगे)।${st.mode === 'one' ? ' किलो या जोड़ी, कोई एक रेट काफ़ी है।' : ' किलो का रेट बाद में डिज़ाइन खोलकर डाल सकते हैं।'}</p>
     </div>
-    <div class="save-bar"><button class="btn blue" id="bs2">सब सेव करें (${items.length})</button></div>`;
+    <div class="save-bar"><button class="btn blue" id="bs2">${ic('check')}सेव (${items.length})</button></div>`;
     sh.hidden = false; document.body.classList.add('sheet-open');
     paintStatus();
     sh.querySelectorAll('.seg [data-m]').forEach(b => b.onclick = () => { keep(); st.mode = b.dataset.m; draw(); });
@@ -213,11 +200,11 @@ function bulkAdd(cat, mode, files){
       const rate = it => st.mode === 'one' ? { kg: st.kg, pair: st.pair } : { kg: it.kg, pair: it.pair };
       const missing = items.findIndex(it => !num(rate(it).kg) && !num(rate(it).pair));
       if (missing >= 0) { toast(st.mode === 'one' ? 'किलो या जोड़ी का रेट डालें' : `फ़ोटो ${missing + 1} का रेट डालें`); if (st.mode === 'one') $('#b-kg')?.focus(); else { st.cur = missing; draw(); $('#pr' + missing)?.focus(); } return; }
-      $('#bs2').disabled = true; $('#bs2').textContent = 'फ़ोटो अपलोड हो रही हैं…';
+      $('#bs2').disabled = true; $('#bs2').textContent = 'अपलोड…';
       // फ़ेल वाली दोबारा, बाकी का इंतज़ार
       await queue(items.filter(i => i.status === 'fail').map(i => { i.status = 'wait'; return i.job; }));
       while (items.some(i => i.status === 'wait')) await new Promise(r => setTimeout(r, 150));
-      if (items.some(i => i.status === 'fail')) { toast('कुछ फ़ोटो अपलोड नहीं हुईं, इंटरनेट देखकर दोबारा सेव दबाएँ'); $('#bs2').disabled = false; $('#bs2').textContent = 'सब सेव करें (' + items.length + ')'; return; }
+      if (items.some(i => i.status === 'fail')) { toast('कुछ फ़ोटो अपलोड नहीं हुईं, इंटरनेट देखकर दोबारा सेव दबाएँ'); $('#bs2').disabled = false; $('#bs2').innerHTML = ic('check') + 'सेव (' + items.length + ')'; return; }
       const t = Date.now();
       const rows = items.map((it, i) => ({ category: cat, code: nextCode(cat, i), rate_kg: rate(it).kg, rate_pair: rate(it).pair, media: [it.media], in_stock: true, sort: 0, created_at: new Date(t + items.length - i).toISOString() }));
       try {
@@ -225,7 +212,7 @@ function bulkAdd(cat, mode, files){
         PRODUCTS.unshift(...saved); PRODUCTS.sort(byOrder);
         items.length = 0; bulkOpen = false; closeSheet();
         toast(`${saved.length} ${CATS[cat]} जुड़ गईं — ग्राहक पेज पर दिखने लगीं`); catCat = cat; location.hash = '#catalog'; route();
-      } catch (err) { toast('सेव नहीं हुआ: ' + (err.message || err)); $('#bs2').disabled = false; $('#bs2').textContent = 'सब सेव करें (' + items.length + ')'; }
+      } catch (err) { toast('सेव नहीं हुआ: ' + (err.message || err)); $('#bs2').disabled = false; $('#bs2').innerHTML = ic('check') + 'सेव (' + items.length + ')'; }
     };
   };
   addFiles(files);
@@ -242,29 +229,24 @@ function openItem(id){
   const sh = $('#sheet');
   const m = p.media?.[0];
   sh.innerHTML = `
-    <div class="sheet-top"><button class="icon-btn" id="eb">${BACK}कैटलॉग</button><b>${esc(p.code)}</b><button class="icon-btn" id="es" style="font-weight:700">सेव</button></div>
+    <div class="sheet-top"><button class="icon-btn" id="eb" aria-label="वापस">${BACK}</button><b>${esc(p.code)}</b><button class="icon-btn" id="es" style="font-weight:700">सेव</button></div>
     <div class="sheet-body">
-      <div class="car"><div class="car-item one" id="eimg">${m ? `<img src="${esc(mediaUrl(m))}" alt="">` : ''}</div></div>
-      <label class="btn" style="margin-top:10px"><input type="file" accept="image/*" id="ef" hidden>${ic('photos')}फ़ोटो बदलें</label>
-      <div class="group-h">रेट</div>
-      <div class="group">
-        <label class="field"><span>किलो का रेट ₹</span><input id="e-kg" type="number" inputmode="decimal" value="${esc(p.rate_kg ?? '')}"></label>
-        <label class="field"><span>जोड़ी का रेट ₹</span><input id="e-pair" type="number" inputmode="decimal" value="${esc(p.rate_pair ?? '')}"></label>
+      <div class="car c-car"><div class="car-item one" id="eimg">${m ? `<img src="${esc(mediaUrl(m))}" alt="">` : ''}</div></div>
+      <div class="c-edit">
+        <label class="c-in"><small>₹ किलो</small><input id="e-kg" type="number" inputmode="decimal" value="${esc(p.rate_kg ?? '')}"></label>
+        <label class="c-in"><small>₹ जोड़ी</small><input id="e-pair" type="number" inputmode="decimal" value="${esc(p.rate_pair ?? '')}"></label>
+        <label class="c-in"><small>कोड</small><input id="e-code" value="${esc(p.code)}"></label>
+        <label class="c-in c-sw"><small>स्टॉक</small><input id="e-stock" class="switch" type="checkbox" ${p.in_stock !== false ? 'checked' : ''}></label>
       </div>
-      <div class="group-h">और</div>
-      <div class="group">
-        <label class="field"><span>डिज़ाइन कोड</span><input id="e-code" value="${esc(p.code)}"></label>
-        <label class="field"><span style="flex:1">स्टॉक में है</span><input id="e-stock" class="switch" type="checkbox" ${p.in_stock !== false ? 'checked' : ''}></label>
-      </div>
-      <div class="actions"><button class="btn blue" id="es2">सेव करें</button><button class="btn red" id="edel">${ic('trash')}यह ${CATS[p.category]} हटाएँ</button></div>
+      <div class="c-acts"><label class="btn" aria-label="फ़ोटो बदलें"><input type="file" accept="image/*" id="ef" hidden>${ic('photos')}</label><button class="btn red" id="edel" aria-label="हटाएँ">${ic('trash')}</button><button class="btn blue" id="es2">${ic('check')}सेव</button></div>
     </div>`;
   sh.hidden = false; sh.scrollTop = 0; document.body.classList.add('sheet-open');
   $('#eb').onclick = () => cameIn ? history.back() : (location.hash = '#catalog');
   $('#ef').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    $('#eimg').innerHTML = `<img src="${esc(URL.createObjectURL(f))}" alt="">`; $('#es2').disabled = true; $('#es2').textContent = 'फ़ोटो अपलोड हो रही है…';
+    $('#eimg').innerHTML = `<img src="${esc(URL.createObjectURL(f))}" alt="">`; $('#es2').disabled = true; $('#es2').textContent = 'अपलोड…';
     try { newMedia = await uploadPhoto(f); toast('नई फ़ोटो तैयार — सेव दबाएँ'); } catch (err) { toast('अपलोड नहीं हुआ'); }
-    $('#es2').disabled = false; $('#es2').textContent = 'सेव करें';
+    $('#es2').disabled = false; $('#es2').innerHTML = ic('check') + 'सेव';
   };
   const save = async () => {
     const d = {...p, rate_kg: $('#e-kg').value, rate_pair: $('#e-pair').value, code: $('#e-code').value.trim() || p.code, in_stock: $('#e-stock').checked };
@@ -280,7 +262,7 @@ function openItem(id){
   $('#es').onclick = save; $('#es2').onclick = save;
   let armed = false;
   $('#edel').onclick = async () => {
-    if (!armed) { armed = true; $('#edel').textContent = 'पक्का? दोबारा दबाएँ'; return; }
+    if (!armed) { armed = true; $('#edel').textContent = 'पक्का?'; return; }
     try { await store.deleteProduct(p.id, p.media); PRODUCTS = PRODUCTS.filter(x => x.id !== p.id); toast('हटा दिया'); location.hash = '#catalog'; } catch (err) { toast(err.message); }
   };
 }
@@ -290,39 +272,23 @@ function closeSheet(){ const sh = $('#sheet'); sh.hidden = true; sh.innerHTML = 
 function renderSettings(){
   const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl();
   $('#view').innerHTML = `
-    <section class="hero"><h1>सेटिंग</h1></section>
-    <div class="group-h">ग्राहकों वाला लिंक</div>
-    <div class="group"><div class="row"><span class="k link-text">${esc(link)}</span></div></div>
-    <div class="actions"><div class="two"><button class="btn" id="cpLink">${ic('copy')}लिंक कॉपी करें</button><button class="btn" id="shLink">${SHARE_ICON} शेयर करें</button></div>
-      <a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${ic('eye')}ग्राहक वाला पेज देखें</a></div>
-    <form id="sf">
-      <div class="group-h">दुकान</div>
-      <div class="group">
-        <label class="field"><span>दुकान का नाम</span><input id="s-shopName" value="${esc(S.shopName)}"></label>
-        <label class="field"><span>WhatsApp नंबर</span><input id="s-whatsapp" type="tel" inputmode="tel" value="${esc(S.whatsapp)}" placeholder="10 अंक का नंबर"></label>
-      </div>
-      <p class="hint">यह नंबर ग्राहक पेज पर सबसे नीचे लिखा दिखेगा।</p>
-      <div class="group-h">${ic('megaphone')}सूचना (ग्राहक पेज पर सबसे ऊपर)</div>
-      <div class="group"><textarea class="area" id="s-notice" rows="2" maxlength="200" placeholder="जैसे: आज 5 किलो से ऊपर कूरियर फ़्री">${esc(S.notice || '')}</textarea></div>
-      <p class="hint">खाली छोड़ेंगे तो कोई सूचना नहीं दिखेगी। हटानी हो तो मिटाकर सेव करें।</p>
-      <div class="group-h">${ic('store')}दुकान की जानकारी (ग्राहक पेज पर सबसे नीचे)</div>
-      <div class="group"><textarea class="area" id="s-info" rows="5" placeholder="हर लाइन अलग दिखेगी">${esc(S.info || '')}</textarea></div>
-      <p class="hint">हर लाइन अलग दिखेगी। पता, शहर, डिलीवरी, पेमेंट, बदली के नियम लिख सकते हैं। WhatsApp नंबर भरा हो तो वह भी नीचे दिखेगा।</p>
-      <div class="group-h">ग्राहकों के लिए कॉमन पासवर्ड (चाहें तो)</div>
-      <div class="group">
-        <label class="field"><span style="flex:1">ग्राहक लिंक पर पासवर्ड लगाएँ</span><input id="s-lock" class="switch" type="checkbox" ${S.custPass ? 'checked' : ''}></label>
-        <label class="field" id="cpRow" ${S.custPass ? '' : 'hidden'}><span>ग्राहक पासवर्ड</span><input id="s-custPass" inputmode="numeric" value="${esc(S.custPass)}" placeholder="जैसे 2025"></label>
-      </div>
-      <p class="hint">चालू करने पर ग्राहक को लिंक खोलते समय यह पासवर्ड डालना होगा। एक बार डाल दे तो उसके फ़ोन में याद रहता है।</p>
-      <div class="actions"><button class="btn blue" type="submit">सेटिंग सेव करें</button></div>
+    <div class="c-link"><span class="link-text">${esc(link.replace(/^https?:\/\//, ''))}</span>
+      <button class="c-ib" id="cpLink" aria-label="कॉपी">${ic('copy')}</button><button class="c-ib" id="shLink" aria-label="शेयर">${SHARE_ICON}</button><a class="c-ib" href="${esc(link)}" target="_blank" rel="noopener" aria-label="देखें">${ic('eye')}</a></div>
+    <form id="sf" class="c-form">
+      <label class="c-in"><small>${ic('store')}</small><input id="s-shopName" value="${esc(S.shopName)}" aria-label="दुकान का नाम"></label>
+      <label class="c-in"><small>${ic('phone')}</small><input id="s-whatsapp" type="tel" inputmode="tel" value="${esc(S.whatsapp)}" placeholder="WhatsApp नंबर" aria-label="WhatsApp नंबर"></label>
+      <label class="c-in"><small>${ic('megaphone')}</small><input id="s-notice" maxlength="200" value="${esc(S.notice || '')}" placeholder="सूचना (ऊपर)" aria-label="सूचना"></label>
+      <label class="c-in c-ta"><small>${ic('info')}</small><textarea class="area" id="s-info" rows="3" placeholder="जानकारी (नीचे)" aria-label="दुकान की जानकारी">${esc(S.info || '')}</textarea></label>
+      <div class="c-row2"><label class="c-in c-sw"><small>${ic('lock')}</small><span>ग्राहक पासवर्ड</span><input id="s-lock" class="switch" type="checkbox" ${S.custPass ? 'checked' : ''}></label>
+        <label class="c-in" id="cpRow" ${S.custPass ? '' : 'hidden'}><input id="s-custPass" inputmode="numeric" value="${esc(S.custPass)}" placeholder="पासवर्ड" aria-label="ग्राहक पासवर्ड"></label></div>
+      <button class="btn blue" type="submit">${ic('check')}सेव</button>
     </form>
-    <div class="group-h">बैकअप</div>
-    <div class="actions">
-      <button class="btn blue" id="bkDown">${ic('down')}बैकअप डाउनलोड करें (फ़ोटो + रेट)</button>
-      <label class="btn" id="bkUpL">${ic('up')}बैकअप से वापस लाएँ<input type="file" id="bkUp" accept=".zip,application/zip" hidden></label>
+    <div class="c-acts c-acts-s">
+      <button class="btn" id="bkDown" aria-label="बैकअप डाउनलोड">${ic('down')}बैकअप</button>
+      <label class="btn" id="bkUpL" aria-label="बैकअप से वापस">${ic('up')}वापस<input type="file" id="bkUp" accept=".zip,application/zip" hidden></label>
+      <button class="btn red" id="logout" aria-label="लॉगआउट">${ic('out')}</button>
     </div>
-    <p class="hint" id="bkStat">एक ZIP फ़ाइल फ़ोन में सेव होगी: सारी फ़ोटो (photos फ़ोल्डर में payal/bichiya, डिज़ाइन कोड के नाम से), rate-list.csv (Excel में खुलती है) और data.json। महीने में एक बार ले लें और Google Drive पर रख दें। "वापस लाएँ" सिर्फ़ वही डिज़ाइन जोड़ता है जो अभी वेबसाइट पर नहीं हैं, कुछ हटाता नहीं।</p>
-    <div class="actions"><button class="btn red" id="logout">${ic('out')}एडमिन से लॉगआउट</button></div>`;
+    <p class="hint c-stat" id="bkStat"></p>`;
   $('#bkDown').onclick = () => backupDownload($('#bkDown')).catch(err => { $('#bkDown').disabled = false; toast('बैकअप नहीं बना: ' + (err.message||err)); });
   $('#bkUp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) backupRestore(f).catch(err => toast('वापस नहीं आया: ' + (err.message||err))); };
   $('#cpLink').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('ग्राहक लिंक कॉपी हो गया'); } catch { toast(link); } };

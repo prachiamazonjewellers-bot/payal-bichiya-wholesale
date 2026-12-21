@@ -433,3 +433,115 @@ body.admin-mode{padding-bottom:calc(110px + var(--safe-b))}
 .one-card .strip img{width:100%;height:100%;object-fit:cover}
 .one-card .strip i{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,20,.6);color:#fff;font-style:normal;font-size:11px;font-weight:800;text-align:center}
 .one-card .strip i:empty{display:none}
+
+/* ===== एडमिन: छोटा, एक स्क्रीन वाला UI ===== */
+.admin-mode{font-size:14px}
+.admin-mode .nav{min-height:40px;padding-top:calc(4px + var(--safe-t,0px));padding-bottom:4px}
+.admin-mode .nav-title{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;opacity:1}
+.admin-mode .nav-title svg.i{width:15px;height:15px;color:var(--gold)}
+.admin-mode main{padding:8px 12px 0}
+body.admin-mode{padding-bottom:calc(78px + var(--safe-b))}
+.admin-mode .tabbar{width:min(76vw,300px);padding:4px;bottom:calc(8px + var(--safe-b))}
+.admin-mode .tabbar a{min-height:42px;font-size:10.5px;gap:0}
+.admin-mode .tabbar a svg.i{width:20px;height:20px}
+.admin-mode svg.i{stroke-width:1.9}
+/* डालें */
+.c-cats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c-cats .pick{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:18px;min-height:0;text-align:left}
+.c-cats .pick svg.i{width:26px;height:26px;flex:none}
+.c-cats .pick b{font-size:15px;flex:1;margin:0}
+.c-cats .pick small{font-size:12px;font-weight:700;color:var(--ink2);background:rgba(17,17,20,.06);border-radius:99px;padding:1px 8px}
+.c-cats .pick.on small{background:rgba(0,122,255,.12);color:var(--blue)}
+.c-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.c-ways .way{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 4px;border-radius:20px;margin:0;min-height:0;text-align:center}
+.c-ways .way input{position:absolute;opacity:0;width:1px;height:1px}
+.c-ways .way-ico{width:44px;height:44px;border-radius:14px}
+.c-ways .way-ico svg.i{width:24px;height:24px}
+.c-ways .way b{font-size:13.5px;font-weight:700}
+.c-recent-h{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink2);margin:14px 2px 6px}
+.c-recent-h svg.i{width:14px;height:14px}
+.c-recent{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.c-recent a{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.6);display:block}
+.c-recent img,.c-recent video{width:100%;height:100%;object-fit:cover;display:block}
+.c-recent i{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:700;color:#fff;background:rgba(17,17,20,.55);border-radius:99px;padding:0 6px}
+/* कैटलॉग */
+.c-top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.c-top .seg{flex:1;margin:0;padding:3px}
+.admin-mode .seg button{min-height:32px;font-size:13.5px;padding:4px}
+.admin-mode .seg button small{font-size:11px;opacity:.7;font-weight:700}
+.admin-mode .seg button svg.i{width:16px;height:16px}
+.c-find{flex:0 0 92px;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.72);border:1px solid var(--glass-bd);border-radius:999px;padding:0 10px;height:38px}
+.c-find svg.i{width:16px;height:16px;color:var(--ink2);flex:none}
+.c-find input{border:0;background:none;outline:0;width:100%;font-size:14px;font-weight:600;color:var(--ink);text-transform:uppercase;padding:0}
+.c-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.c-grid .ph{border-radius:14px!important}
+.c-grid .badge{font-size:10px;padding:1px 6px;top:4px;right:4px}
+.c-grid .badge.out{left:4px;right:auto}
+.c-grid .meta{padding:3px 2px 2px}
+.c-grid .meta b{font-size:12.5px}
+.c-grid .meta span{font-size:11.5px}
+/* शीट */
+.admin-mode .sheet-top{min-height:44px;padding-top:calc(4px + var(--safe-t,0px));padding-bottom:4px}
+.admin-mode .sheet-top b{font-size:15px}
+.admin-mode .sheet-top .icon-btn{display:grid;place-items:center;min-width:36px;min-height:36px;font-size:15px}
+.admin-mode .sheet-top .icon-btn svg.i{width:21px;height:21px}
+.admin-mode .sheet-body{padding:8px 12px calc(16px + var(--safe-b))}
+.admin-mode .sheet-body.bulk{padding-bottom:calc(76px + var(--safe-b))}
+.admin-mode .sheet-body.bulk .seg{margin:0 0 6px}
+.admin-mode .big-p{height:4px;margin-top:2px}
+.c-stat{font-size:11.5px;margin:3px 2px 0;min-height:14px}
+.admin-mode .rate-box{padding:8px;margin-top:8px}
+.admin-mode .bins{gap:8px}
+.admin-mode .bins label{padding:4px 10px;border-radius:14px}
+.admin-mode .bins small{font-size:11px}
+.admin-mode .bins input{font-size:18px}
+.admin-mode .bgrid{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.admin-mode .bthumb .x{min-width:26px;min-height:26px;top:4px;right:4px}
+.admin-mode .bthumb .x svg.i{width:14px;height:14px}
+.admin-mode .bthumb .st{width:20px;height:20px;left:4px;bottom:4px}
+.admin-mode .bthumb .n{font-size:11px;padding:2px 8px;top:6px;left:6px}
+.admin-mode .one-card{margin-top:6px;padding:8px}
+.admin-mode .bthumb.big1{aspect-ratio:auto;height:min(52vh,400px)}
+.admin-mode .bthumb.big1 img{object-fit:contain;background:#f4f5fa}
+.admin-mode .bthumb.big1 .x{min-width:32px;min-height:32px;top:8px;right:8px}
+.admin-mode .bthumb.big1 .st{width:24px;height:24px;left:8px;bottom:8px}
+.admin-mode .rnav{margin-top:8px;gap:8px}
+.admin-mode .arr{width:44px;height:44px}
+.admin-mode .arr svg{width:20px;height:20px}
+.admin-mode .rate.mid{min-height:44px}
+.admin-mode .rate.mid input{font-size:20px}
+.admin-mode .rate.mid input::placeholder{font-size:13px}
+.admin-mode .rate.mid span{font-size:17px}
+.admin-mode .one-card .strip{padding-top:8px}
+.admin-mode .one-card .strip button{width:44px;height:44px;border-radius:12px}
+.admin-mode .save-bar{padding:6px 12px calc(6px + var(--safe-b))}
+.admin-mode .save-bar .btn{min-height:44px;font-size:15px}
+.admin-mode .btn{min-height:42px;font-size:14px;gap:6px}
+.admin-mode .btn svg.i{width:18px;height:18px}
+/* बदलें */
+.c-car .car-item.one{aspect-ratio:auto;height:min(46vh,380px)}
+.c-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.c-in{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);border:1px solid var(--glass-bd);border-radius:14px;padding:4px 10px;min-height:42px;box-sizing:border-box}
+.c-in small{flex:none;font-size:11.5px;font-weight:700;color:var(--ink2);display:grid;place-items:center}
+.c-in small svg.i{width:18px;height:18px}
+.c-in input,.c-in textarea{flex:1;min-width:0;border:0;outline:0;background:none;font-size:15px;font-weight:600;color:var(--ink);padding:6px 0;text-align:right;font-family:inherit}
+.c-in textarea{text-align:left;resize:none;font-weight:500;font-size:13px;line-height:1.35;box-shadow:none;border-radius:0;min-height:0}
+.c-in:focus-within{border-color:var(--blue)}
+.c-sw{justify-content:space-between}
+.c-sw span{flex:1;font-size:13px;font-weight:600}
+.c-sw .switch{flex:none;transform:scale(.85);transform-origin:right center}
+.c-acts{display:grid;grid-template-columns:auto auto 1fr;gap:8px;margin-top:10px}
+.c-acts .btn{padding:0 14px;width:auto}
+/* सेटिंग */
+.c-link{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.72);border:1px solid var(--glass-bd);border-radius:999px;padding:4px 4px 4px 12px}
+.c-link .link-text{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-ib{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:0;background:rgba(0,122,255,.1);color:var(--blue);padding:0}
+.c-ib svg.i,.c-ib svg{width:17px;height:17px}
+.c-form{display:grid;gap:7px;margin-top:8px}
+.c-form .c-in input{text-align:left}
+.c-ta{align-items:flex-start}.c-ta small{padding-top:8px}
+.c-row2{display:grid;grid-template-columns:1fr;gap:7px}
+.c-row2:has(#cpRow:not([hidden])){grid-template-columns:1.4fr 1fr}
+.c-form .btn{margin-top:2px}
+.c-acts-s{grid-template-columns:1fr 1fr auto}
+.admin-mode .bthumb.big1{height:min(46vh,380px)}

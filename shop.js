@@ -2,6 +2,7 @@
 {
 const view = { cat: 'payal', sort: 'default' };
 const SORTS = { default: 'क्रम से', low: 'दाम: कम से ज़्यादा', high: 'दाम: ज़्यादा से कम' };
+const SHORT = { default: 'क्रम', low: 'सस्ता ऊपर', high: 'महँगा ऊपर' };
 try { const s = localStorage.getItem('shop-sort'); if (SORTS[s]) view.sort = s; } catch {}
 
 function render(){
@@ -9,9 +10,8 @@ function render(){
   if (view.sort === 'low') list = list.slice().sort((a,b) => sortVal(a) - sortVal(b));
   else if (view.sort === 'high') list = list.slice().sort((a,b) => sortVal(b) - sortVal(a));
   $('#bigTitle').textContent = CATS[view.cat];
-  $('#navTitle').textContent = CATS[view.cat];
   $('#count').textContent = list.length + ' डिज़ाइन';
-  $('#sortLabel').textContent = SORTS[view.sort];
+  $('#sortLabel').textContent = SHORT[view.sort];
   document.querySelectorAll('#catSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === view.cat));
   // एक के नीचे एक बड़ी फ़ोटो, नीचे रेट — खोलने/वापस जाने का झंझट नहीं
   $('#grid').innerHTML = list.map((p, i) => {
@@ -49,12 +49,12 @@ function route(){
 const menu = $('#sortMenu');
 function drawMenu(){ menu.innerHTML = Object.entries(SORTS).map(([k,l]) => `<button role="menuitemradio" aria-checked="${view.sort===k}" data-s="${k}"><span class="tick">${view.sort===k ? '✓' : ''}</span>${l}</button>`).join(''); }
 $('#sortBtn').onclick = e => { e.stopPropagation(); drawMenu(); menu.hidden = !menu.hidden; $('#sortBtn').setAttribute('aria-expanded', !menu.hidden); };
-menu.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; view.sort = b.dataset.s; try { localStorage.setItem('shop-sort', view.sort); } catch {} menu.hidden = true; render(); };
+menu.onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; view.sort = b.dataset.s; try { localStorage.setItem('shop-sort', view.sort); } catch {} menu.hidden = true; render(); if ($('#fbar').classList.contains('stuck')) scrollTo(0, $('#count').offsetTop + $('#count').offsetHeight); };
 addEventListener('click', () => { menu.hidden = true; });
-document.querySelectorAll('#catSeg button').forEach(b => b.onclick = () => { location.hash = '#' + b.dataset.cat; scrollTo(0, 0); });
+document.querySelectorAll('#catSeg button').forEach(b => b.onclick = () => { const stuck = $('#fbar').classList.contains('stuck'); location.hash = '#' + b.dataset.cat; if (stuck) requestAnimationFrame(() => scrollTo(0, $('#count').offsetTop + $('#count').offsetHeight)); });
 
 addEventListener('hashchange', route);
-addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 50), { passive: true });
+addEventListener('scroll', () => $('#fbar').classList.toggle('stuck', $('#fbar').getBoundingClientRect().top <= 0.5), { passive: true });
 addEventListener('keydown', e => { if (e.key === 'Escape') menu.hidden = true; });
 addEventListener('claude:export', e => e.detail?.setRows?.('#grid', PRODUCTS.map(p => ({ 'कोड': p.code, 'प्रकार': CATS[p.category], 'किलो रेट': rateKgTxt(p), 'जोड़ी रेट': ratePairTxt(p) }))));
 

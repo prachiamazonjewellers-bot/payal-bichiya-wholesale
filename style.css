@@ -242,3 +242,12 @@ body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
 .pr small::before{content:"/ "}
 .pcode{margin-left:auto;font-size:13px;color:var(--ink2);font-weight:600;letter-spacing:.3px}
 .feed .empty{padding:50px 10px}
+
+/* ===== ऊपर चिपका हुआ पायल|बिछिया + क्रम बटन ===== */
+.count{margin:0 0 6px;font-size:15px;color:var(--ink2)}
+.fbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;margin:0 -16px 12px;padding:calc(6px + var(--safe-t)) 16px 8px;
+  background:var(--bg);border-bottom:.5px solid transparent;transition:background .2s,border-color .2s}
+.fbar.stuck{background:var(--bar);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom-color:var(--sep)}
+.fbar .seg{flex:1;margin:0}
+.fbar .sort-btn{white-space:nowrap;padding:0 12px}
+.post{content-visibility:auto;contain-intrinsic-size:auto 520px}

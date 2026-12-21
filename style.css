@@ -412,3 +412,24 @@ body.admin-mode{padding-bottom:calc(110px + var(--safe-b))}
 .save-bar .btn{max-width:520px}
 .progress{background:rgba(17,17,20,.08)}.progress i{background:var(--blue)}
 .link-text{color:var(--blue)}
+
+/* हर एक का अलग रेट — एक-एक करके बड़ी फ़ोटो: ‹ [₹ रेट] › */
+.one-card{margin-top:14px;padding:12px;border-radius:24px;background:var(--card);border:1px solid var(--glass-bd);box-shadow:var(--glass-sh);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.bthumb.big1{aspect-ratio:4/5;border-radius:20px}
+.rnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+.arr{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--glass-bd);background:rgba(255,255,255,.8);color:var(--blue);box-shadow:var(--glass-sh);padding:0;cursor:pointer}
+.arr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arr.p{background:linear-gradient(180deg,#3d9bff,#007aff);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px rgba(0,122,255,.3)}
+.arr:disabled{opacity:.35}
+.rate.mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid transparent;border-radius:999px;padding:4px 14px;min-height:52px}
+.rate.mid:focus-within{border-color:var(--blue)}
+.rate.mid span{font-size:20px;font-weight:800;color:var(--ink2)}
+.rate.mid input{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;text-align:center;font-size:24px;font-weight:800;padding:2px 0;color:var(--ink)}
+.rate.mid input::placeholder{font-size:15px;font-weight:600;color:#a1a1a8}
+.one-card .strip{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+.one-card .strip::-webkit-scrollbar{display:none}
+.one-card .strip button{flex:none;position:relative;width:54px;height:54px;border-radius:14px;border:2px solid transparent;padding:0;overflow:hidden;background:#fff}
+.one-card .strip button.cur{border-color:var(--blue)}
+.one-card .strip img{width:100%;height:100%;object-fit:cover}
+.one-card .strip i{position:absolute;left:0;right:0;bottom:0;background:rgba(17,17,20,.6);color:#fff;font-style:normal;font-size:11px;font-weight:800;text-align:center}
+.one-card .strip i:empty{display:none}

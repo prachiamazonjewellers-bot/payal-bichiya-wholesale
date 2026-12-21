@@ -141,7 +141,7 @@ function renderCatalog(){
 let bulkOpen = false;
 function bulkAdd(cat, mode, files){
   const items = [];
-  const st = { mode, kg: '', pair: '' };
+  const st = { mode, kg: '', pair: '', cur: 0 };
   const sh = $('#sheet');
   bulkOpen = true;
   const addFiles = fs => {
@@ -155,7 +155,7 @@ function bulkAdd(cat, mode, files){
   };
   const keep = () => { // टाइप किए रेट न खोएँ
     st.kg = $('#b-kg')?.value ?? st.kg; st.pair = $('#b-pair')?.value ?? st.pair;
-    items.forEach((it, i) => { const k = $('#k' + i), p = $('#pr' + i); if (k) it.kg = k.value; if (p) it.pair = p.value; });
+    items.forEach((it, i) => { const k = $('#k' + i), p = $('#pr' + i); if (k) it.kg = k.value; if (p) it.pair = p.value.replace(/[^\d.]/g, ''); });
   };
   const paintStatus = () => {
     const done = items.filter(i => i.status === 'done').length, fail = items.filter(i => i.status === 'fail').length;
@@ -177,29 +177,42 @@ function bulkAdd(cat, mode, files){
           <label><small>जोड़ी का रेट ₹</small><input id="b-pair" type="number" inputmode="decimal" value="${esc(st.pair)}" placeholder="जैसे 95"></label></div>
         </div>
         <div class="bgrid">${items.map((it, i) => `<div class="bthumb"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>`).join('')}</div>`
-      : `
-        <div class="bcards">${items.map((it, i) => `
-          <div class="bcard">
-            <div class="bthumb"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><span class="n">${i+1}/${items.length}</span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>
-            <div class="bins big"><label><small>किलो का रेट ₹</small><input id="k${i}" type="number" inputmode="decimal" value="${esc(it.kg)}" placeholder="—"></label>
-            <label><small>जोड़ी का रेट ₹</small><input id="pr${i}" type="number" inputmode="decimal" value="${esc(it.pair)}" placeholder="—"></label></div>
-          </div>`).join('')}</div>`}
+      : (() => { const i = Math.min(st.cur, items.length - 1), it = items[i], last = i === items.length - 1; return `
+        <div class="one-card">
+          <div class="bthumb big1"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><span class="n">${i+1}/${items.length}</span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>
+          <div class="rnav">
+            <button type="button" class="arr" id="pv" aria-label="पिछली फ़ोटो" ${i ? '' : 'disabled'}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <label class="rate mid"><span>₹</span><input id="pr${i}" type="text" inputmode="numeric" enterkeyhint="${last ? 'done' : 'next'}" value="${esc(it.pair)}" placeholder="जोड़ी का रेट" aria-label="जोड़ी का रेट"></label>
+            <button type="button" class="arr p" id="nx" aria-label="${last ? 'सब सेव करें' : 'अगली फ़ोटो'}"><svg viewBox="0 0 24 24"><path d="${last ? 'M5 12.5l4.5 4.5L19 7' : 'M9 5l7 7-7 7'}"/></svg></button>
+          </div>
+          <div class="strip">${items.map((x, k) => `<button type="button" class="${k === i ? 'cur' : ''}" data-k="${k}"><img src="${esc(x.preview)}" alt="फ़ोटो ${k+1}"><i>${num(x.pair) ? '₹' + esc(x.pair) : (num(x.kg) ? 'किलो' : '')}</i></button>`).join('')}</div>
+        </div>`; })()}
       <div class="two" style="margin-top:14px"><label class="btn"><input type="file" accept="image/*" multiple id="bMore" hidden>${ic('photos')} गैलरी से</label><label class="btn"><input type="file" accept="image/*" capture="environment" id="bCam" hidden>${ic('camera')} और खींचें</label></div>
-      <p class="hint" style="margin:10px 2px 0">डिज़ाइन कोड अपने आप लगेंगे (${esc(nextCode(cat))} से आगे)। किलो या जोड़ी, कोई एक रेट काफ़ी है।</p>
+      <p class="hint" style="margin:10px 2px 0">डिज़ाइन कोड अपने आप लगेंगे (${esc(nextCode(cat))} से आगे)।${st.mode === 'one' ? ' किलो या जोड़ी, कोई एक रेट काफ़ी है।' : ' किलो का रेट बाद में डिज़ाइन खोलकर डाल सकते हैं।'}</p>
     </div>
     <div class="save-bar"><button class="btn blue" id="bs2">सब सेव करें (${items.length})</button></div>`;
     sh.hidden = false; document.body.classList.add('sheet-open');
     paintStatus();
     sh.querySelectorAll('.seg [data-m]').forEach(b => b.onclick = () => { keep(); st.mode = b.dataset.m; draw(); });
-    sh.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { keep(); const [it] = items.splice(+b.dataset.rm, 1); if (it.media) store.removeMedia(it.media.path, it.media.tpath).catch(()=>{}); it.removed = true; if (!items.length) return close(); draw(); });
-    $('#bMore').onchange = $('#bCam').onchange = e => { keep(); addFiles([...e.target.files]); e.target.value = ''; draw(); };
+    sh.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { keep(); const ri = +b.dataset.rm; const [it] = items.splice(ri, 1); if (st.cur >= items.length) st.cur = Math.max(0, items.length - 1); if (it.media) store.removeMedia(it.media.path, it.media.tpath).catch(()=>{}); it.removed = true; if (!items.length) return close(); draw(); });
+    $('#bMore').onchange = $('#bCam').onchange = e => { keep(); const n0 = items.length; addFiles([...e.target.files]); e.target.value = ''; if (items.length > n0) st.cur = n0; draw(); };
     const close = () => { bulkOpen = false; items.forEach(it => { if (it.media) store.removeMedia(it.media.path, it.media.tpath).catch(()=>{}); }); closeSheet(); };
     $('#bx').onclick = close;
+    if (st.mode === 'each') {
+      const go = k => { keep(); st.cur = k; draw(); const inp = $('#pr' + k); inp?.focus({ preventScroll: true }); };
+      const nx = () => st.cur < items.length - 1 ? go(st.cur + 1) : (keep(), $('#bs2').click());
+      $('#nx').onclick = nx;
+      $('#pv').onclick = () => go(st.cur - 1);
+      const inp = $('#pr' + st.cur);
+      if (inp) inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); nx(); } };
+      sh.querySelectorAll('.strip [data-k]').forEach(b => b.onclick = () => go(+b.dataset.k));
+      sh.querySelector('.strip .cur')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
     $('#bs2').onclick = async () => {
       keep();
       const rate = it => st.mode === 'one' ? { kg: st.kg, pair: st.pair } : { kg: it.kg, pair: it.pair };
       const missing = items.findIndex(it => !num(rate(it).kg) && !num(rate(it).pair));
-      if (missing >= 0) { toast(st.mode === 'one' ? 'किलो या जोड़ी का रेट डालें' : `फ़ोटो ${missing + 1} का रेट डालें`); (st.mode === 'one' ? $('#b-kg') : $('#k' + missing))?.focus(); return; }
+      if (missing >= 0) { toast(st.mode === 'one' ? 'किलो या जोड़ी का रेट डालें' : `फ़ोटो ${missing + 1} का रेट डालें`); if (st.mode === 'one') $('#b-kg')?.focus(); else { st.cur = missing; draw(); $('#pr' + missing)?.focus(); } return; }
       $('#bs2').disabled = true; $('#bs2').textContent = 'फ़ोटो अपलोड हो रही हैं…';
       // फ़ेल वाली दोबारा, बाकी का इंतज़ार
       await queue(items.filter(i => i.status === 'fail').map(i => { i.status = 'wait'; return i.job; }));

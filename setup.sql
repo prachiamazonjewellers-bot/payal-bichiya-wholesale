@@ -1,5 +1,5 @@
 -- ===== Supabase SQL Editor में यह पूरा पेस्ट करके "Run" दबाएँ =====
--- सबसे नीचे वाली लाइन में अपना ईमेल डालना न भूलें।
+-- दोबारा चलाना भी सुरक्षित है, कुछ नहीं बिगड़ेगा।
 
 create table if not exists products (
   id uuid primary key default gen_random_uuid(),
@@ -42,6 +42,12 @@ create policy "sab dekh sakte" on products for select using (true);
 create policy "admin badle" on products for all to authenticated using (is_admin()) with check (is_admin());
 create policy "sab dekh sakte" on settings for select using (true);
 create policy "admin badle" on settings for all to authenticated using (is_admin()) with check (is_admin());
+
+-- वेबसाइट को पढ़ने/लिखने की इजाज़त (नए Supabase प्रोजेक्ट में ज़रूरी)
+grant usage on schema public to anon, authenticated;
+grant select on products, settings to anon, authenticated;
+grant insert, update, delete on products, settings to authenticated;
+grant execute on function is_admin() to anon, authenticated;
 
 -- फ़ोटो रखने की जगह (एक फ़ाइल 5 MB तक; वेबसाइट फ़ोटो को पहले ही छोटा कर देती है)
 insert into storage.buckets (id, name, public, file_size_limit)

@@ -251,3 +251,16 @@ body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
 .fbar .seg{flex:1;margin:0}
 .fbar .sort-btn{white-space:nowrap;padding:0 12px}
 .post{content-visibility:auto;contain-intrinsic-size:auto 520px}
+
+/* ===== नया माल, सूचना, दुकान की जानकारी ===== */
+.badge.new{background:#34c759}
+.seg .new-tab{flex:.8}
+.notice{margin:10px 0 0;padding:11px 14px;border-radius:14px;background:light-dark(#fff4e5,#3a2a10);color:light-dark(#8a4b00,#ffcc80);font-size:15px;font-weight:600;line-height:1.45;white-space:pre-line}
+.shop-info{margin:26px 0 calc(30px + env(safe-area-inset-bottom,0px));padding:16px 18px;background:var(--card);border-radius:18px}
+.shop-info h2{margin:0 0 8px;font-size:19px}
+.shop-info ul{margin:0;padding:0;list-style:none}
+.shop-info li{padding:7px 0;font-size:15.5px;line-height:1.45}
+.shop-info li+li{border-top:.5px solid var(--sep)}
+.shop-info .wa-num{margin:10px 0 0;font-size:15.5px;font-weight:600}
+textarea.area{display:block;width:100%;border:0;background:transparent;padding:12px 16px;font-size:16px;line-height:1.5;resize:vertical;min-height:56px}
+textarea.area::placeholder{color:var(--ink2)}

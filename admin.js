@@ -285,7 +285,13 @@ function renderSettings(){
         <label class="field"><span>दुकान का नाम</span><input id="s-shopName" value="${esc(S.shopName)}"></label>
         <label class="field"><span>WhatsApp नंबर</span><input id="s-whatsapp" type="tel" inputmode="tel" value="${esc(S.whatsapp)}" placeholder="10 अंक का नंबर"></label>
       </div>
-      <p class="hint">यह नंबर रिकॉर्ड के लिए है।</p>
+      <p class="hint">यह नंबर ग्राहक पेज पर सबसे नीचे लिखा दिखेगा।</p>
+      <div class="group-h">📢 सूचना (ग्राहक पेज पर सबसे ऊपर)</div>
+      <div class="group"><textarea class="area" id="s-notice" rows="2" maxlength="200" placeholder="जैसे: आज 5 किलो से ऊपर कूरियर फ़्री">${esc(S.notice || '')}</textarea></div>
+      <p class="hint">खाली छोड़ेंगे तो कोई सूचना नहीं दिखेगी। हटानी हो तो मिटाकर सेव करें।</p>
+      <div class="group-h">🏪 दुकान की जानकारी (ग्राहक पेज पर सबसे नीचे)</div>
+      <div class="group"><textarea class="area" id="s-info" rows="5" placeholder="हर लाइन अलग दिखेगी">${esc(S.info || '')}</textarea></div>
+      <p class="hint">हर लाइन अलग दिखेगी। पता, शहर, डिलीवरी, पेमेंट, बदली के नियम लिख सकते हैं। WhatsApp नंबर भरा हो तो वह भी नीचे दिखेगा।</p>
       <div class="group-h">ग्राहकों के लिए कॉमन पासवर्ड (चाहें तो)</div>
       <div class="group">
         <label class="field"><span style="flex:1">ग्राहक लिंक पर पासवर्ड लगाएँ</span><input id="s-lock" class="switch" type="checkbox" ${S.custPass ? 'checked' : ''}></label>
@@ -311,7 +317,7 @@ function renderSettings(){
     let wa = $('#s-whatsapp').value.replace(/\D/g,''); if (wa.length === 10) wa = '91' + wa;
     const cp = $('#s-lock').checked ? $('#s-custPass').value.trim() : '';
     if ($('#s-lock').checked && !cp) { toast('ग्राहक पासवर्ड डालें'); return; }
-    const n = {...S, shopName: $('#s-shopName').value.trim() || DEFAULT_SETTINGS.shopName, whatsapp: wa, custPass: cp };
+    const n = {...S, shopName: $('#s-shopName').value.trim() || DEFAULT_SETTINGS.shopName, whatsapp: wa, custPass: cp, notice: $('#s-notice').value.trim(), info: $('#s-info').value.trim() };
     try { await store.saveSettings(n); S = n; toast('सेव हो गया'); renderSettings(); } catch (err) { toast('सेव नहीं हुआ: ' + (err.message||err)); }
   };
   $('#logout').onclick = async () => { await store.logout(); location.reload(); };

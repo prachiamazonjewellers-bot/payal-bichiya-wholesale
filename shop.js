@@ -5,11 +5,15 @@ const SORTS = { default: 'क्रम से', low: 'दाम: कम से �
 const SHORT = { default: 'क्रम', low: 'सस्ता ऊपर', high: 'महँगा ऊपर' };
 try { const s = localStorage.getItem('shop-sort'); if (SORTS[s]) view.sort = s; } catch {}
 
+const VIEWS = { ...CATS, new: 'नया माल' };
 function render(){
-  let list = PRODUCTS.filter(p => p.category === view.cat);
+  const hasNew = PRODUCTS.some(isNew);
+  $('#newTab').hidden = !hasNew;
+  if (view.cat === 'new' && !hasNew) view.cat = 'payal';
+  let list = view.cat === 'new' ? PRODUCTS.filter(isNew) : PRODUCTS.filter(p => p.category === view.cat);
   if (view.sort === 'low') list = list.slice().sort((a,b) => sortVal(a) - sortVal(b));
   else if (view.sort === 'high') list = list.slice().sort((a,b) => sortVal(b) - sortVal(a));
-  $('#bigTitle').textContent = CATS[view.cat];
+  $('#bigTitle').textContent = VIEWS[view.cat];
   $('#count').textContent = list.length + ' डिज़ाइन';
   $('#sortLabel').textContent = SHORT[view.sort];
   document.querySelectorAll('#catSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === view.cat));
@@ -20,13 +24,23 @@ function render(){
       ? `<video src="${esc(mediaUrl(m))}" controls playsinline preload="metadata"></video>`
       : `<img src="${esc(mediaUrl(m))}" alt="${esc(CATS[p.category] + ' ' + p.code)}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onload="this.parentNode.classList.add('ok')">`;
     return `<article class="post${out ? ' soldout' : ''}" id="p-${esc(p.id)}">
-      <div class="pimg">${img}${out ? '<span class="badge out">स्टॉक खत्म</span>' : ''}</div>
+      <div class="pimg">${img}${out ? '<span class="badge out">स्टॉक खत्म</span>' : isNew(p) ? '<span class="badge new">नया</span>' : ''}</div>
       <div class="pinfo">
         ${rk(p) ? `<div class="pr"><b>${inr(rk(p))}</b><small>किलो</small></div>` : ''}
         ${rp(p) ? `<div class="pr"><b>${inr(rp(p))}</b><small>जोड़ी</small></div>` : ''}
-        <span class="pcode">${esc(p.code)}</span>
+        <span class="pcode">${view.cat === 'new' ? esc(CATS[p.category]) + ' · ' : ''}${esc(p.code)}</span>
       </div></article>`;
   }).join('') || '<p class="empty">जल्द ही नए डिज़ाइन आएँगे</p>';
+  drawShopInfo();
+}
+// ऊपर सूचना और नीचे दुकान की जानकारी (एडमिन › सेटिंग से बदलती है)
+function drawShopInfo(){
+  const n = String(S.notice || '').trim();
+  $('#notice').hidden = !n; $('#notice').textContent = n;
+  const info = String(S.info || '').trim(), wa = String(S.whatsapp || '').replace(/\D/g, '');
+  const lines = info ? info.split(/\n+/).map(l => `<li>${esc(l)}</li>`).join('') : '';
+  $('#shopInfo').hidden = !lines && !wa;
+  $('#shopInfo').innerHTML = `<h2>${esc(S.shopName)}</h2>${lines ? `<ul>${lines}</ul>` : ''}${wa ? `<p class="wa-num">📞 WhatsApp: ${esc(wa.length === 12 && wa.startsWith('91') ? wa.slice(2) : wa)}</p>` : ''}`;
 }
 
 // पुराने लिंक (#p-…) खुलें तो उसी डिज़ाइन तक स्क्रॉल हो जाए
@@ -41,7 +55,7 @@ function goToProduct(id){
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('p-')) { goToProduct(h.slice(2)); return; }
-  if (h === 'payal' || h === 'bichiya') view.cat = h;
+  if (h === 'payal' || h === 'bichiya' || h === 'new') view.cat = h;
   render();
 }
 

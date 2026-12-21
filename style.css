@@ -193,7 +193,7 @@ body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
 .way{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--card);margin-bottom:10px;cursor:pointer;min-height:84px}
 .way input{display:none}
 .way-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:none}
-.way-ico.orange{background:#ff9500}.way-ico.blue{background:var(--blue)}
+.way-ico.orange{background:#ff9500}.way-ico.blue{background:var(--blue)}.way-ico.green{background:#34c759;font-size:24px}
 .way b{display:block;font-size:18px}
 .way small{display:block;font-size:14px;color:var(--ink2);line-height:1.35;margin-top:2px}
 .way i{margin-left:auto;font-style:normal;font-size:28px;color:var(--ink2)}

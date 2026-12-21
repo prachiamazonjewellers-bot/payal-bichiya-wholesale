@@ -99,20 +99,23 @@ let addCat = 'payal';
 function renderHome(){
   const n = c => PRODUCTS.filter(p => p.category === c).length;
   $('#view').innerHTML = `
-    <section class="hero"><h1>नया माल डालें</h1><p>3 आसान कदम</p></section>
+    <section class="hero"><h1>नया माल डालें</h1><p>3 आसान कदम · 3 तरीके</p></section>
     <div class="step"><span class="num">1</span><b>क्या डालना है?</b></div>
     <div class="pick2">
       ${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}">
         <svg viewBox="0 0 24 24">${k==='payal' ? '<path d="M3 9c2 4 4 6 9 6s7-2 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="15.5" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="15.5" r="1.6"/>' : '<ellipse cx="12" cy="15" rx="7" ry="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="8" r="3.2"/>'}</svg>
         <b>${l}</b><small>अभी ${n(k)} डिज़ाइन</small></button>`).join('')}
     </div>
-    <div class="step"><span class="num">2</span><b>रेट कैसे डालना है? <small>(दबाते ही गैलरी खुलेगी)</small></b></div>
+    <div class="step"><span class="num">2</span><b>कैसे डालना है?</b></div>
     <label class="way"><input type="file" accept="image/*" multiple data-mode="one">
       <span class="way-ico orange">₹</span>
       <span><b>सबका एक ही रेट</b><small>बहुत सारी ${CATS[addCat]} की फ़ोटो चुनें, फिर एक बार रेट लिखें</small></span><i>›</i></label>
     <label class="way"><input type="file" accept="image/*" multiple data-mode="each">
       <span class="way-ico blue">₹₹</span>
       <span><b>हर एक का अलग रेट</b><small>फ़ोटो चुनें, फिर हर फ़ोटो के नीचे उसका रेट लिखें</small></span><i>›</i></label>
+    <label class="way"><input type="file" accept="image/*" capture="environment" data-mode="each">
+      <span class="way-ico green">📷</span>
+      <span><b>अभी फ़ोटो खींचें</b><small>कैमरा खुलेगा: फ़ोटो खींचें, रेट लिखें, "और खींचें" से अगली</small></span><i>›</i></label>
     <div class="step"><span class="num">3</span><b>रेट लिखकर "सब सेव करें" दबाएँ</b></div>
     <p class="hint" style="margin:4px 4px 0">सेव होते ही माल ग्राहक वाले पेज पर दिखने लगेगा। पुराना माल देखने या बदलने के लिए नीचे "कैटलॉग" दबाएँ।</p>`;
   document.querySelectorAll('.pick').forEach(b => b.onclick = () => { addCat = b.dataset.cat; renderHome(); });
@@ -181,7 +184,7 @@ function bulkAdd(cat, mode, files){
             <div class="bins big"><label><small>किलो का रेट ₹</small><input id="k${i}" type="number" inputmode="decimal" value="${esc(it.kg)}" placeholder="—"></label>
             <label><small>जोड़ी का रेट ₹</small><input id="pr${i}" type="number" inputmode="decimal" value="${esc(it.pair)}" placeholder="—"></label></div>
           </div>`).join('')}</div>`}
-      <label class="btn" style="margin-top:14px"><input type="file" accept="image/*" multiple id="bMore" hidden>${PLUS} और फ़ोटो जोड़ें</label>
+      <div class="two" style="margin-top:14px"><label class="btn"><input type="file" accept="image/*" multiple id="bMore" hidden>${PLUS} गैलरी से</label><label class="btn"><input type="file" accept="image/*" capture="environment" id="bCam" hidden>📷 और खींचें</label></div>
       <p class="hint" style="margin:10px 2px 0">डिज़ाइन कोड अपने आप लगेंगे (${esc(nextCode(cat))} से आगे)। किलो या जोड़ी, कोई एक रेट काफ़ी है।</p>
     </div>
     <div class="save-bar"><button class="btn blue" id="bs2">सब सेव करें (${items.length})</button></div>`;
@@ -189,7 +192,7 @@ function bulkAdd(cat, mode, files){
     paintStatus();
     sh.querySelectorAll('.seg [data-m]').forEach(b => b.onclick = () => { keep(); st.mode = b.dataset.m; draw(); });
     sh.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { keep(); const [it] = items.splice(+b.dataset.rm, 1); if (it.media) store.removeMedia(it.media.path, it.media.tpath).catch(()=>{}); it.removed = true; if (!items.length) return close(); draw(); });
-    $('#bMore').onchange = e => { keep(); addFiles([...e.target.files]); draw(); };
+    $('#bMore').onchange = $('#bCam').onchange = e => { keep(); addFiles([...e.target.files]); e.target.value = ''; draw(); };
     const close = () => { bulkOpen = false; items.forEach(it => { if (it.media) store.removeMedia(it.media.path, it.media.tpath).catch(()=>{}); }); closeSheet(); };
     $('#bx').onclick = close;
     $('#bs2').onclick = async () => {

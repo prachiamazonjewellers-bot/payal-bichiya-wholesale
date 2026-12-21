@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#eef1fa">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612211405">
+<link rel="stylesheet" href="style.css?v=202612211409">
 </head>
 <body class="admin-mode">
 <div class="gate" id="login" hidden>
@@ -27,17 +27,19 @@
   <header class="nav scrolled"><span class="nav-title"><span data-ic="lock"></span>एडमिन</span></header>
   <main id="view"></main>
   <nav class="tabbar" id="admintab">
-    <a href="#add" data-tab="add"><span data-ic="add"></span><span>डालें</span></a>
+    <a href="#add" data-tab="add"><span data-ic="photos"></span><span>डालें</span></a>
     <a href="#catalog" data-tab="catalog"><span data-ic="grid"></span><span>कैटलॉग</span></a>
+    <label class="tab-cam" aria-label="फ़ोटो खींचें"><input type="file" accept="image/*" capture="environment" id="tabCam" hidden><span data-ic="camera"></span></label>
     <a href="#settings" data-tab="settings"><span data-ic="gear"></span><span>सेटिंग</span></a>
+    <a href="./" target="_blank" rel="noopener" data-tab="shop"><span data-ic="eye"></span><span>ग्राहक</span></a>
   </nav>
 </div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="config.js?v=202612211405"></script>
-<script src="core.js?v=202612211405"></script>
-<script src="admin.js?v=202612211405"></script>
+<script src="config.js?v=202612211409"></script>
+<script src="core.js?v=202612211409"></script>
+<script src="admin.js?v=202612211409"></script>
 </body>
 </html>

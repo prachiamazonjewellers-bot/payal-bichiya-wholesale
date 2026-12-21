@@ -99,12 +99,12 @@ let addCat = 'payal';
 function renderHome(){
   const n = c => PRODUCTS.filter(p => p.category === c).length;
   $('#view').innerHTML = `
-    <div class="c-cats">${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}"><b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>
     <div class="c-ways">
       <label class="way"><input type="file" accept="image/*" multiple data-mode="one"><span class="way-ico t-orange">${ic('rupee')}</span><b>एक रेट</b></label>
       <label class="way"><input type="file" accept="image/*" multiple data-mode="each"><span class="way-ico t-blue">${ic('tag')}</span><b>अलग रेट</b></label>
-      <label class="way"><input type="file" accept="image/*" capture="environment" data-mode="each"><span class="way-ico t-green">${ic('camera')}</span><b>कैमरा</b></label>
-    </div>`;
+    </div>
+    <div class="c-cats">${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}"><b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>`;
+  $('#view').classList.add('c-home');
   document.querySelectorAll('.pick').forEach(b => b.onclick = () => { addCat = b.dataset.cat; renderHome(); });
   document.querySelectorAll('.way input').forEach(inp => inp.onchange = () => { const f = [...inp.files]; inp.value = ''; if (f.length) bulkAdd(addCat, inp.dataset.mode, f); });
 }
@@ -155,7 +155,7 @@ function bulkAdd(cat, mode, files){
   };
   const draw = () => {
     sh.innerHTML = `
-    <div class="sheet-top"><button class="icon-btn" id="bx" aria-label="रद्द करें">${ic('x')}</button><b>${items.length} ${CATS[cat]}</b><span style="display:flex;gap:6px"><label class="icon-btn" aria-label="गैलरी से और"><input type="file" accept="image/*" multiple id="bMore" hidden>${ic('photos')}</label><label class="icon-btn" aria-label="और खींचें"><input type="file" accept="image/*" capture="environment" id="bCam" hidden>${ic('camera')}</label></span></div>
+    <div class="sheet-top"><button class="icon-btn" id="bx" aria-label="रद्द करें">${ic('x')}</button><b>${items.length} ${CATS[cat]}</b><span style="min-width:36px"></span></div>
     <div class="sheet-body bulk">
       <div class="seg"><button data-m="one" aria-pressed="${st.mode==='one'}">${ic('rupee')}एक रेट</button><button data-m="each" aria-pressed="${st.mode==='each'}">${ic('tag')}अलग रेट</button></div>
       <div class="progress big-p" id="bProg"><i></i></div><p class="hint c-stat" id="bStat"></p>
@@ -176,7 +176,7 @@ function bulkAdd(cat, mode, files){
           <div class="strip">${items.map((x, k) => `<button type="button" class="${k === i ? 'cur' : ''}" data-k="${k}"><img src="${esc(x.preview)}" alt="फ़ोटो ${k+1}"><i>${num(x.pair) ? '₹' + esc(x.pair) : (num(x.kg) ? 'किलो' : '')}</i></button>`).join('')}</div>
         </div>`; })()}
     </div>
-    <div class="save-bar"><button class="btn blue" id="bs2">${ic('check')}सेव (${items.length})</button></div>`;
+    <div class="save-bar c-sbar"><label class="c-ib2" aria-label="गैलरी से और"><input type="file" accept="image/*" multiple id="bMore" hidden>${ic('photos')}</label><label class="c-ib2 cam" aria-label="और खींचें"><input type="file" accept="image/*" capture="environment" id="bCam" hidden>${ic('camera')}</label><button class="btn blue" id="bs2">${ic('check')}सेव (${items.length})</button></div>`;
     sh.hidden = false; document.body.classList.add('sheet-open');
     paintStatus();
     sh.querySelectorAll('.seg [data-m]').forEach(b => b.onclick = () => { keep(); st.mode = b.dataset.m; draw(); });
@@ -313,6 +313,7 @@ function route(){
   else {
     closeSheet();
     tab = ['add','catalog','settings'].includes(h) ? h : 'add';
+    $('#view').classList.remove('c-home');
     ({ add: renderHome, catalog: renderCatalog, settings: renderSettings })[tab]();
     scrollTo(0, 0);
   }
@@ -331,6 +332,7 @@ async function showLogin(){
 function start(){
   $('#app').hidden = false;
   addEventListener('hashchange', () => { cameIn = true; route(); });
+  $('#tabCam').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (!f.length) return; if (tab !== 'add') { history.replaceState(null, '', '#add'); route(); } bulkAdd(addCat, 'each', f); };
   if (location.hash.startsWith('#e-')) renderCatalog();
   route();
 }

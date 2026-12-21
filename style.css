@@ -547,3 +547,20 @@ body.admin-mode{padding-bottom:calc(78px + var(--safe-b))}
 .admin-mode .bthumb.big1{height:min(46vh,380px)}
 .c-cats .pick{justify-content:center}
 .c-cats .pick b{flex:none}
+/* नीचे वाले बटन: बीच में बड़ा कैमरा */
+.admin-mode .tabbar{width:min(94vw,400px);align-items:center;overflow:visible}
+.admin-mode .tabbar a{padding:0 2px}
+.tab-cam{flex:none;width:60px;height:60px;margin:-22px 4px 0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(180deg,#3d9bff,#007aff);border:4px solid #fff;box-shadow:0 10px 24px rgba(0,122,255,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.tab-cam svg.i{width:28px;height:28px;stroke-width:2}
+.tab-cam:active{transform:scale(.94)}
+#view.c-home{min-height:calc(100dvh - 40px - var(--safe-t) - 96px - var(--safe-b));display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-bottom:8px;box-sizing:border-box}
+#view.c-home .c-ways{grid-template-columns:1fr 1fr;margin:0}
+#view.c-home .c-ways .way{padding:16px 4px}
+.c-camhint{display:flex;align-items:center;justify-content:center;gap:5px;margin:2px 0 0;font-size:12px;color:var(--ink2)}
+.c-camhint svg.i{width:15px;height:15px}
+.c-sbar{display:flex;gap:8px;align-items:center}
+.c-sbar .btn{flex:1;margin:0}
+.c-ib2{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.8);border:1px solid var(--glass-bd);color:var(--blue);box-shadow:var(--glass-sh)}
+.c-ib2.cam{width:52px;height:52px;background:linear-gradient(180deg,#46d07a,#1f8f46);color:#fff;border-color:transparent}
+.c-ib2 svg.i{width:21px;height:21px}
+.c-ib2.cam svg.i{width:25px;height:25px}

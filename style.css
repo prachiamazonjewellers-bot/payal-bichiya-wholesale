@@ -545,3 +545,5 @@ body.admin-mode{padding-bottom:calc(78px + var(--safe-b))}
 .c-form .btn{margin-top:2px}
 .c-acts-s{grid-template-columns:1fr 1fr auto}
 .admin-mode .bthumb.big1{height:min(46vh,380px)}
+.c-cats .pick{justify-content:center}
+.c-cats .pick b{flex:none}

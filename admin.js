@@ -99,13 +99,12 @@ let addCat = 'payal';
 function renderHome(){
   const n = c => PRODUCTS.filter(p => p.category === c).length;
   $('#view').innerHTML = `
-    <div class="c-cats">${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}">${ic(k)}<b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>
+    <div class="c-cats">${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}"><b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>
     <div class="c-ways">
       <label class="way"><input type="file" accept="image/*" multiple data-mode="one"><span class="way-ico t-orange">${ic('rupee')}</span><b>एक रेट</b></label>
       <label class="way"><input type="file" accept="image/*" multiple data-mode="each"><span class="way-ico t-blue">${ic('tag')}</span><b>अलग रेट</b></label>
       <label class="way"><input type="file" accept="image/*" capture="environment" data-mode="each"><span class="way-ico t-green">${ic('camera')}</span><b>कैमरा</b></label>
-    </div>
-    ${PRODUCTS.length ? `<div class="c-recent-h">${ic('spark')}नया डाला</div><div class="c-recent">${PRODUCTS.slice(0, 8).map(p => `<a href="#e-${esc(p.id)}">${p.media?.[0] ? mediaTag(p.media[0], '', true) : ''}<i>${esc(p.code)}</i></a>`).join('')}</div>` : ''}`;
+    </div>`;
   document.querySelectorAll('.pick').forEach(b => b.onclick = () => { addCat = b.dataset.cat; renderHome(); });
   document.querySelectorAll('.way input').forEach(inp => inp.onchange = () => { const f = [...inp.files]; inp.value = ''; if (f.length) bulkAdd(addCat, inp.dataset.mode, f); });
 }

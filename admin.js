@@ -213,7 +213,7 @@ function closeSheet(){ const sh = $('#sheet'); sh.hidden = true; sh.innerHTML = 
 
 /* ---------- सेटिंग ---------- */
 function renderSettings(){
-  const link = shopUrl();
+  const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl();
   $('#view').innerHTML = `
     <section class="hero"><h1>सेटिंग</h1></section>
     <div class="group-h">ग्राहकों वाला लिंक</div>

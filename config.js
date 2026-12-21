@@ -5,5 +5,6 @@ window.APP_CONFIG = {
   SUPABASE_URL: "https://aijkcrsjwnsabufgdwrk.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_0Bk92UGY8I1YyZzyqCEz9Q_f5tSexOG", // publishable key (खुली रखने वाली)
   ADMIN_EMAIL: "admin@payal-bichiya.in", // एडमिन लॉगिन (असली ईमेल नहीं, ताकि आपका ईमेल वेबसाइट पर न दिखे)
+  SHORT_LINK: "https://is.gd/payalghar", // ग्राहक को भेजने वाला छोटा लिंक
   BUCKET: "media"
 };

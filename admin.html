@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="पायल बिछिया">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612230645">
+<link rel="stylesheet" href="style.css?v=202612230657">
 </head>
 <body class="admin-mode">
 <div class="gate lg" id="login" hidden>
@@ -30,22 +30,32 @@
 </div>
 
 <div id="app" hidden>
-  <header class="nav scrolled"><span class="nav-title"><span data-ic="lock"></span>एडमिन</span></header>
+  <header class="nav scrolled"><button class="menu-btn" id="mnuBtn" aria-label="मेन्यू"><span data-ic="menu"></span><i class="upd-dot" id="updDot" hidden></i></button><span class="nav-title">पायल बिछिया</span></header>
   <main id="view"></main>
   <nav class="tabbar" id="admintab">
     <a href="#add" data-tab="add"><span data-ic="photos"></span><span>डालें</span></a>
-    <a href="#catalog" data-tab="catalog"><span data-ic="grid"></span><span>कैटलॉग</span></a>
     <label class="tab-cam" aria-label="फ़ोटो खींचें"><input type="file" accept="image/*" capture="environment" id="tabCam" hidden><span data-ic="camera"></span></label>
-    <a href="#settings" data-tab="settings"><span data-ic="gear"></span><span>सेटिंग</span></a>
-    <a href="./" target="_blank" rel="noopener" data-tab="shop"><span data-ic="eye"></span><span>ग्राहक</span></a>
+    <a href="#catalog" data-tab="catalog"><span data-ic="grid"></span><span>कैटलॉग</span></a>
   </nav>
+  <div class="drawer" id="drawer" hidden>
+    <div class="dr-back" id="drBack"></div>
+    <aside class="dr-panel">
+      <div class="dr-head"><img src="admin-192.png" alt=""><div><b>पायल बिछिया</b><small id="drVer">एडमिन</small></div></div>
+      <div class="dr-upd" id="drUpd" hidden></div>
+      <a class="dr-item" href="./" target="_blank" rel="noopener"><span data-ic="eye"></span>ग्राहक वाला पेज</a>
+      <button class="dr-item" id="drShare"><span data-ic="share"></span>ग्राहक लिंक भेजें</button>
+      <a class="dr-item" href="#settings"><span data-ic="gear"></span>सेटिंग और बैकअप</a>
+      <button class="dr-item" id="drCheck"><span data-ic="refresh"></span>अपडेट देखें</button>
+      <button class="dr-item red" id="drOut"><span data-ic="out"></span>लॉगआउट</button>
+    </aside>
+  </div>
 </div>
 
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="config.js?v=202612230645"></script>
-<script src="core.js?v=202612230645"></script>
-<script src="admin.js?v=202612230645"></script>
+<script src="config.js?v=202612230657"></script>
+<script src="core.js?v=202612230657"></script>
+<script src="admin.js?v=202612230657"></script>
 </body>
 </html>

@@ -268,6 +268,40 @@ function openItem(id){
 }
 function closeSheet(){ const sh = $('#sheet'); sh.hidden = true; sh.innerHTML = ''; document.body.classList.remove('sheet-open'); }
 
+/* ---------- साइड मेन्यू + अपडेट ---------- */
+const APP_VER = +((navigator.userAgent.match(/PayalAdminApp\/(\d+)/) || [])[1] || 0);
+let NEW_APP = null;
+function openDrawer(){ $('#drawer').hidden = false; requestAnimationFrame(() => $('#drawer').classList.add('open')); }
+function closeDrawer(){ const d = $('#drawer'); d.classList.remove('open'); setTimeout(() => d.hidden = true, 220); }
+function paintUpdate(){
+  $('#updDot').hidden = !NEW_APP;
+  const u = $('#drUpd'); u.hidden = !NEW_APP;
+  if (NEW_APP) u.innerHTML = `<b>${ic('spark')}नया ऐप वर्ज़न ${esc(NEW_APP.name)}</b>${NEW_APP.notes ? `<small>${esc(NEW_APP.notes)}</small>` : ''}<a class="btn blue" href="${esc(NEW_APP.url)}" target="_blank" rel="noopener">${ic('down')}अपडेट डाउनलोड करें</a>`;
+}
+async function getVersion(){ const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; return r.json(); }
+async function autoUpdateCheck(){
+  if (!APP_VER) return;
+  try { const v = await getVersion(); if (v.apk > APP_VER) { NEW_APP = { name: v.apk_name, url: v.apk_url, notes: v.notes }; paintUpdate(); } } catch {}
+}
+async function manualUpdateCheck(){
+  toast('अपडेट देख रहे हैं…');
+  try {
+    const v = await getVersion();
+    if (APP_VER && v.apk > APP_VER) { NEW_APP = { name: v.apk_name, url: v.apk_url, notes: v.notes }; paintUpdate(); toast('नया अपडेट आया है'); return; }
+    toast('सब नया है ✓ पेज ताज़ा हो रहा है');
+    setTimeout(() => location.reload(), 900);
+  } catch { toast('इंटरनेट नहीं है'); }
+}
+function setupDrawer(){
+  $('#drVer').textContent = APP_VER ? `एडमिन ऐप · वर्ज़न ${APP_VER}` : 'एडमिन';
+  $('#mnuBtn').onclick = openDrawer; $('#drBack').onclick = closeDrawer;
+  $('#drawer').querySelectorAll('a.dr-item').forEach(a => a.addEventListener('click', closeDrawer));
+  $('#drShare').onclick = () => { closeDrawer(); const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl(); share(S.shopName, link); };
+  $('#drCheck').onclick = manualUpdateCheck;
+  $('#drOut').onclick = async () => { await store.logout(); location.reload(); };
+  paintUpdate(); autoUpdateCheck();
+}
+
 /* ---------- एडमिन ऐप (फ़ोन में इंस्टॉल) ---------- */
 let installEv = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; if (tab === 'settings' && !$('#sheet:not([hidden])')) renderSettings(); });
@@ -340,6 +374,7 @@ async function showLogin(){
 }
 function start(){
   $('#app').hidden = false;
+  setupDrawer();
   addEventListener('hashchange', () => { cameIn = true; route(); });
   $('#tabCam').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (!f.length) return; if (tab !== 'add') { history.replaceState(null, '', '#add'); route(); } bulkAdd(addCat, 'each', f); };
   if (location.hash.startsWith('#e-')) renderCatalog();

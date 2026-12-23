@@ -577,3 +577,50 @@ body.admin-mode{padding-bottom:calc(78px + var(--safe-b))}
 .lg-card .btn{margin-top:14px!important;min-height:52px;font-size:17px}
 .lg-card .hint{margin:8px 0 0}
 .lg-top{display:block;width:100%;box-sizing:border-box;text-align:left}
+/* ===== साइड मेन्यू (☰) + बड़े आइकन ===== */
+.admin-mode .nav{justify-content:center;position:sticky}
+.menu-btn{position:absolute;left:8px;bottom:2px;width:44px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.menu-btn svg.i{width:28px;height:28px;stroke-width:2.2}
+.upd-dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.admin-mode .nav-title{font-size:16px}
+.drawer{position:fixed;inset:0;z-index:80}
+.dr-back{position:absolute;inset:0;background:rgba(17,17,20,.35);opacity:0;transition:opacity .2s}
+.dr-panel{position:absolute;left:0;top:0;bottom:0;width:min(80vw,320px);background:#f7f8fd;box-shadow:10px 0 40px rgba(17,17,20,.2);border-radius:0 26px 26px 0;
+  padding:calc(18px + var(--safe-t)) 12px calc(18px + var(--safe-b));transform:translateX(-102%);transition:transform .22s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+.drawer.open .dr-back{opacity:1}.drawer.open .dr-panel{transform:none}
+.dr-head{display:flex;align-items:center;gap:12px;padding:4px 6px 14px;border-bottom:1px solid rgba(17,17,20,.07);margin-bottom:6px}
+.dr-head img{width:52px;height:52px;border-radius:14px;box-shadow:0 6px 16px rgba(0,80,200,.25)}
+.dr-head b{display:block;font-size:18px}.dr-head small{display:block;font-size:12.5px;color:var(--ink2)}
+.dr-item{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:left;font:inherit;font-size:16px;font-weight:600;color:var(--ink);padding:13px 10px;border-radius:16px;text-decoration:none;cursor:pointer}
+.dr-item:active{background:rgba(0,122,255,.08)}
+.dr-item svg.i{width:26px;height:26px;color:var(--blue);flex:none}
+.dr-item.red,.dr-item.red svg.i{color:var(--red)}
+.dr-item.red{margin-top:auto}
+.dr-upd{background:linear-gradient(160deg,rgba(0,122,255,.12),rgba(0,122,255,.04));border:1px solid rgba(0,122,255,.2);border-radius:18px;padding:12px;margin-bottom:6px}
+.dr-upd b{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--blue)}
+.dr-upd b svg.i{width:18px;height:18px}
+.dr-upd small{display:block;color:var(--ink2);font-size:12.5px;margin:4px 0 10px}
+.dr-upd .btn{min-height:44px;text-decoration:none}
+/* बड़े आइकन */
+.admin-mode .tabbar{width:min(80vw,320px);padding:5px}
+.admin-mode .tabbar a{min-height:52px;font-size:12px}
+.admin-mode .tabbar a svg.i{width:26px;height:26px}
+.tab-cam{width:68px;height:68px;margin:-26px 10px 0}
+.tab-cam svg.i{width:32px;height:32px}
+body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
+#view.c-home{min-height:calc(100dvh - 44px - var(--safe-t) - 108px - var(--safe-b))}
+#view.c-home .c-ways .way{padding:20px 6px;gap:8px}
+.c-ways .way-ico{width:60px;height:60px;border-radius:18px}
+.c-ways .way-ico svg.i{width:32px;height:32px}
+.c-ways .way b{font-size:16px}
+.c-cats .pick{padding:14px 12px}
+.c-cats .pick b{font-size:17px}
+.c-cats .pick small{font-size:13px}
+.admin-mode .sheet-top .icon-btn svg.i{width:25px;height:25px}
+.admin-mode .arr{width:50px;height:50px}.admin-mode .arr svg{width:24px;height:24px}
+.c-ib{width:40px;height:40px}.c-ib svg.i,.c-ib svg{width:20px;height:20px}
+.c-ib2{width:48px;height:48px}.c-ib2.cam{width:56px;height:56px}
+.c-ib2 svg.i{width:24px;height:24px}.c-ib2.cam svg.i{width:28px;height:28px}
+.c-acts .btn svg.i{width:22px;height:22px}
+.c-in small svg.i{width:21px;height:21px}
+.c-find svg.i{width:18px;height:18px}

@@ -564,3 +564,16 @@ body.admin-mode{padding-bottom:calc(78px + var(--safe-b))}
 .c-ib2.cam{width:52px;height:52px;background:linear-gradient(180deg,#46d07a,#1f8f46);color:#fff;border-color:transparent}
 .c-ib2 svg.i{width:21px;height:21px}
 .c-ib2.cam svg.i{width:25px;height:25px}
+/* एडमिन लॉगिन */
+#login.lg{display:block;padding:0;min-height:100vh}
+.lg-top{margin:0;padding:calc(18px + var(--safe-t)) 22px 22px;border-radius:0 0 28px 28px;font-size:30px;font-weight:800;color:var(--ink);
+  background:linear-gradient(100deg,rgba(255,255,255,.92) 0%,rgba(240,246,255,.85) 55%,rgba(196,224,255,.9) 100%);border-bottom:1px solid var(--glass-bd);box-shadow:0 10px 30px rgba(40,72,150,.10)}
+.lg-card{margin:56px 14px 0;width:auto;max-width:520px;padding:22px 16px 16px!important;border-radius:28px!important}
+@media(min-width:560px){.lg-card{margin:56px auto 0}}
+.lg-card h1{font-size:21px;font-weight:800;margin:0 0 16px;letter-spacing:-.2px}
+.lg-pin{display:block;width:100%;box-sizing:border-box;height:64px;border:0;outline:0;border-radius:20px;background:rgba(120,130,150,.12);text-align:center;font-size:26px;font-weight:700;letter-spacing:12px;color:var(--ink);padding:0 12px}
+.lg-pin::placeholder{font-size:16px;letter-spacing:0;font-weight:600;color:#a1a1a8}
+.lg-pin:focus{background:rgba(120,130,150,.16);box-shadow:0 0 0 2px rgba(0,122,255,.35)}
+.lg-card .btn{margin-top:14px!important;min-height:52px;font-size:17px}
+.lg-card .hint{margin:8px 0 0}
+.lg-top{display:block;width:100%;box-sizing:border-box;text-align:left}

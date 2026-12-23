@@ -267,6 +267,12 @@ function openItem(id){
 }
 function closeSheet(){ const sh = $('#sheet'); sh.hidden = true; sh.innerHTML = ''; document.body.classList.remove('sheet-open'); }
 
+/* ---------- एडमिन ऐप (फ़ोन में इंस्टॉल) ---------- */
+let installEv = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; if (tab === 'settings' && !$('#sheet:not([hidden])')) renderSettings(); });
+addEventListener('appinstalled', () => { installEv = null; toast('एडमिन ऐप फ़ोन में आ गया'); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js', { scope: './admin' }).catch(() => {});
+
 /* ---------- सेटिंग ---------- */
 function renderSettings(){
   const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl();
@@ -287,6 +293,7 @@ function renderSettings(){
       <label class="btn" id="bkUpL" aria-label="बैकअप से वापस">${ic('up')}वापस<input type="file" id="bkUp" accept=".zip,application/zip" hidden></label>
       <button class="btn red" id="logout" aria-label="लॉगआउट">${ic('out')}</button>
     </div>
+    ${installEv ? `<button class="btn blue" id="instApp" style="margin-top:8px">${ic('down')}एडमिन ऐप फ़ोन में डालें</button>` : ''}
     <p class="hint c-stat" id="bkStat"></p>`;
   $('#bkDown').onclick = () => backupDownload($('#bkDown')).catch(err => { $('#bkDown').disabled = false; toast('बैकअप नहीं बना: ' + (err.message||err)); });
   $('#bkUp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) backupRestore(f).catch(err => toast('वापस नहीं आया: ' + (err.message||err))); };
@@ -302,6 +309,7 @@ function renderSettings(){
     try { await store.saveSettings(n); S = n; toast('सेव हो गया'); renderSettings(); } catch (err) { toast('सेव नहीं हुआ: ' + (err.message||err)); }
   };
   $('#logout').onclick = async () => { await store.logout(); location.reload(); };
+  if ($('#instApp')) $('#instApp').onclick = async () => { const ev = installEv; installEv = null; ev.prompt(); await ev.userChoice.catch(()=>{}); renderSettings(); };
 }
 
 /* ---------- रास्ते ---------- */

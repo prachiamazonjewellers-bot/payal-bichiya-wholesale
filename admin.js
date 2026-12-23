@@ -65,8 +65,9 @@ async function backupDownload(btn){
   stat.textContent = 'ZIP बन रहा है…';
   const blob = await zip.generateAsync({ type: 'blob' });
   const d = new Date(), name = `payal-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  if (window.PayalApp) { const r = new FileReader(); r.onload = () => PayalApp.saveFile(name, blob.type || 'application/zip', String(r.result).split(',')[1]); r.readAsDataURL(blob); } // फ़ोन ऐप में: शेयर से सेव
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
   stat.textContent = `बैकअप सेव हुआ: ${name} (${list.length} डिज़ाइन, ${(blob.size/1048576).toFixed(1)} MB)${miss ? ` · ${miss} फ़ोटो नहीं मिली` : ''}`;
   btn.disabled = false;
 }

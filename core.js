@@ -146,6 +146,7 @@ function demoStore(){
     async removeMedia(){},
     async login(email, pw){ if (pw !== '1234') throw new Error('पासवर्ड गलत है'); admin = true; try { sessionStorage.setItem('demo-admin','1'); } catch {} },
     async logout(){ admin = false; try { sessionStorage.removeItem('demo-admin'); } catch {} },
+    async changePin(email, oldPw, newPw){ if (oldPw !== '1234') throw new Error('पुराना पिन गलत है'); },
     async isAdmin(){ return admin; }
   };
 }
@@ -183,6 +184,12 @@ function supaStore(){
     async removeMedia(...paths){ paths = paths.filter(Boolean); if (paths.length) await sb.storage.from(B).remove(paths); },
     async login(email, pw){ const { error } = await sb.auth.signInWithPassword({ email, password: pw }); if (error) { const c = error.code || ''; throw new Error(!email ? 'config.js में ADMIN_EMAIL नहीं भरा है' : c === 'email_not_confirmed' ? 'यूज़र कन्फ़र्म नहीं है: Supabase में Auto Confirm के साथ दोबारा बनाएँ' : c === 'invalid_credentials' ? 'पासवर्ड गलत है, या ' + email + ' नाम का यूज़र Supabase में नहीं है' : 'लॉगिन नहीं हुआ: ' + (error.message || c)); } },
     async logout(){ await sb.auth.signOut(); },
+    async changePin(email, oldPw, newPw){
+      const a = await sb.auth.signInWithPassword({ email, password: oldPw });
+      if (a.error) throw new Error(a.error.code === 'invalid_credentials' ? 'पुराना पिन गलत है' : 'जाँच नहीं हुई: ' + (a.error.message || a.error.code));
+      const { error } = await sb.auth.updateUser({ password: newPw });
+      if (error) throw new Error(error.code === 'weak_password' ? 'नया पिन कम से कम 6 अंक का रखें' : error.code === 'same_password' ? 'नया पिन पुराने जैसा ही है' : 'पिन नहीं बदला: ' + (error.message || error.code));
+    },
     async isAdmin(){ const { data } = await sb.auth.getSession(); return !!data.session; }
   };
 }

@@ -302,8 +302,36 @@ function setupDrawer(){
   $('#drawer').querySelectorAll('a.dr-item').forEach(a => a.addEventListener('click', closeDrawer));
   $('#drShare').onclick = () => { closeDrawer(); const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl(); share(S.shopName, link); };
   $('#drCheck').onclick = manualUpdateCheck;
+  $('#drPin').onclick = () => { closeDrawer(); openPinSheet(); };
   $('#drOut').onclick = async () => { await store.logout(); location.reload(); };
   paintUpdate(); autoUpdateCheck();
+}
+
+/* ---------- पिन बदलना ---------- */
+function openPinSheet(){
+  const sh = $('#sheet');
+  const pin = (id, ph) => `<input id="${id}" class="lg-pin pin-in" type="password" inputmode="numeric" autocomplete="${id === 'pOld' ? 'current-password' : 'new-password'}" placeholder="${ph}" aria-label="${ph}">`;
+  sh.innerHTML = `
+    <div class="sheet-top"><button class="icon-btn" id="pX" aria-label="बंद करें">${ic('x')}</button><b>पिन बदलें</b><span style="min-width:36px"></span></div>
+    <div class="sheet-body"><form class="gate-box lg-card pin-card" id="pf">
+      <div class="lock-ico pin-ico">${ic('key')}</div>
+      ${pin('pOld', 'पुराना पिन')}${pin('pNew', 'नया पिन (कम से कम 6 अंक)')}${pin('pNew2', 'नया पिन दोबारा')}
+      <button class="btn blue" type="submit">${ic('check')}पिन बदलें</button>
+    </form></div>`;
+  sh.hidden = false; document.body.classList.add('sheet-open');
+  $('#pX').onclick = closeSheet;
+  $('#pOld').focus();
+  $('#pf').onsubmit = async e => {
+    e.preventDefault();
+    const o = $('#pOld').value, n = $('#pNew').value.trim(), n2 = $('#pNew2').value.trim();
+    if (!o) { toast('पुराना पिन डालें'); return $('#pOld').focus(); }
+    if (!/^\d{6,}$/.test(n)) { toast('नया पिन कम से कम 6 अंक का रखें (सिर्फ़ अंक)'); return $('#pNew').focus(); }
+    if (n !== n2) { toast('दोनों नए पिन एक जैसे नहीं हैं'); $('#pNew2').value = ''; return $('#pNew2').focus(); }
+    if (n === o) { toast('नया पिन पुराने जैसा ही है'); return; }
+    const btn = $('#pf button'); btn.disabled = true; btn.textContent = 'बदल रहे हैं…';
+    try { await store.changePin(CFG.ADMIN_EMAIL || '', o, n); closeSheet(); toast('पिन बदल गया ✓ अगली बार नया पिन डालें'); }
+    catch (err) { toast(err.message); btn.disabled = false; btn.innerHTML = ic('check') + 'पिन बदलें'; }
+  };
 }
 
 /* ---------- एडमिन ऐप (फ़ोन में इंस्टॉल) ---------- */

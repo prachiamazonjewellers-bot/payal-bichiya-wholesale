@@ -268,6 +268,10 @@ function openItem(id){
 }
 function closeSheet(){ const sh = $('#sheet'); sh.hidden = true; sh.innerHTML = ''; document.body.classList.remove('sheet-open'); }
 
+/* ---------- बटन दबाने पर हल्का वाइब्रेशन ---------- */
+function haptic(){ try { if (window.PayalApp && PayalApp.haptic) PayalApp.haptic(); else if (navigator.vibrate) navigator.vibrate(12); } catch {} }
+document.addEventListener('click', e => { if (e.target.closest('button, a, label, .switch')) haptic(); }, true);
+
 /* ---------- साइड मेन्यू + अपडेट ---------- */
 const APP_VER = +((navigator.userAgent.match(/PayalAdminApp\/(\d+)/) || [])[1] || 0);
 let NEW_APP = null;

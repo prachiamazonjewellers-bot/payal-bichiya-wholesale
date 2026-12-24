@@ -5,7 +5,10 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const CFG = window.APP_CONFIG || {};
-const CATS = { payal: 'पायल', bichiya: 'बिछिया' };
+const CATS = { payal: 'पायल', bichiya: 'बिछिया', kandora: 'कंदोरा', bracelet: 'ब्रेसलेट', chudi: 'चूड़ी' };
+// दूसरा रेट किस हिसाब से: जोड़ी या पीस
+const CAT_UNIT = { payal: 'जोड़ी', bichiya: 'जोड़ी', kandora: 'पीस', bracelet: 'पीस', chudi: 'जोड़ी' };
+const unitOf = c => CAT_UNIT[typeof c === 'string' ? c : c?.category] || 'जोड़ी';
 /* ===== आइकन: एक ही स्टाइल (outline, गोल किनारे) ===== */
 const IC = {
   lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',
@@ -65,7 +68,7 @@ const isNew = p => !!p.is_new || (p.created_at && Date.now() - new Date(p.create
 // हर डिज़ाइन पर दो फ़िक्स रेट: किलो का और जोड़ी का
 const rk = p => num(p.rate_kg), rp = p => num(p.rate_pair);
 const rateKgTxt = p => rk(p) ? inr(rk(p)) + '/किलो' : '';
-const ratePairTxt = p => rp(p) ? inr(rp(p)) + '/जोड़ी' : '';
+const ratePairTxt = p => rp(p) ? inr(rp(p)) + '/' + unitOf(p) : '';
 const sortVal = p => rk(p) || rp(p) * 25;
 
 /* ============ image compression ============ */
@@ -225,7 +228,7 @@ function waLink(text){
 }
 function waProduct(p){
   const r = [rateKgTxt(p), ratePairTxt(p)].filter(Boolean).join(' · ');
-  return waLink(`नमस्ते! होलसेल में यह ${CATS[p.category]} चाहिए:\nडिज़ाइन कोड: ${p.code}\nरेट: ${r}\n${productLink(p)}\n\nकितना माल चाहिए: ____ किलो / ____ जोड़ी\nशहर / पिनकोड: ____`);
+  return waLink(`नमस्ते! होलसेल में यह ${CATS[p.category]} चाहिए:\nडिज़ाइन कोड: ${p.code}\nरेट: ${r}\n${productLink(p)}\n\nकितना माल चाहिए: ____ किलो / ____ ${unitOf(p)}\nशहर / पिनकोड: ____`);
 }
 async function share(title, url){
   try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }

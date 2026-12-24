@@ -3,7 +3,7 @@
 
 create table if not exists products (
   id uuid primary key default gen_random_uuid(),
-  category text not null check (category in ('payal','bichiya')),
+  category text not null check (category in ('payal','bichiya','kandora','bracelet','chudi')),
   code text not null,
   title text,
   rate_kg numeric,     -- किलो का रेट

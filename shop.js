@@ -10,6 +10,9 @@ function render(){
   const hasNew = PRODUCTS.some(isNew);
   $('#newTab').hidden = !hasNew;
   if (view.cat === 'new' && !hasNew) view.cat = 'payal';
+  // जिस सामान में माल है, सिर्फ़ उसका बटन दिखे (पायल हमेशा)
+  document.querySelectorAll('#catSeg [data-cat]').forEach(b => { if (CATS[b.dataset.cat]) b.hidden = b.dataset.cat !== 'payal' && !PRODUCTS.some(p => p.category === b.dataset.cat); });
+  if (CATS[view.cat] && view.cat !== 'payal' && !PRODUCTS.some(p => p.category === view.cat)) view.cat = 'payal';
   let list = view.cat === 'new' ? PRODUCTS.filter(isNew) : PRODUCTS.filter(p => p.category === view.cat);
   if (view.sort === 'low') list = list.slice().sort((a,b) => sortVal(a) - sortVal(b));
   else if (view.sort === 'high') list = list.slice().sort((a,b) => sortVal(b) - sortVal(a));
@@ -27,7 +30,7 @@ function render(){
       <div class="pimg">${img}${out ? '<span class="badge out">स्टॉक खत्म</span>' : isNew(p) ? '<span class="badge new">नया</span>' : ''}</div>
       <div class="pinfo">
         ${rk(p) ? `<div class="pr"><b>${inr(rk(p))}</b><small>किलो</small></div>` : ''}
-        ${rp(p) ? `<div class="pr"><b>${inr(rp(p))}</b><small>जोड़ी</small></div>` : ''}
+        ${rp(p) ? `<div class="pr"><b>${inr(rp(p))}</b><small>${unitOf(p)}</small></div>` : ''}
         <span class="pcode">${view.cat === 'new' ? esc(CATS[p.category]) + ' · ' : ''}${esc(p.code)}</span>
       </div></article>`;
   }).join('') || '<p class="empty">जल्द ही नए डिज़ाइन आएँगे</p>';
@@ -55,7 +58,7 @@ function goToProduct(id){
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('p-')) { goToProduct(h.slice(2)); return; }
-  if (h === 'payal' || h === 'bichiya' || h === 'new') view.cat = h;
+  if (CATS[h] || h === 'new') view.cat = h;
   render();
 }
 

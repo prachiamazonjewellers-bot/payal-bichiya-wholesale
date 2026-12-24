@@ -7,7 +7,8 @@ const BACK = ic('back');
 function codeNums(cat){ return PRODUCTS.filter(p => p.category === cat).map(p => parseInt(String(p.code).replace(/\D/g,''))).filter(n => n); }
 function nextCode(cat, plus = 0){
   const nums = codeNums(cat);
-  return (cat === 'payal' ? 'P-' : 'B-') + ((nums.length ? Math.max(...nums) + 1 : (cat === 'payal' ? 101 : 201)) + plus);
+  const PRE = { payal: ['P-', 101], bichiya: ['B-', 201], kandora: ['K-', 301], bracelet: ['BR-', 401], chudi: ['C-', 501] }[cat] || ['X-', 901];
+  return PRE[0] + ((nums.length ? Math.max(...nums) + 1 : PRE[1]) + plus);
 }
 
 /* ---------- फ़ोटो छोटी करना: एक बार खोलकर दो साइज़ ---------- */
@@ -60,7 +61,7 @@ async function backupDownload(btn){
   }));
   zip.file('data.json', JSON.stringify({ app: 'payal-bichiya', version: 1, date: new Date().toISOString(), settings: S, products: rows }, null, 1));
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  zip.file('rate-list.csv', '\ufeff' + [['कोड','प्रकार','किलो रेट','जोड़ी रेट','स्टॉक','फ़ोटो'].map(q).join(','),
+  zip.file('rate-list.csv', '\ufeff' + [['कोड','प्रकार','किलो रेट','जोड़ी/पीस रेट','स्टॉक','फ़ोटो'].map(q).join(','),
     ...rows.map(p => [p.code, CATS[p.category], p.rate_kg, p.rate_pair, p.in_stock === false ? 'खत्म' : 'है', p.file || ''].map(q).join(','))].join('\r\n'));
   stat.textContent = 'ZIP बन रहा है…';
   const blob = await zip.generateAsync({ type: 'blob' });
@@ -163,7 +164,7 @@ function bulkAdd(cat, mode, files){
       ${st.mode === 'one' ? `
         <div class="rate-box">
           <div class="bins big"><label><small>₹ किलो</small><input id="b-kg" type="number" inputmode="decimal" value="${esc(st.kg)}" placeholder="जैसे 2200"></label>
-          <label><small>₹ जोड़ी</small><input id="b-pair" type="number" inputmode="decimal" value="${esc(st.pair)}" placeholder="जैसे 95"></label></div>
+          <label><small>₹ ${unitOf(cat)}</small><input id="b-pair" type="number" inputmode="decimal" value="${esc(st.pair)}" placeholder="जैसे 95"></label></div>
         </div>
         <div class="bgrid">${items.map((it, i) => `<div class="bthumb"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>`).join('')}</div>`
       : (() => { const i = Math.min(st.cur, items.length - 1), it = items[i], last = i === items.length - 1; return `
@@ -171,7 +172,7 @@ function bulkAdd(cat, mode, files){
           <div class="bthumb big1"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><span class="n">${i+1}/${items.length}</span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>
           <div class="rnav">
             <button type="button" class="arr" id="pv" aria-label="पिछली फ़ोटो" ${i ? '' : 'disabled'}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <label class="rate mid"><span>₹</span><input id="pr${i}" type="text" inputmode="numeric" enterkeyhint="${last ? 'done' : 'next'}" value="${esc(it.pair)}" placeholder="जोड़ी का रेट" aria-label="जोड़ी का रेट"></label>
+            <label class="rate mid"><span>₹</span><input id="pr${i}" type="text" inputmode="numeric" enterkeyhint="${last ? 'done' : 'next'}" value="${esc(it.pair)}" placeholder="${unitOf(cat)} का रेट" aria-label="${unitOf(cat)} का रेट"></label>
             <button type="button" class="arr p" id="nx" aria-label="${last ? 'सब सेव करें' : 'अगली फ़ोटो'}"><svg viewBox="0 0 24 24"><path d="${last ? 'M5 12.5l4.5 4.5L19 7' : 'M9 5l7 7-7 7'}"/></svg></button>
           </div>
           <div class="strip">${items.map((x, k) => `<button type="button" class="${k === i ? 'cur' : ''}" data-k="${k}"><img src="${esc(x.preview)}" alt="फ़ोटो ${k+1}"><i>${num(x.pair) ? '₹' + esc(x.pair) : (num(x.kg) ? 'किलो' : '')}</i></button>`).join('')}</div>
@@ -199,7 +200,7 @@ function bulkAdd(cat, mode, files){
       keep();
       const rate = it => st.mode === 'one' ? { kg: st.kg, pair: st.pair } : { kg: it.kg, pair: it.pair };
       const missing = items.findIndex(it => !num(rate(it).kg) && !num(rate(it).pair));
-      if (missing >= 0) { toast(st.mode === 'one' ? 'किलो या जोड़ी का रेट डालें' : `फ़ोटो ${missing + 1} का रेट डालें`); if (st.mode === 'one') $('#b-kg')?.focus(); else { st.cur = missing; draw(); $('#pr' + missing)?.focus(); } return; }
+      if (missing >= 0) { toast(st.mode === 'one' ? `किलो या ${unitOf(cat)} का रेट डालें` : `फ़ोटो ${missing + 1} का रेट डालें`); if (st.mode === 'one') $('#b-kg')?.focus(); else { st.cur = missing; draw(); $('#pr' + missing)?.focus(); } return; }
       $('#bs2').disabled = true; $('#bs2').textContent = 'अपलोड…';
       // फ़ेल वाली दोबारा, बाकी का इंतज़ार
       await queue(items.filter(i => i.status === 'fail').map(i => { i.status = 'wait'; return i.job; }));
@@ -234,7 +235,7 @@ function openItem(id){
       <div class="car c-car"><div class="car-item one" id="eimg">${m ? `<img src="${esc(mediaUrl(m))}" alt="">` : ''}</div></div>
       <div class="c-edit">
         <label class="c-in"><small>₹ किलो</small><input id="e-kg" type="number" inputmode="decimal" value="${esc(p.rate_kg ?? '')}"></label>
-        <label class="c-in"><small>₹ जोड़ी</small><input id="e-pair" type="number" inputmode="decimal" value="${esc(p.rate_pair ?? '')}"></label>
+        <label class="c-in"><small>₹ ${unitOf(p)}</small><input id="e-pair" type="number" inputmode="decimal" value="${esc(p.rate_pair ?? '')}"></label>
         <label class="c-in"><small>कोड</small><input id="e-code" value="${esc(p.code)}"></label>
         <label class="c-in c-sw"><small>स्टॉक</small><input id="e-stock" class="switch" type="checkbox" ${p.in_stock !== false ? 'checked' : ''}></label>
       </div>
@@ -250,7 +251,7 @@ function openItem(id){
   };
   const save = async () => {
     const d = {...p, rate_kg: $('#e-kg').value, rate_pair: $('#e-pair').value, code: $('#e-code').value.trim() || p.code, in_stock: $('#e-stock').checked };
-    if (!num(d.rate_kg) && !num(d.rate_pair)) { toast('किलो या जोड़ी का रेट डालें'); return; }
+    if (!num(d.rate_kg) && !num(d.rate_pair)) { toast(`किलो या ${unitOf(p)} का रेट डालें`); return; }
     if (newMedia) d.media = [newMedia];
     try {
       const saved = await store.saveProduct(d);

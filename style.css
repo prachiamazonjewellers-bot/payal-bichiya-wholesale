@@ -629,3 +629,11 @@ body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
 .pin-card .lg-pin{height:56px;font-size:22px;letter-spacing:8px}
 .pin-ico{margin:0 auto 6px!important;width:60px;height:60px;border-radius:18px;background:linear-gradient(180deg,#3d9bff,#007aff)!important}
 .pin-ico svg.i{width:30px;height:30px;color:#fff}
+/* 5 तरह का सामान: पायल, बिछिया, कंदोरा, ब्रेसलेट, चूड़ी */
+.c-cats{grid-template-columns:repeat(3,1fr)!important}
+.c-cats .pick{flex-direction:column;gap:2px!important;padding:10px 4px!important}
+.c-cats .pick b{font-size:15px!important}
+.c-top .seg,.fbar #catSeg{overflow-x:auto;scrollbar-width:none;justify-content:flex-start;flex-wrap:nowrap}
+.c-top .seg::-webkit-scrollbar,.fbar #catSeg::-webkit-scrollbar{display:none}
+.c-top .seg button,.fbar #catSeg button{flex:none;padding:4px 12px;white-space:nowrap}
+.fbar #catSeg button[hidden]{display:none}

@@ -7,7 +7,7 @@ const BACK = ic('back');
 function codeNums(cat){ return PRODUCTS.filter(p => p.category === cat).map(p => parseInt(String(p.code).replace(/\D/g,''))).filter(n => n); }
 function nextCode(cat, plus = 0){
   const nums = codeNums(cat);
-  const PRE = { payal: ['P-', 101], bichiya: ['B-', 201], kandora: ['K-', 301], bracelet: ['BR-', 401], chudi: ['C-', 501] }[cat] || ['X-', 901];
+  const PRE = { payal: ['P-', 101], bichiya: ['B-', 201], kandora: ['K-', 301], bracelet: ['BR-', 401], chudi: ['C-', 501], chain: ['CH-', 601] }[cat] || ['X-', 901];
   return PRE[0] + ((nums.length ? Math.max(...nums) + 1 : PRE[1]) + plus);
 }
 

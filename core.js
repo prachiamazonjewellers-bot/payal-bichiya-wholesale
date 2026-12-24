@@ -5,9 +5,9 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const CFG = window.APP_CONFIG || {};
-const CATS = { payal: 'पायल', bichiya: 'बिछिया', kandora: 'कंदोरा', bracelet: 'ब्रेसलेट', chudi: 'चूड़ी' };
+const CATS = { payal: 'पायल', bichiya: 'बिछिया', kandora: 'कंदोरा', bracelet: 'ब्रेसलेट', chudi: 'चूड़ी', chain: 'चेन' };
 // दूसरा रेट किस हिसाब से: जोड़ी या पीस
-const CAT_UNIT = { payal: 'जोड़ी', bichiya: 'जोड़ी', kandora: 'पीस', bracelet: 'पीस', chudi: 'जोड़ी' };
+const CAT_UNIT = { payal: 'जोड़ी', bichiya: 'जोड़ी', kandora: 'पीस', bracelet: 'पीस', chudi: 'जोड़ी', chain: 'पीस' };
 const unitOf = c => CAT_UNIT[typeof c === 'string' ? c : c?.category] || 'जोड़ी';
 /* ===== आइकन: एक ही स्टाइल (outline, गोल किनारे) ===== */
 const IC = {

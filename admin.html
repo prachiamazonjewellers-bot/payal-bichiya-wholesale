@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>एडमिन पैनल</title>
-<meta name="claude:search" content="The shop owner's admin panel for a wholesale anklet and toe ring catalogue, opened with a password. The home screen is only for adding stock in three steps; a separate catalogue tab lists everything. The owner adds many anklets (payal) or toe rings (bichiya) at once, one photo per design, with one shared rate or a separate per-kilo and per-pair rate for each, marks stock, and copies the customer link. Light iOS liquid-glass style with blue accents.">
+<meta name="claude:search" content="The shop owner's admin panel for a wholesale jewellery catalogue (silver items, and mangalsutra and katori mala, switched at the top), opened with a password. The home screen is only for adding stock in three steps; a separate catalogue tab lists everything. The owner adds many anklets (payal) or toe rings (bichiya) at once, one photo per design, with one shared rate or a separate per-kilo and per-pair rate for each, marks stock, and copies the customer link. Light iOS liquid-glass style with blue accents.">
 <meta name="theme-color" content="#eef1fa">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="admin-manifest.json">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="पायल बिछिया">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=202612240558">
+<link rel="stylesheet" href="style.css?v=202612261230">
 </head>
 <body class="admin-mode">
 <div class="gate lg" id="login" hidden>
@@ -30,7 +30,7 @@
 </div>
 
 <div id="app" hidden>
-  <header class="nav scrolled"><button class="menu-btn" id="mnuBtn" aria-label="मेन्यू"><span data-ic="menu"></span><i class="upd-dot" id="updDot" hidden></i></button><span class="nav-title">पायल बिछिया</span></header>
+  <header class="nav scrolled"><button class="menu-btn" id="mnuBtn" aria-label="मेन्यू"><span data-ic="menu"></span><i class="upd-dot" id="updDot" hidden></i></button><span class="nav-title">प्राची ज्वेलर्स</span></header>
   <main id="view"></main>
   <nav class="tabbar" id="admintab">
     <a href="#add" data-tab="add"><span data-ic="photos"></span><span>डालें</span></a>
@@ -42,8 +42,8 @@
     <aside class="dr-panel">
       <div class="dr-head"><img src="admin-192.png" alt=""><div><b>पायल बिछिया</b><small id="drVer">एडमिन</small></div></div>
       <div class="dr-upd" id="drUpd" hidden></div>
-      <a class="dr-item" href="./" target="_blank" rel="noopener"><span data-ic="eye"></span>ग्राहक वाला पेज</a>
-      <button class="dr-item" id="drShare"><span data-ic="share"></span>ग्राहक लिंक भेजें</button>
+      <a class="dr-item" id="drShop" href="./" target="_blank" rel="noopener"><span data-ic="eye"></span>ग्राहक वाला पेज&nbsp;<small id="drShopL"></small></a>
+      <button class="dr-item" id="drShare"><span data-ic="share"></span>ग्राहक लिंक भेजें&nbsp;<small id="drShareL"></small></button>
       <a class="dr-item" href="#settings"><span data-ic="gear"></span>सेटिंग और बैकअप</a>
       <button class="dr-item" id="drPin"><span data-ic="key"></span>पिन बदलें</button>
       <button class="dr-item" id="drCheck"><span data-ic="refresh"></span>अपडेट देखें</button>
@@ -55,8 +55,8 @@
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="config.js?v=202612240558"></script>
-<script src="core.js?v=202612240558"></script>
-<script src="admin.js?v=202612240558"></script>
+<script src="config.js?v=202612261230"></script>
+<script src="core.js?v=202612261230"></script>
+<script src="admin.js?v=202612261230"></script>
 </body>
 </html>

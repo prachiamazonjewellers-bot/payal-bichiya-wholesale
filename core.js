@@ -5,9 +5,17 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 const CFG = window.APP_CONFIG || {};
-const CATS = { payal: 'पायल', bichiya: 'बिछिया', kandora: 'कंदोरा', bracelet: 'ब्रेसलेट', chudi: 'चूड़ी', chain: 'चेन' };
+const CATS = { payal: 'पायल', bichiya: 'बिछिया', kandora: 'कंदोरा', bracelet: 'ब्रेसलेट', chudi: 'चूड़ी', chain: 'चेन',
+  micro_ms: 'माइक्रो मंगलसूत्र', micro_km: 'माइक्रो कटोरी माला', chalu_ms: 'चालू मंगलसूत्र', chalu_km: 'चालू कटोरी माला' };
+// दो हिस्से: सिल्वर (पुराना ग्राहक लिंक) और मंगलसूत्र (अलग ग्राहक लिंक: mangalsutra/)। डेटा, लॉगिन और फ़ोटो एक ही जगह।
+const SECTIONS = {
+  silver: { name: 'सिल्वर', title: 'पायल बिछिया', path: '', cats: ['payal','bichiya','kandora','bracelet','chudi','chain'] },
+  mangal: { name: 'मंगलसूत्र', title: 'मंगलसूत्र माला', path: 'mangalsutra/', cats: ['micro_ms','micro_km','chalu_ms','chalu_km'] }
+};
+const sectionOf = c => Object.keys(SECTIONS).find(k => SECTIONS[k].cats.includes(c)) || 'silver';
+const hasKilo = c => sectionOf(typeof c === 'string' ? c : c?.category) !== 'mangal'; // मंगलसूत्र/माला का रेट सिर्फ़ पीस से
 // दूसरा रेट किस हिसाब से: जोड़ी या पीस
-const CAT_UNIT = { payal: 'जोड़ी', bichiya: 'जोड़ी', kandora: 'पीस', bracelet: 'पीस', chudi: 'जोड़ी', chain: 'पीस' };
+const CAT_UNIT = { payal: 'जोड़ी', bichiya: 'जोड़ी', kandora: 'पीस', bracelet: 'पीस', chudi: 'जोड़ी', chain: 'पीस', micro_ms: 'पीस', micro_km: 'पीस', chalu_ms: 'पीस', chalu_km: 'पीस' };
 const unitOf = c => CAT_UNIT[typeof c === 'string' ? c : c?.category] || 'जोड़ी';
 /* ===== आइकन: एक ही स्टाइल (outline, गोल किनारे) ===== */
 const IC = {
@@ -99,6 +107,14 @@ function bichiyaSVG(bg, n){
   for (let i=0;i<5+n;i++){ const a=i/(5+n)*Math.PI*2; petals += `<ellipse cx="${200+Math.cos(a)*26}" cy="${150+Math.sin(a)*26}" rx="18" ry="12" transform="rotate(${a*180/Math.PI} ${200+Math.cos(a)*26} ${150+Math.sin(a)*26})" fill="url(#s)" stroke="#8a8f98"/>`; }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="s" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#d9dde2"/><stop offset="1" stop-color="#9ca2aa"/></radialGradient></defs><rect width="400" height="400" fill="${bg}"/><ellipse cx="200" cy="335" rx="120" ry="14" fill="#000" opacity=".08"/><ellipse cx="200" cy="245" rx="110" ry="58" fill="none" stroke="#c9cdd3" stroke-width="16"/><ellipse cx="200" cy="245" rx="110" ry="58" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>${petals}<circle cx="200" cy="150" r="14" fill="url(#s)" stroke="#7d828a"/></svg>`;
 }
+function malaSVG(bg, n, katori){
+  let beads = '';
+  for (let i=0;i<=40;i++){ const a = Math.PI*(1.12 - i/40*1.24) , x=200+Math.cos(a)*(120-n*6), y=(i===0||i===40?70:70)+Math.sin(a)*205; const gold = i%(4+n)===0;
+    beads += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${gold?7:6}" fill="url(#${gold?'g':'k'})"/>`; }
+  const pend = katori ? `<path d="M158 282a20 20 0 0 0 40 0zM202 282a20 20 0 0 0 40 0z" fill="url(#g)" stroke="#a87412"/><circle cx="200" cy="284" r="5" fill="#b3202c"/>`
+    : `<path d="M200 270l${26+n*4} 24-${26+n*4} 40-${26+n*4}-40z" fill="url(#g)" stroke="#a87412"/><circle cx="200" cy="298" r="8" fill="#b3202c"/><circle cx="200" cy="346" r="6" fill="url(#g)"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e2b13c"/><stop offset="1" stop-color="#a87412"/></radialGradient><radialGradient id="k" cx=".35" cy=".3"><stop offset="0" stop-color="#777"/><stop offset=".5" stop-color="#222"/><stop offset="1" stop-color="#000"/></radialGradient></defs><rect width="400" height="400" fill="${bg}"/>${beads}${pend}<text x="200" y="388" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#8a7a66">नमूना</text></svg>`;
+}
 const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 function sampleProducts(){
   const bgs = ['#f4e9e1','#e5eef5','#efe9f6','#eaf3ea','#f6efe0','#f3e6ea'];
@@ -119,7 +135,10 @@ function sampleProducts(){
   const mk = (cat, a, i) => ({ id:'s'+cat+i, category:cat, code:a[0], title:a[1], rate_kg:a[2], rate_pair:a[3], is_new:a[4], description:a[5],
     in_stock: !(cat==='payal' && i===4), sort: 0, created_at: '2000-01-0' + (9 - i),
     media: [0,1,2].slice(0, i%3+1).map(k => ({ type:'image', url: svgUrl((cat==='payal'?payalSVG:bichiyaSVG)(bgs[(i+k)%6], (i+k)%3)) })) });
-  return [...P.map((a,i)=>mk('payal',a,i)), ...B.map((a,i)=>mk('bichiya',a,i))];
+  const M = { micro_ms: ['MM-',101,180], micro_km: ['MK-',201,240], chalu_ms: ['CM-',301,45], chalu_km: ['CK-',401,65] };
+  const ms = Object.entries(M).flatMap(([cat,[pre,no,rate]]) => [0,1,2].map(i => ({ id:'s'+cat+i, category:cat, code:pre+(no+i), title:'', rate_kg:null, rate_pair:rate+i*rate*.25, is_new:false, description:'', in_stock:true, sort:0, created_at:'2000-01-0'+(9-i),
+    media:[{ type:'image', url: svgUrl(malaSVG(bgs[(i+no)%6], i, cat.endsWith('km'))) }] })));
+  return [...P.map((a,i)=>mk('payal',a,i)), ...B.map((a,i)=>mk('bichiya',a,i)), ...ms];
 }
 
 /* ============ data stores ============ */
@@ -130,7 +149,7 @@ function demoStore(){
   let hub = null; try { hub = window.parent !== window ? window.parent.__payalHub || null : null; } catch {}
   let bc = null; try { bc = new BroadcastChannel('payal-demo'); } catch {}
   let dbp = null;
-  try { dbp = new Promise((res, rej) => { const r = indexedDB.open('payal-demo-3', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); } catch { dbp = null; }
+  try { dbp = new Promise((res, rej) => { const r = indexedDB.open('payal-demo-4', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); } catch { dbp = null; }
   const idb = async (mode, fn) => { if (!dbp) return; const db = await dbp; return new Promise((res, rej) => { const tx = db.transaction('kv', mode); const q = fn(tx.objectStore('kv')); tx.oncomplete = () => res(q && q.result); tx.onerror = () => rej(tx.error); }); };
   const load = async () => { try { const s = await idb('readonly', st => st.get('state')); if (s && s.products) state = s; } catch {} return state; };
   const persist = async () => { await idb('readwrite', s => s.put(state, 'state')).catch(()=>{}); hub && hub.listeners.forEach(f => { try { f(); } catch {} }); try { bc && bc.postMessage('changed'); } catch {} };
@@ -220,15 +239,16 @@ function mediaTag(m, opts = '', small = false){
 
 /* ============ links ============ */
 // ग्राहक वाली वेबसाइट का पता (एडमिन पेज से भी सही बनेगा)
-const shopUrl = () => new URL('./', location.href).href.replace(/admin\.html.*$/, '');
-const productLink = p => shopUrl() + '#p-' + p.id;
+const shopUrl = () => new URL('./', location.href).href.replace(/admin\.html.*$/, '').replace(/mangalsutra\/$/, '');
+const sectionUrl = sec => (sec === 'mangal' ? CFG.SHORT_LINK_MANGAL : CFG.SHORT_LINK) || shopUrl() + SECTIONS[sec].path;
+const productLink = p => shopUrl() + SECTIONS[sectionOf(p.category)].path + '#p-' + p.id;
 function waLink(text){
   const n = String(S.whatsapp || '').replace(/\D/g, '');
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 function waProduct(p){
   const r = [rateKgTxt(p), ratePairTxt(p)].filter(Boolean).join(' · ');
-  return waLink(`नमस्ते! होलसेल में यह ${CATS[p.category]} चाहिए:\nडिज़ाइन कोड: ${p.code}\nरेट: ${r}\n${productLink(p)}\n\nकितना माल चाहिए: ____ किलो / ____ ${unitOf(p)}\nशहर / पिनकोड: ____`);
+  return waLink(`नमस्ते! होलसेल में यह ${CATS[p.category]} चाहिए:\nडिज़ाइन कोड: ${p.code}\nरेट: ${r}\n${productLink(p)}\n\nकितना माल चाहिए: ${hasKilo(p) ? '____ किलो / ' : ''}____ ${unitOf(p)}\nशहर / पिनकोड: ____`);
 }
 async function share(title, url){
   try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>मंगलसूत्र और कटोरी माला होलसेल</title>
+<meta name="claude:search" content="A wholesale catalogue of mangalsutra and katori mala: large photos in one scrolling feed with the per-piece price and design code under each. Customers switch between micro and chalu mangalsutra and katori mala, and sort by price. Light iOS glass style.">
+<meta name="description" content="मंगलसूत्र और कटोरी माला होलसेल — फ़ोटो और रेट।">
+<meta property="og:title" content="मंगलसूत्र और कटोरी माला होलसेल">
+<meta property="og:description" content="हर डिज़ाइन की फ़ोटो और रेट।">
+<meta name="theme-color" content="#eef1fa">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="प्राची ज्वेलर्स">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../style.css?v=202612261230">
+</head>
+<body class="shop-mangal">
+<div class="gate" id="gate" hidden>
+  <form class="gate-box" id="gf">
+    <div class="lock-ico" data-ic="lock"></div>
+    <h1 id="gateName"></h1>
+    <p>डिज़ाइन देखने के लिए पासवर्ड डालें</p>
+    <div class="group"><label class="field"><span>पासवर्ड</span><input id="gp" type="password" inputmode="numeric" autocomplete="off" required></label></div>
+    <button class="btn blue" type="submit">खोलें</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <main>
+    <div class="notice" id="notice" hidden></div>
+    <p class="shop" id="shopName"></p>
+    <h1 class="big" id="bigTitle">माइक्रो मंगलसूत्र</h1>
+    <p class="count" id="count"></p>
+    <div class="fbar" id="fbar">
+      <div class="seg" id="catSeg" role="tablist">
+        <button data-cat="micro_ms" role="tab">माइक्रो मंगलसूत्र</button>
+        <button data-cat="micro_km" role="tab" hidden>माइक्रो कटोरी माला</button>
+        <button data-cat="chalu_ms" role="tab" hidden>चालू मंगलसूत्र</button>
+        <button data-cat="chalu_km" role="tab" hidden>चालू कटोरी माला</button>
+        <button data-cat="new" role="tab" id="newTab" class="new-tab" hidden><span data-ic="spark"></span>नया</button>
+      </div>
+      <div class="sort-wrap">
+        <button class="sort-btn" id="sortBtn" aria-haspopup="menu" aria-expanded="false" aria-label="क्रम बदलें"><span data-ic="sort"></span><span id="sortLabel"></span></button>
+        <div class="menu" id="sortMenu" role="menu" hidden></div>
+      </div>
+    </div>
+    <div class="feed" id="grid"></div>
+    <footer class="shop-info" id="shopInfo" hidden></footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>window.SHOP_SECTION = 'mangal';</script>
+<script src="../config.js?v=202612261230"></script>
+<script src="../core.js?v=202612261230"></script>
+<script src="../shop.js?v=202612261230"></script>
+</body>
+</html>

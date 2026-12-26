@@ -1,13 +1,19 @@
 /* एडमिन पेज: एक फ़ोटो = एक डिज़ाइन। एक साथ बहुत सारे डिज़ाइन, एक रेट या अलग-अलग रेट से */
 {
 let tab = 'add';
+// ऊपर का बटन: सिल्वर / मंगलसूत्र — पूरा पैनल उसी हिस्से का माल दिखाता है
+let sec = 'silver'; try { if (localStorage.getItem('admin-sec') === 'mangal') sec = 'mangal'; } catch {}
+const secCats = () => SECTIONS[sec].cats.map(k => [k, CATS[k]]);
+function setSec(s){ if (!SECTIONS[s] || s === sec) return; sec = s; addCat = catCat = SECTIONS[s].cats[0]; catQ = ''; try { localStorage.setItem('admin-sec', s); } catch {} }
+const secSeg = () => `<div class="seg sec-seg">${Object.entries(SECTIONS).map(([k,x]) => `<button data-sec="${k}" aria-pressed="${sec===k}">${x.name}</button>`).join('')}</div>`;
+function wireSec(redraw){ document.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { setSec(b.dataset.sec); redraw(); }); }
 const PLUS = ic('plus');
 const BACK = ic('back');
 
 function codeNums(cat){ return PRODUCTS.filter(p => p.category === cat).map(p => parseInt(String(p.code).replace(/\D/g,''))).filter(n => n); }
 function nextCode(cat, plus = 0){
   const nums = codeNums(cat);
-  const PRE = { payal: ['P-', 101], bichiya: ['B-', 201], kandora: ['K-', 301], bracelet: ['BR-', 401], chudi: ['C-', 501], chain: ['CH-', 601] }[cat] || ['X-', 901];
+  const PRE = { payal: ['P-', 101], bichiya: ['B-', 201], kandora: ['K-', 301], bracelet: ['BR-', 401], chudi: ['C-', 501], chain: ['CH-', 601], micro_ms: ['MM-', 101], micro_km: ['MK-', 201], chalu_ms: ['CM-', 301], chalu_km: ['CK-', 401] }[cat] || ['X-', 901];
   return PRE[0] + ((nums.length ? Math.max(...nums) + 1 : PRE[1]) + plus);
 }
 
@@ -79,7 +85,7 @@ async function backupRestore(file){
   const dj = zip.file('data.json'); if (!dj) throw new Error('यह हमारी बैकअप फ़ाइल नहीं है');
   const data = JSON.parse(await dj.async('string'));
   const have = new Set((await store.listProducts()).map(p => p.id));
-  const todo = (data.products || []).filter(p => p.id && !have.has(p.id) && (p.category === 'payal' || p.category === 'bichiya'));
+  const todo = (data.products || []).filter(p => p.id && !have.has(p.id) && CATS[p.category]);
   if (!todo.length) { stat.textContent = 'सारे डिज़ाइन पहले से वेबसाइट पर हैं, कुछ जोड़ने की ज़रूरत नहीं।'; return; }
   if (!confirm(`${todo.length} डिज़ाइन बैकअप से वापस जोड़ें?`)) { stat.textContent = ''; return; }
   let done = 0, fail = 0;
@@ -97,33 +103,38 @@ async function backupRestore(file){
 }
 
 /* ---------- होम: सिर्फ़ माल डालना ---------- */
-let addCat = 'payal';
+let addCat = SECTIONS[sec].cats[0];
 function renderHome(){
   const n = c => PRODUCTS.filter(p => p.category === c).length;
   $('#view').innerHTML = `
+    ${secSeg()}
     <div class="c-ways">
       <label class="way"><input type="file" accept="image/*" multiple data-mode="one"><span class="way-ico t-orange">${ic('rupee')}</span><b>एक रेट</b></label>
       <label class="way"><input type="file" accept="image/*" multiple data-mode="each"><span class="way-ico t-blue">${ic('tag')}</span><b>अलग रेट</b></label>
     </div>
-    <div class="c-cats">${Object.entries(CATS).map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}"><b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>`;
+    <div class="c-cats${sec === 'mangal' ? ' two' : ''}">${secCats().map(([k,l]) => `<button class="pick${addCat===k?' on':''}" data-cat="${k}"><b>${l}</b><small>${n(k)}</small></button>`).join('')}</div>`;
   $('#view').classList.add('c-home');
+  wireSec(renderHome);
   document.querySelectorAll('.pick').forEach(b => b.onclick = () => { addCat = b.dataset.cat; renderHome(); });
   document.querySelectorAll('.way input').forEach(inp => inp.onchange = () => { const f = [...inp.files]; inp.value = ''; if (f.length) bulkAdd(addCat, inp.dataset.mode, f); });
 }
 
 /* ---------- कैटलॉग: सारा माल ---------- */
-let catCat = 'payal', catQ = '';
+let catCat = SECTIONS[sec].cats[0], catQ = '';
 function renderCatalog(){
   const norm = x => String(x).toUpperCase().replace(/[^A-Z0-9]/g, ''), q = norm(catQ);
-  const list = PRODUCTS.filter(p => q ? norm(p.code).includes(q) : p.category === catCat);
+  const list = PRODUCTS.filter(p => q ? sectionOf(p.category) === sec && norm(p.code).includes(q) : p.category === catCat);
   $('#view').innerHTML = `
-    <div class="c-top"><div class="seg">${Object.entries(CATS).map(([k,l]) => `<button data-c="${k}" aria-pressed="${catCat===k}">${l} <small>${PRODUCTS.filter(p => p.category === k).length}</small></button>`).join('')}</div>
+    ${secSeg()}
+    <div class="c-top"><div class="seg">${secCats().map(([k,l]) => `<button data-c="${k}" aria-pressed="${catCat===k}">${l} <small>${PRODUCTS.filter(p => p.category === k).length}</small></button>`).join('')}</div>
     <label class="c-find">${ic('search')}<input id="cq" inputmode="text" placeholder="कोड" value="${esc(catQ)}"></label></div>
     <div class="grid c-grid">${list.map(p => `
       <a class="card" href="#e-${esc(p.id)}">
         <div class="ph">${p.media?.[0] ? mediaTag(p.media[0], '', true) : ''}${p.in_stock === false ? '<span class="badge out">स्टॉक खत्म</span>' : ''}<span class="badge code">${esc(p.code)}</span></div>
         <div class="meta">${rk(p) ? `<b>${esc(rateKgTxt(p))}</b>` : ''}${rp(p) ? `<span>${esc(ratePairTxt(p))}</span>` : ''}</div>
       </a>`).join('') || `<p class="empty">${q ? 'नहीं मिला' : 'अभी कुछ नहीं'}</p>`}</div>`;
+  wireSec(renderCatalog);
+  document.querySelector('.c-top .seg [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   document.querySelectorAll('.seg [data-c]').forEach(b => b.onclick = () => { catCat = b.dataset.c; catQ = ''; renderCatalog(); });
   const cq = $('#cq'); cq.oninput = () => { catQ = cq.value; const pos = cq.selectionStart; renderCatalog(); const n = $('#cq'); n.focus(); n.setSelectionRange(pos, pos); };
 }
@@ -163,7 +174,7 @@ function bulkAdd(cat, mode, files){
       <div class="progress big-p" id="bProg"><i></i></div><p class="hint c-stat" id="bStat"></p>
       ${st.mode === 'one' ? `
         <div class="rate-box">
-          <div class="bins big"><label><small>₹ किलो</small><input id="b-kg" type="number" inputmode="decimal" value="${esc(st.kg)}" placeholder="जैसे 2200"></label>
+          <div class="bins big">${hasKilo(cat) ? `<label><small>₹ किलो</small><input id="b-kg" type="number" inputmode="decimal" value="${esc(st.kg)}" placeholder="जैसे 2200"></label>` : ''}
           <label><small>₹ ${unitOf(cat)}</small><input id="b-pair" type="number" inputmode="decimal" value="${esc(st.pair)}" placeholder="जैसे 95"></label></div>
         </div>
         <div class="bgrid">${items.map((it, i) => `<div class="bthumb"><img src="${esc(it.preview)}" alt="फ़ोटो ${i+1}"><span class="st" id="st${i}"></span><button type="button" class="x" data-rm="${i}" aria-label="हटाएँ">${ic('x')}</button></div>`).join('')}</div>`
@@ -200,7 +211,7 @@ function bulkAdd(cat, mode, files){
       keep();
       const rate = it => st.mode === 'one' ? { kg: st.kg, pair: st.pair } : { kg: it.kg, pair: it.pair };
       const missing = items.findIndex(it => !num(rate(it).kg) && !num(rate(it).pair));
-      if (missing >= 0) { toast(st.mode === 'one' ? `किलो या ${unitOf(cat)} का रेट डालें` : `फ़ोटो ${missing + 1} का रेट डालें`); if (st.mode === 'one') $('#b-kg')?.focus(); else { st.cur = missing; draw(); $('#pr' + missing)?.focus(); } return; }
+      if (missing >= 0) { toast(st.mode === 'one' ? `${hasKilo(cat) ? 'किलो या ' : ''}${unitOf(cat)} का रेट डालें` : `फ़ोटो ${missing + 1} का रेट डालें`); if (st.mode === 'one') ($('#b-kg') || $('#b-pair'))?.focus(); else { st.cur = missing; draw(); $('#pr' + missing)?.focus(); } return; }
       $('#bs2').disabled = true; $('#bs2').textContent = 'अपलोड…';
       // फ़ेल वाली दोबारा, बाकी का इंतज़ार
       await queue(items.filter(i => i.status === 'fail').map(i => { i.status = 'wait'; return i.job; }));
@@ -212,7 +223,7 @@ function bulkAdd(cat, mode, files){
         const saved = await store.saveMany(rows);
         PRODUCTS.unshift(...saved); PRODUCTS.sort(byOrder);
         items.length = 0; bulkOpen = false; closeSheet();
-        toast(`${saved.length} ${CATS[cat]} जुड़ गईं`); catCat = addCat = cat; if (location.hash !== '#add') history.replaceState(null, '', '#add'); route();
+        toast(`${saved.length} डिज़ाइन जुड़ गए`); catCat = addCat = cat; if (location.hash !== '#add') history.replaceState(null, '', '#add'); route();
       } catch (err) { toast('सेव नहीं हुआ: ' + (err.message || err)); $('#bs2').disabled = false; $('#bs2').innerHTML = ic('check') + 'सेव (' + items.length + ')'; }
     };
   };
@@ -225,7 +236,7 @@ function bulkAdd(cat, mode, files){
 function openItem(id){
   const p = PRODUCTS.find(x => x.id === id);
   if (!p) { location.hash = '#catalog'; return; }
-  catCat = p.category; tab = 'catalog';
+  setSec(sectionOf(p.category)); catCat = p.category; tab = 'catalog';
   let newMedia = null;
   const sh = $('#sheet');
   const m = p.media?.[0];
@@ -234,7 +245,7 @@ function openItem(id){
     <div class="sheet-body">
       <div class="car c-car"><div class="car-item one" id="eimg">${m ? `<img src="${esc(mediaUrl(m))}" alt="">` : ''}</div></div>
       <div class="c-edit">
-        <label class="c-in"><small>₹ किलो</small><input id="e-kg" type="number" inputmode="decimal" value="${esc(p.rate_kg ?? '')}"></label>
+        ${hasKilo(p) ? `<label class="c-in"><small>₹ किलो</small><input id="e-kg" type="number" inputmode="decimal" value="${esc(p.rate_kg ?? '')}"></label>` : ''}
         <label class="c-in"><small>₹ ${unitOf(p)}</small><input id="e-pair" type="number" inputmode="decimal" value="${esc(p.rate_pair ?? '')}"></label>
         <label class="c-in"><small>कोड</small><input id="e-code" value="${esc(p.code)}"></label>
         <label class="c-in c-sw"><small>स्टॉक</small><input id="e-stock" class="switch" type="checkbox" ${p.in_stock !== false ? 'checked' : ''}></label>
@@ -250,8 +261,8 @@ function openItem(id){
     $('#es2').disabled = false; $('#es2').innerHTML = ic('check') + 'सेव';
   };
   const save = async () => {
-    const d = {...p, rate_kg: $('#e-kg').value, rate_pair: $('#e-pair').value, code: $('#e-code').value.trim() || p.code, in_stock: $('#e-stock').checked };
-    if (!num(d.rate_kg) && !num(d.rate_pair)) { toast(`किलो या ${unitOf(p)} का रेट डालें`); return; }
+    const d = {...p, rate_kg: $('#e-kg') ? $('#e-kg').value : p.rate_kg, rate_pair: $('#e-pair').value, code: $('#e-code').value.trim() || p.code, in_stock: $('#e-stock').checked };
+    if (!num(d.rate_kg) && !num(d.rate_pair)) { toast(`${hasKilo(p) ? 'किलो या ' : ''}${unitOf(p)} का रेट डालें`); return; }
     if (newMedia) d.media = [newMedia];
     try {
       const saved = await store.saveProduct(d);
@@ -276,7 +287,7 @@ document.addEventListener('click', e => { if (e.target.closest('button, a, label
 /* ---------- साइड मेन्यू + अपडेट ---------- */
 const APP_VER = +((navigator.userAgent.match(/PayalAdminApp\/(\d+)/) || [])[1] || 0);
 let NEW_APP = null;
-function openDrawer(){ $('#drawer').hidden = false; requestAnimationFrame(() => $('#drawer').classList.add('open')); }
+function openDrawer(){ $('#drShop').href = shopUrl() + SECTIONS[sec].path; $('#drShopL').textContent = $('#drShareL').textContent = `(${SECTIONS[sec].name})`; $('#drawer').hidden = false; requestAnimationFrame(() => $('#drawer').classList.add('open')); }
 function closeDrawer(){ const d = $('#drawer'); d.classList.remove('open'); setTimeout(() => d.hidden = true, 220); }
 function paintUpdate(){
   $('#updDot').hidden = !NEW_APP;
@@ -301,7 +312,7 @@ function setupDrawer(){
   $('#drVer').textContent = APP_VER ? `एडमिन ऐप · वर्ज़न ${APP_VER}` : 'एडमिन';
   $('#mnuBtn').onclick = openDrawer; $('#drBack').onclick = closeDrawer;
   $('#drawer').querySelectorAll('a.dr-item').forEach(a => a.addEventListener('click', closeDrawer));
-  $('#drShare').onclick = () => { closeDrawer(); const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl(); share(S.shopName, link); };
+  $('#drShare').onclick = () => { closeDrawer(); share(S.shopName, sectionUrl(sec)); };
   $('#drCheck').onclick = manualUpdateCheck;
   $('#drPin').onclick = () => { closeDrawer(); openPinSheet(); };
   $('#drOut').onclick = async () => { await store.logout(); location.reload(); };
@@ -343,8 +354,9 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js'
 
 /* ---------- सेटिंग ---------- */
 function renderSettings(){
-  const link = (window.APP_CONFIG && APP_CONFIG.SHORT_LINK) || shopUrl();
+  const link = sectionUrl(sec);
   $('#view').innerHTML = `
+    ${secSeg()}
     <div class="c-link"><span class="link-text">${esc(link.replace(/^https?:\/\//, ''))}</span>
       <button class="c-ib" id="cpLink" aria-label="कॉपी">${ic('copy')}</button><button class="c-ib" id="shLink" aria-label="शेयर">${SHARE_ICON}</button><a class="c-ib" href="${esc(link)}" target="_blank" rel="noopener" aria-label="देखें">${ic('eye')}</a></div>
     <form id="sf" class="c-form">
@@ -363,10 +375,11 @@ function renderSettings(){
     </div>
     ${installEv ? `<button class="btn blue" id="instApp" style="margin-top:8px">${ic('down')}एडमिन ऐप फ़ोन में डालें</button>` : ''}
     <p class="hint c-stat" id="bkStat"></p>`;
+  wireSec(renderSettings);
   $('#bkDown').onclick = () => backupDownload($('#bkDown')).catch(err => { $('#bkDown').disabled = false; toast('बैकअप नहीं बना: ' + (err.message||err)); });
   $('#bkUp').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) backupRestore(f).catch(err => toast('वापस नहीं आया: ' + (err.message||err))); };
   $('#cpLink').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('ग्राहक लिंक कॉपी हो गया'); } catch { toast(link); } };
-  $('#shLink').onclick = () => share(S.shopName + ' — पायल और बिछिया होलसेल', link);
+  $('#shLink').onclick = () => share(S.shopName + (sec === 'mangal' ? ' — मंगलसूत्र और माला होलसेल' : ' — पायल और बिछिया होलसेल'), link);
   $('#s-lock').onchange = () => { $('#cpRow').hidden = !$('#s-lock').checked; if ($('#s-lock').checked) $('#s-custPass').focus(); };
   $('#sf').onsubmit = async e => {
     e.preventDefault();

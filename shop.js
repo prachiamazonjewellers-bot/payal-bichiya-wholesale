@@ -1,6 +1,10 @@
 /* ग्राहक वाला पेज: सिर्फ़ फ़ोटो और रेट */
 {
-const view = { cat: 'payal', sort: 'default' };
+// यह पेज किस हिस्से का है: सिल्वर (index.html) या मंगलसूत्र (mangalsutra/index.html)
+const SEC = SECTIONS[window.SHOP_SECTION] || SECTIONS.silver, MINE = SEC.cats;
+const loadProducts = async () => (await store.listProducts()).filter(p => MINE.includes(p.category));
+const firstCat = () => MINE.find(c => PRODUCTS.some(p => p.category === c)) || MINE[0];
+const view = { cat: MINE[0], sort: 'default' };
 const SORTS = { default: 'क्रम से', low: 'दाम: कम से ज़्यादा', high: 'दाम: ज़्यादा से कम' };
 const SHORT = { default: 'क्रम', low: 'सस्ता ऊपर', high: 'महँगा ऊपर' };
 try { const s = localStorage.getItem('shop-sort'); if (SORTS[s]) view.sort = s; } catch {}
@@ -9,10 +13,10 @@ const VIEWS = { ...CATS, new: 'नया माल' };
 function render(){
   const hasNew = PRODUCTS.some(isNew);
   $('#newTab').hidden = !hasNew;
-  if (view.cat === 'new' && !hasNew) view.cat = 'payal';
-  // जिस सामान में माल है, सिर्फ़ उसका बटन दिखे (पायल हमेशा)
-  document.querySelectorAll('#catSeg [data-cat]').forEach(b => { if (CATS[b.dataset.cat]) b.hidden = b.dataset.cat !== 'payal' && !PRODUCTS.some(p => p.category === b.dataset.cat); });
-  if (CATS[view.cat] && view.cat !== 'payal' && !PRODUCTS.some(p => p.category === view.cat)) view.cat = 'payal';
+  if (view.cat === 'new' && !hasNew) view.cat = firstCat();
+  // जिस सामान में माल है, सिर्फ़ उसका बटन दिखे
+  document.querySelectorAll('#catSeg [data-cat]').forEach(b => { if (CATS[b.dataset.cat]) b.hidden = b.dataset.cat !== firstCat() && !PRODUCTS.some(p => p.category === b.dataset.cat); });
+  if (CATS[view.cat] && !PRODUCTS.some(p => p.category === view.cat)) view.cat = firstCat();
   let list = view.cat === 'new' ? PRODUCTS.filter(isNew) : PRODUCTS.filter(p => p.category === view.cat);
   if (view.sort === 'low') list = list.slice().sort((a,b) => sortVal(a) - sortVal(b));
   else if (view.sort === 'high') list = list.slice().sort((a,b) => sortVal(b) - sortVal(a));
@@ -58,7 +62,7 @@ function goToProduct(id){
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('p-')) { goToProduct(h.slice(2)); return; }
-  if (CATS[h] || h === 'new') view.cat = h;
+  if (MINE.includes(h) || h === 'new') view.cat = h;
   render();
 }
 
@@ -91,7 +95,7 @@ function gate(){
 (async () => {
   try {
     await store.init();
-    [S, PRODUCTS] = await Promise.all([store.getSettings(), store.listProducts()]);
+    [S, PRODUCTS] = await Promise.all([store.getSettings(), loadProducts()]);
     PRODUCTS.sort(byOrder);
     document.title = S.shopName;
     $('#shopName').textContent = S.shopName;
@@ -99,7 +103,7 @@ function gate(){
     $('#app').hidden = false;
     route();
     // एडमिन में नया माल डालते ही यहाँ भी दिखे
-    const refresh = async () => { [S, PRODUCTS] = await Promise.all([store.getSettings(), store.listProducts()]); PRODUCTS.sort(byOrder); const y = scrollY; render(); scrollTo(0, y); };
+    const refresh = async () => { [S, PRODUCTS] = await Promise.all([store.getSettings(), loadProducts()]); PRODUCTS.sort(byOrder); const y = scrollY; render(); scrollTo(0, y); };
     store.onChange && store.onChange(refresh);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh().catch(()=>{}); });
   } catch (err) {

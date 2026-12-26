@@ -637,3 +637,15 @@ body.admin-mode{padding-bottom:calc(90px + var(--safe-b))}
 .c-top .seg::-webkit-scrollbar,.fbar #catSeg::-webkit-scrollbar{display:none}
 .c-top .seg button,.fbar #catSeg button{flex:none;padding:4px 12px;white-space:nowrap}
 .fbar #catSeg button[hidden]{display:none}
+
+/* सिल्वर / मंगलसूत्र बटन और मंगलसूत्र के 4 विभाग */
+.admin-mode .sec-seg{margin:0 0 8px}
+.admin-mode .sec-seg button{min-height:44px;font-size:16px}
+.admin-mode .sec-seg button[aria-pressed=true]{color:var(--blue)}
+#view.c-home .sec-seg{margin:0 0 auto}
+.c-cats.two{grid-template-columns:repeat(2,1fr)!important}
+.dr-item small{font-size:13px;color:var(--ink2);font-weight:600}
+.shop-mangal .sort-wrap{position:absolute;top:-48px;right:16px}
+.shop-mangal .fbar #catSeg{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:26px;overflow:visible}
+.shop-mangal .fbar #catSeg button{min-height:42px;padding:4px 6px}
+.shop-mangal .fbar #catSeg .new-tab{grid-column:1/-1}

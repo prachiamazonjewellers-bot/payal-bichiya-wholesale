@@ -17,7 +17,7 @@ main{padding:96px 14px 130px}
 .qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 html body .qc{cursor:default!important;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:14px 10px 12px;font:inherit;color:inherit;text-align:center;cursor:pointer}
 .qc .op{display:flex;flex-direction:column;gap:8px;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;cursor:pointer}
-.qc .lk{display:flex;align-items:center;gap:8px;width:100%;margin-top:auto}.qc .lk small{flex:1;min-width:0;text-align:left}
+.qc .lk{display:flex;align-items:center;gap:8px;width:100%;margin-top:auto}.qc .go{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;text-align:left;font-size:12px;line-height:1.4;font-weight:600;color:var(--ac);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:2px}.qc .go:active{opacity:.5}
 .shb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:#fff;color:#1f8f46;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 14px rgba(31,143,70,.25)}.shb:active{transform:scale(.94)}.shb svg{width:22px;height:22px}
 .qc b{font-size:16px;line-height:1.35;min-height:2.7em;display:grid;place-items:center}
 .qc img{width:100%;aspect-ratio:1;border-radius:16px;background:#fff;display:block}
@@ -30,7 +30,7 @@ html body .mt{display:flex;flex-direction:column;font:inherit;color:inherit;curs
 #one h2{flex:1;margin:0 44px 0 0;font-size:21px;line-height:1.35}
 #one .x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(120,120,128,.16);color:var(--tx);display:grid;place-items:center;cursor:pointer}
 #one img{width:100%;border-radius:26px;background:#fff;box-shadow:0 14px 40px rgba(40,60,140,.18)}
-#one a.u{color:var(--ac);font-weight:600;font-size:15px;overflow-wrap:anywhere;text-decoration:none}
+#one a.u{color:var(--ac);font-weight:600;font-size:15px;padding:8px 0;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 #one p{margin:0;font-size:14px;color:var(--mu)}
 .ac{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 html body .ac :is(a,button){margin:0;width:auto;min-height:52px;padding:10px;font:inherit;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;border-radius:999px}
@@ -121,7 +121,7 @@ function draw(){
   $('ttl').textContent = TABS[tab][0];
   $('app').innerHTML = tab === 'm'
     ? `<div class="mgrid">${ITEMS.map(d => `<button class="mt" data-id="${d.id}"><i>${ic(d.ic)}</i><b>${d.name}</b></button>`).join('')}</div>`
-    : `<div class="qg">${ITEMS.filter(d => d.tab === tab).map(d => `<div class="card qc"><button class="op" data-id="${d.id}"><b>${d.name}</b><img src="qr/${d.id}.svg" alt="${d.name} का QR कोड" loading="lazy"></button><div class="lk"><small>${short(d.url)}</small><button class="shb" data-share="${d.id}" aria-label="${d.name}: QR और लिंक शेयर करो">${ic('send')}</button></div></div>`).join('')}</div>`;
+    : `<div class="qg">${ITEMS.filter(d => d.tab === tab).map(d => `<div class="card qc"><button class="op" data-id="${d.id}"><b>${d.name}</b><img src="qr/${d.id}.svg" alt="${d.name} का QR कोड" loading="lazy"></button><div class="lk"><a class="go" href="${d.url}" target="_blank" rel="noopener">${short(d.url)}</a><button class="shb" data-share="${d.id}" aria-label="${d.name}: QR और लिंक शेयर करो">${ic('send')}</button></div></div>`).join('')}</div>`;
   $('app').querySelectorAll('[data-share]').forEach(b => seen.observe(b));
   $('bn').innerHTML = Object.entries(TABS).map(([k,[n,i]]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''}><i>${ic(i)}</i><span>${n}</span></button>`).join('');
 }

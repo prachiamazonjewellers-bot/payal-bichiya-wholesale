@@ -15,7 +15,10 @@ html body header{justify-content:space-between;padding:14px 16px 14px 20px;paddi
 #moon{width:44px;height:44px;border-radius:50%;border:0;background:rgba(120,120,128,.16);color:var(--tx);display:grid;place-items:center;cursor:pointer}
 main{padding:96px 14px 130px}
 .qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-html body .qc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:14px 10px 12px;font:inherit;color:inherit;text-align:center;cursor:pointer}
+html body .qc{cursor:default!important;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:14px 10px 12px;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.qc .op{display:flex;flex-direction:column;gap:8px;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.qc .lk{display:flex;align-items:center;gap:8px;width:100%;margin-top:auto}.qc .lk small{flex:1;min-width:0;text-align:left}
+.shb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:#fff;color:#1f8f46;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 14px rgba(31,143,70,.25)}.shb:active{transform:scale(.94)}.shb svg{width:22px;height:22px}
 .qc b{font-size:16px;line-height:1.35;min-height:2.7em;display:grid;place-items:center}
 .qc img{width:100%;aspect-ratio:1;border-radius:16px;background:#fff;display:block}
 .qc small{font-size:12px;line-height:1.4;color:var(--ac);font-weight:600;overflow-wrap:anywhere}
@@ -118,24 +121,31 @@ function draw(){
   $('ttl').textContent = TABS[tab][0];
   $('app').innerHTML = tab === 'm'
     ? `<div class="mgrid">${ITEMS.map(d => `<button class="mt" data-id="${d.id}"><i>${ic(d.ic)}</i><b>${d.name}</b></button>`).join('')}</div>`
-    : `<div class="qg">${ITEMS.filter(d => d.tab === tab).map(d => `<button class="card qc" data-id="${d.id}"><b>${d.name}</b><img src="qr/${d.id}.svg" alt="${d.name} का QR कोड" loading="lazy"><small>${short(d.url)}</small></button>`).join('')}</div>`;
+    : `<div class="qg">${ITEMS.filter(d => d.tab === tab).map(d => `<div class="card qc"><button class="op" data-id="${d.id}"><b>${d.name}</b><img src="qr/${d.id}.svg" alt="${d.name} का QR कोड" loading="lazy"></button><div class="lk"><small>${short(d.url)}</small><button class="shb" data-share="${d.id}" aria-label="${d.name}: QR और लिंक शेयर करो">${ic('send')}</button></div></div>`).join('')}</div>`;
+  $('app').querySelectorAll('[data-share]').forEach(b => seen.observe(b));
   $('bn').innerHTML = Object.entries(TABS).map(([k,[n,i]]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''}><i>${ic(i)}</i><span>${n}</span></button>`).join('');
+}
+// QR की फ़ोटो पहले से तैयार रखते हैं, ताकि बटन दबाते ही शेयर खुले (iPhone में देर हो तो शेयर रुक जाता है)
+const FILES = {};
+const getFile = id => FILES[id] ||= fetch(`qr/${id}.jpg`).then(r => { if (!r.ok) throw 0; return r.blob(); }).then(b => FILES[id] = new File([b], id + '-qr.jpg', { type:'image/jpeg' })).catch(() => { delete FILES[id]; return null; });
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { getFile(e.target.dataset.share); seen.unobserve(e.target); } }), { rootMargin:'300px' });
+const copyLink = async d => { try { await navigator.clipboard.writeText(d.url); return true; } catch { return false; } };
+async function shareItem(d){
+  const text = `प्राची ज्वेलर्स: ${d.name}\n${d.url}`;
+  let f = FILES[d.id]; if (!(f instanceof File)) f = await getFile(d.id);
+  if (!navigator.share) { toast(await copyLink(d) ? 'लिंक कॉपी हो गया' : 'इस ब्राउज़र में शेयर नहीं चलता'); return; }
+  try { await navigator.share(f && navigator.canShare?.({ files:[f] }) ? { files:[f], text } : { text }); }
+  catch (e) { if (e.name !== 'AbortError') toast(await copyLink(d) ? 'शेयर नहीं खुला, लिंक कॉपी हो गया' : 'शेयर नहीं खुला, दोबारा दबाओ'); }
 }
 function open1(d){
   $('one').innerHTML = `<div><div class="top"><button class="x" aria-label="वापस">${ic('x')}</button><h2>${d.name}</h2></div>
     <img src="qr/${d.id}.svg" alt="${d.name} का QR कोड"><a class="u" href="${d.url}" target="_blank" rel="noopener">${short(d.url)}</a>${d.note ? `<p>${d.note}</p>` : ''}
-    <div class="ac"><a class="p" href="qr/${d.id}.jpg" download="${d.name} QR.jpg">${ic('down')}QR फ़ोटो सेव करो</a><button class="s" id="cp">${ic('copy')}लिंक कॉपी</button><button class="s" id="sh">${ic('send')}भेजो</button></div></div>`;
+    <div class="ac"><a class="p" href="qr/${d.id}.jpg" download="${d.name} QR.jpg">${ic('down')}QR फ़ोटो सेव करो</a><button class="s" id="cp">${ic('copy')}लिंक कॉपी</button><button class="s" id="sh">${ic('send')}शेयर</button></div></div>`;
   $('one').hidden = false; $('one').scrollTop = 0; document.body.style.overflow = 'hidden';
   $('one').querySelector('.x').onclick = () => history.back();
   const copy = async () => { try { await navigator.clipboard.writeText(d.url); toast('लिंक कॉपी हो गया'); } catch { toast('लिंक को दबाकर रखो और कॉपी करो'); } };
   $('cp').onclick = copy;
-  // फ़ोटो पहले से तैयार, ताकि "भेजो" दबाते ही शेयर खुले
-  let file = null; fetch(`qr/${d.id}.jpg`).then(r => r.blob()).then(b => file = new File([b], d.id + '-qr.jpg', { type:'image/jpeg' })).catch(() => {});
-  $('sh').onclick = async () => {
-    const text = `प्राची ज्वेलर्स: ${d.name}\n${d.url}`;
-    if (!navigator.share) return copy();
-    try { await navigator.share(file && navigator.canShare?.({ files:[file] }) ? { files:[file], text } : { text }); } catch (e) { if (e.name !== 'AbortError') copy(); }
-  };
+  getFile(d.id); $('sh').onclick = () => shareItem(d);
 }
 function route(){
   const h = location.hash.slice(1), d = ITEMS.find(x => x.id === h);
@@ -143,6 +153,7 @@ function route(){
   $('one').hidden = true; document.body.style.overflow = ''; if (!$('app').innerHTML) draw();
 }
 document.addEventListener('click', e => {
+  const s = e.target.closest('[data-share]'); if (s) return void shareItem(ITEMS.find(x => x.id === s.dataset.share));
   const b = e.target.closest('[data-tab]'), c = e.target.closest('[data-id]');
   if (b) { tab = b.dataset.tab; draw(); scrollTo(0, 0); }
   if (c) location.hash = c.dataset.id;

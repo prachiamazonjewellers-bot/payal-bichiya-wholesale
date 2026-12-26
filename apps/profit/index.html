@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profit Calculator</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2a1f1a;--mute:#7a6a60;--line:#e6dccd;--maroon:#7b1e3a;--gold:#b8892b;--ok:#1f7a4d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1416;--card:#271c20;--ink:#f3e9e1;--mute:#b3a094;--line:#43323a;--maroon:#e08aa3;--gold:#e0b45a;--ok:#5fd39a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;line-height:1.5}
+main{max-width:480px;margin:0 auto;padding:16px}
+h1{font-family:Georgia,serif;font-size:22px;margin:4px 0 12px;color:var(--maroon)}
+h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;gap:6px;margin-bottom:6px}
+.seg button{flex:1;padding:10px 6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;font-size:15px}
+.seg button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:4px 6px}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 6px;border-top:1px solid var(--line);text-align:right}
+td:first-child{font-weight:700;color:var(--maroon)}
+td.p{color:var(--ok);font-weight:600}
+.empty{color:var(--mute);font-size:14px;margin:10px 0 0}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.chips button{padding:10px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;font-size:15px}
+.chips button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.res.two{grid-template-columns:1fr 1fr}
+.res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.res div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.res small{display:block;font-size:12px;color:var(--mute)}
+.res b{font-size:20px;color:var(--ok);font-variant-numeric:tabular-nums}
+.res.neg b{color:#c0392b}
+</style>
+</head>
+<body>
+<main>
+<h1>Profit Calculator</h1>
+
+<div class="card">
+  <h2>Kitna profit lagau?</h2>
+  <label for="price">Cost price (₹)</label>
+  <input id="price" type="number" inputmode="decimal" placeholder="0">
+  <label>Profit % chuno</label>
+  <div class="chips" id="chips"></div>
+  <label>Ye profit % kis pe?</label>
+  <div class="seg" id="mode"><button data-m="cost" class="on">Cost pe</button><button data-m="sell">Sell pe</button></div>
+  <div class="res two">
+    <div><small>Sell rate</small><b id="o1">₹0</b></div>
+    <div><small>Profit ₹</small><b id="o2">₹0</b></div>
+  </div>
+  <p class="empty" id="emp">Cost price daalo.</p>
+</div>
+
+<div class="card">
+  <h2>Mera profit kitna hua?</h2>
+  <div class="row">
+    <div><label for="cp">Cost price (₹)</label><input id="cp" type="number" inputmode="decimal" placeholder="40"></div>
+    <div><label for="sp">Sell price (₹)</label><input id="sp" type="number" inputmode="decimal" placeholder="50"></div>
+  </div>
+  <div class="res" id="res">
+    <div><small>Profit ₹</small><b id="r1">0</b></div>
+    <div><small>Cost pe %</small><b id="r2">0%</b></div>
+    <div><small>Sell pe %</small><b id="r3">0%</b></div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var mode="cost";
+function v(i){var x=parseFloat($(i).value);return isNaN(x)?0:x}
+function f(x){return (Math.round(x*100)/100).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function p1(x){return (Math.round(x*10)/10)+"%"}
+var sel=20;
+function table(){
+  var c=v("price"),p=sel/100,s=mode==="cost"?c*(1+p):c/(1-p);
+  $("emp").hidden=c>0;
+  $("o1").textContent=c>0?"₹"+f(s):"₹0";
+  $("o2").textContent=c>0?"₹"+f(s-c):"₹0";
+}
+function rev(){
+  var c=v("cp"),s=v("sp"),p=s-c;
+  $("r1").textContent="₹"+f(p);
+  $("r2").textContent=c?p1(p/c*100):"0%";
+  $("r3").textContent=s?p1(p/s*100):"0%";
+  $("res").className="res"+(p<0?" neg":"");
+}
+document.querySelectorAll("#mode button").forEach(function(b){b.onclick=function(){
+  mode=b.dataset.m;
+  document.querySelectorAll("#mode button").forEach(function(x){x.classList.toggle("on",x===b)});
+  table()}});
+var ch=$("chips");
+for(var q=10;q<=50;q+=5){(function(q){var b=document.createElement("button");b.textContent=q+"%";if(q===sel)b.className="on";b.onclick=function(){sel=q;ch.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});table()};ch.appendChild(b)})(q)}
+$("price").addEventListener("input",table);
+$("cp").addEventListener("input",rev);$("sp").addEventListener("input",rev);
+table();rev();
+})();
+</script>
+</body>
+</html>

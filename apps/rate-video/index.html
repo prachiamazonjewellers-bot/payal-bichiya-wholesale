@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prachi Rate Desk – वीडियो ट्यूटोरियल</title>
+<style>
+:root{--bg:#1e2022;--panel:#2b2e30;--line:#43474a;--ink:#f6f1e8;--muted:#b3ada4;--gold:#dcb572;--good:#8fc4a5;--bad:#e28a80;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans Devanagari","Mukta",system-ui,sans-serif;display:flex;justify-content:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.stage{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;padding:14px 18px 16px;position:relative}
+.bar{display:flex;gap:4px;margin-bottom:14px}
+.bar i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;background:var(--gold)}
+.bar i.done b{width:100%}
+.bar i.now b{width:100%;transition:width var(--d,6s) linear}
+.brand{font-weight:800;font-size:15px;color:var(--gold);letter-spacing:.3px}
+.scene{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:0;transform:translateY(10px);transition:.4s}
+.scene.on{opacity:1;transform:none}
+h1{font-size:34px;line-height:1.25;font-weight:800}
+h2{font-size:26px;line-height:1.3;font-weight:800}
+.sub{color:var(--muted);font-size:16px}
+.mock{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.row span{color:var(--muted);font-size:14px}
+.row strong{font-size:22px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;font-weight:700}
+.chip.sel{border-color:var(--gold);background:#3a3326;color:var(--gold)}
+.tabs{display:flex;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs span{flex:1;text-align:center;padding:9px 0;border-radius:10px;color:var(--muted);font-weight:700;font-size:15px}
+.tabs span.a{background:#3b3f42;color:var(--ink)}
+.good{color:var(--good)}.bad{color:var(--bad)}.gold{color:var(--gold)}
+.cap{font-size:20px;line-height:1.55;border-left:3px solid var(--gold);padding-left:14px}
+.note{color:var(--muted);font-size:12px;text-align:center}
+.ctl{display:flex;gap:10px;margin-top:10px}
+button{flex:1;border:0;border-radius:14px;padding:14px;font:700 17px inherit;font-family:inherit;background:var(--gold);color:#1e1a12;cursor:pointer}
+button.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line);flex:0 0 auto;padding:14px 18px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cover{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:16px;padding:28px;z-index:3}
+.cover.hide{display:none}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}.bar i.now b{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="cover" id="cover">
+    <div class="brand">Prachi Jewellers, Indore</div>
+    <h1>Prachi Rate Desk कैसे चलाएँ</h1>
+    <p class="sub">60 सेकंड का हिंदी वॉइस-ओवर वीडियो। प्ले दबाते ही आवाज़ के साथ अपने-आप चलेगा।</p>
+    <button id="start">▶ वीडियो चलाएँ</button>
+    <p class="note">आवाज़ चालू रखें। रिकॉर्ड करना हो तो फ़ोन की स्क्रीन रिकॉर्डिंग चालू करके प्ले दबाएँ।</p>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="brand">Prachi Rate Desk</div>
+  <div id="view" style="flex:1;display:flex;flex-direction:column"></div>
+  <div class="ctl"><button class="alt" id="prev" aria-label="पिछला">⏮</button><button id="pp">⏸ रोकें</button><button class="alt" id="next" aria-label="अगला">⏭</button></div>
+</div>
+<script>
+const tabs=a=>`<div class="tabs">${["Rate","Check","Net","Rev"].map(t=>`<span class="${t===a?'a':''}">${t}</span>`).join("")}</div>`;
+const S=[
+{d:6,v:"रेट निकालने में रोज़ टाइम लगता है? और Less देते वक्त घाटे का डर? ये ऐप आपके लिए है!",h:`<h1>रोज़ का रेट हिसाब? 🤔</h1><p class="sub">और Less देते वक्त घाटे का डर?</p>`},
+{d:5,v:"ये है प्राची रेट डेस्क। होलसेल रेट और Less का पूरा हिसाब एक ही जगह।",h:`<h1>Prachi Rate Desk</h1><p class="sub">होलसेल रेट + Less का पूरा हिसाब, एक ही जगह</p>`},
+{d:11,v:"Rate टैब में खरीद कीमत डालिए। Cost या Sale चुनिए कि मुनाफा किस पर गिनना है। फिर कोई भी कोड दबाइए, रेट तुरंत सामने। पार्सल, डैमेज और कमीशन का खर्च अपने आप जुड़ जाता है।",h:()=>`${tabs("Rate")}<div class="mock"><div class="row"><span>खरीद कीमत</span><strong>₹100</strong></div><div class="chips"><div class="chip">A</div><div class="chip sel">B</div><div class="chip">C</div></div><div class="row"><span>होलसेल रेट</span><strong class="gold" id="rt">₹…</strong></div></div><p class="note">उदाहरण के आँकड़े</p><p class="cap">खरीद कीमत → कोड → रेट ✅</p>`,run(){let n=100,e=document.getElementById("rt");const t=setInterval(()=>{n+=3;if(n>=128){n=128;clearInterval(t)}e&&(e.textContent="₹"+n)},120)}},
+{d:7,v:"अपना बिकरी रेट पहले से पता है? Check टैब में खरीद और बिकरी रेट डालिए। कौन सा कोड बना और मुनाफा कितना, सब दिख जाएगा।",h:`${tabs("Check")}<div class="mock"><div class="row"><span>खरीद</span><strong>₹100</strong></div><div class="row"><span>बिकरी रेट</span><strong>₹125</strong></div><div class="row"><span>मुनाफा</span><strong class="good">₹25</strong></div></div><p class="cap">कौन सा कोड बना, तुरंत पता</p>`},
+{d:11,v:"ग्राहक Less माँगे तो Net टैब खोलिए। टारगेट प्रॉफिट चुनिए, दस से तीस प्रतिशत तक। अधिकतम Less प्रतिशत में भी दिखेगा और रुपये में भी, साथ में Less कोड।",h:`${tabs("Net")}<div class="mock"><div class="chips" style="grid-template-columns:repeat(5,1fr)"><div class="chip">10%</div><div class="chip">15%</div><div class="chip sel">20%</div><div class="chip">25%</div><div class="chip">30%</div></div><div class="row"><span>अधिकतम Less</span><strong class="gold">8%</strong></div><div class="row"><span>Less ₹</span><strong>₹10</strong></div></div><p class="note">उदाहरण के आँकड़े</p><p class="cap">टारगेट 20% → Max Less</p>`},
+{d:9,v:"ग्राहक अपना रेट बोले, तो Rev टैब में डालिए। फायदा है या नुकसान, तुरंत पता चलेगा। Floor से नीचे जाएगा तो चेतावनी आ जाएगी।",h:`${tabs("Rev")}<div class="mock"><div class="row"><span>ग्राहक का रेट</span><strong>₹108</strong></div><div class="row"><span>स्थिति</span><strong class="bad">Floor से कम ⚠</strong></div></div><p class="cap">फायदा या नुकसान, तुरंत</p>`},
+{d:7,v:"पसंद आया रेट? कोटेशन में जोड़ें दबाइए, नाम और मात्रा बदलिए, और पूरी लिस्ट सीधे WhatsApp पर भेजिए।",h:`<div class="mock"><div class="row"><span>1. Mangalsutra × 12</span><strong>₹1,500</strong></div><div class="row"><span>2. Mala × 6</span><strong>₹720</strong></div><div class="row"><span>कुल</span><strong class="gold">₹2,220</strong></div></div><h2>WhatsApp पर कोटेशन 📲</h2>`},
+{d:6,v:"प्राची रेट डेस्क। सही रेट, सही Less, कोई घाटा नहीं! प्राची ज्वेलर्स, इंदौर।",h:`<h1>सही रेट, सही Less, कोई घाटा नहीं 💎</h1><p class="sub">Prachi Jewellers, Indore</p>`}
+];
+const bar=document.getElementById("bar"),view=document.getElementById("view");
+S.forEach(()=>{bar.insertAdjacentHTML("beforeend","<i><b></b></i>")});
+let idx=0,paused=false,timer=null,token=0,voice=null;
+const synth=window.speechSynthesis;
+function pick(){if(!synth)return;const v=synth.getVoices();voice=v.find(x=>/^hi/i.test(x.lang))||null}
+if(synth){pick();synth.onvoiceschanged=pick}
+function show(i){
+  token++;const my=token;clearTimeout(timer);synth&&synth.cancel();
+  idx=Math.max(0,Math.min(S.length-1,i));const s=S[idx];
+  [...bar.children].forEach((el,k)=>{el.className=k<idx?"done":k===idx?"now":"";el.style.setProperty("--d",s.d+"s")});
+  const h=typeof s.h==="function"?s.h():s.h;
+  view.innerHTML=`<div class="scene" id="sc">${h}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=document.getElementById("sc");e&&e.classList.add("on")}));
+  s.run&&s.run();
+  let advanced=false;
+  const go=()=>{if(advanced||my!==token||paused)return;advanced=true;idx<S.length-1?show(idx+1):finish()};
+  const minMs=s.d*1000;let spoken=!synth,done=false;
+  const tryGo=()=>{if(done&&spoken)go()};
+  timer=setTimeout(()=>{done=true;tryGo()},minMs);
+  if(synth){
+    const u=new SpeechSynthesisUtterance(s.v);u.lang="hi-IN";if(voice)u.voice=voice;u.rate=.95;
+    u.onend=()=>{spoken=true;tryGo()};u.onerror=()=>{spoken=true;tryGo()};
+    setTimeout(()=>{spoken=true;tryGo()},minMs+6000);
+    synth.speak(u);
+  }
+}
+function finish(){document.getElementById("pp").textContent="↻ दोबारा चलाएँ";paused=true;pending=true}
+let pending=false;
+document.getElementById("start").onclick=()=>{document.getElementById("cover").classList.add("hide");show(0)};
+document.getElementById("pp").onclick=e=>{
+  if(pending){pending=false;paused=false;e.target.textContent="⏸ रोकें";show(0);return}
+  paused=!paused;
+  if(paused){synth&&synth.pause();e.target.textContent="▶ चलाएँ"}
+  else{e.target.textContent="⏸ रोकें";if(synth&&synth.paused)synth.resume();else show(idx)}
+};
+document.getElementById("prev").onclick=()=>{paused=false;pending=false;document.getElementById("pp").textContent="⏸ रोकें";show(idx-1)};
+document.getElementById("next").onclick=()=>{paused=false;pending=false;document.getElementById("pp").textContent="⏸ रोकें";show(idx+1)};
+</script>
+</body>
+</html>

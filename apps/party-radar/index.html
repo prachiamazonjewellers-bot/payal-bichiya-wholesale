@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Party Reorder Radar | Prachi Jewellers</title>
+<style>
+:root{--bg:#fff;--card:#f6edef;--ink:#2a1a1f;--muted:#7a6a6e;--brand:#5b1a2b;--gold:#c9a227;--btn:#fff;--red:#c0392b;--amb:#d98a00;--grn:#2e8b57;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1114;--card:#2a1c21;--ink:#f3e9ec;--muted:#b3a1a6;--brand:#e3b9c4;--gold:#e0b93a;--btn:#2a1a1f;--red:#ff7b6b;--amb:#f0b13a;--grn:#5fd08e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1114;--card:#2a1c21;--ink:#f3e9ec;--muted:#b3a1a6;--brand:#e3b9c4;--gold:#e0b93a;--btn:#2a1a1f;--red:#ff7b6b;--amb:#f0b13a;--grn:#5fd08e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:23px;color:var(--brand);margin:4px 0 2px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.sum{display:flex;gap:8px;margin-bottom:12px}
+.sum div{flex:1;border-radius:12px;padding:10px;text-align:center;background:var(--card)}
+.sum b{display:block;font-size:24px}
+.sum span{font-size:12px;color:var(--muted)}
+.add{background:var(--card);border-radius:14px;padding:12px;margin-bottom:14px}
+.add h2{font-size:15px;margin:0 0 8px;color:var(--brand)}
+.row{display:flex;gap:8px;margin-bottom:8px}
+input{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--muted);background:var(--bg);color:var(--ink);min-width:0}
+label{font-size:12px;color:var(--muted);display:block}
+button{font:inherit;border:0;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+.pri{background:var(--brand);color:var(--btn);width:100%}
+.p{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;border-left:6px solid var(--grn)}
+.p.amb{border-left-color:var(--amb)}.p.red{border-left-color:var(--red)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm{font-weight:700;font-size:17px}
+.tag{font-size:13px;font-weight:700}
+.red .tag{color:var(--red)}.amb .tag{color:var(--amb)}.grn .tag{color:var(--grn)}
+.meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.wa{background:#25a244;color:#fff}
+.ok{background:var(--gold);color:#2a1a1f}
+.del{background:transparent;color:var(--muted);padding:10px 6px}
+.empty{text-align:center;color:var(--muted);padding:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📡 Party Reorder Radar</h1>
+<p class="sub">कौन सी party ने बहुत दिन से order नहीं दिया, यहाँ दिखेगा। एक click में उसे WhatsApp करो।</p>
+
+<div class="sum"><div><b id="nr" style="color:var(--red)">0</b><span>देर हो गई</span></div><div><b id="na" style="color:var(--amb)">0</b><span>जल्द याद दिलाओ</span></div><div><b id="ng" style="color:var(--grn)">0</b><span>ठीक हैं</span></div></div>
+
+<div class="add"><h2>➕ Party जोड़ो</h2>
+<div class="row"><div style="flex:2"><label>नाम</label><input id="n" placeholder="जैसे Sharma Jewellers"></div><div style="flex:1.4"><label>WhatsApp नंबर</label><input id="ph" inputmode="numeric" placeholder="10 अंक"></div></div>
+<div class="row"><div><label>आखिरी order की तारीख</label><input id="d" type="date"></div><div><label>आमतौर पर हर कितने दिन में</label><input id="g" type="number" inputmode="numeric" value="30" min="1"></div></div>
+<button class="pri" id="addb">Party Save करो</button></div>
+
+<div id="list"></div>
+</div>
+<script>
+var KEY='prachi_reorder_parties',parties=[];
+function load(){try{parties=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){parties=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(parties))}catch(e){}}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function days(s){var a=new Date(s+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.round((b-a)/86400000)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(){
+  var L=document.getElementById('list');L.innerHTML='';
+  var enriched=parties.map(function(p,i){var ds=days(p.last),r=ds/p.gap;return {p:p,i:i,ds:ds,r:r,st:r>1?'red':(r>=0.8?'amb':'grn')}});
+  enriched.sort(function(a,b){return b.r-a.r});
+  var c={red:0,amb:0,grn:0};enriched.forEach(function(x){c[x.st]++});
+  document.getElementById('nr').textContent=c.red;document.getElementById('na').textContent=c.amb;document.getElementById('ng').textContent=c.grn;
+  if(!enriched.length){L.appendChild(el('div','empty','अभी कोई party नहीं। ऊपर से जोड़ो।'));return}
+  enriched.forEach(function(x){
+    var card=el('div','p '+x.st);
+    var top=el('div','top');top.appendChild(el('div','nm',x.p.name));
+    var late=x.ds-x.p.gap;
+    top.appendChild(el('div','tag',x.st==='red'?('⚠ '+late+' दिन देर'):x.st==='amb'?'जल्द याद दिलाओ':'✓ ठीक'));
+    card.appendChild(top);
+    card.appendChild(el('div','meta','आखिरी order '+x.ds+' दिन पहले  |  आमतौर पर हर '+x.p.gap+' दिन में'));
+    var b=el('div','btns');
+    var wa=el('button','wa','💬 WhatsApp');wa.onclick=function(){
+      var msg='नमस्ते '+x.p.name+' जी 🙏\nआपका आखिरी order '+x.ds+' दिन पहले आया था।\nनया माल आ गया है, catalogue भेजूँ?\n- Prachi Jewellers, Indore';
+      var num=(x.p.ph||'').replace(/\D/g,'');if(num.length===10)num='91'+num;
+      window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank')};
+    var ok=el('button','ok','✅ Order आया आज');ok.onclick=function(){parties[x.i].last=today();save();render()};
+    var del=el('button','del','हटाओ');del.onclick=function(){if(confirm(x.p.name+' हटाना है?')){parties.splice(x.i,1);save();render()}};
+    b.appendChild(wa);b.appendChild(ok);b.appendChild(del);card.appendChild(b);L.appendChild(card)});
+}
+document.getElementById('d').value=today();
+document.getElementById('addb').onclick=function(){
+  var n=document.getElementById('n').value.trim(),ph=document.getElementById('ph').value.trim(),d=document.getElementById('d').value,g=parseInt(document.getElementById('g').value,10)||30;
+  if(!n||!d){alert('नाम और तारीख ज़रूरी है');return}
+  parties.push({name:n,ph:ph,last:d,gap:g});save();
+  document.getElementById('n').value='';document.getElementById('ph').value='';render()};
+load();render();
+</script>
+</body>
+</html>

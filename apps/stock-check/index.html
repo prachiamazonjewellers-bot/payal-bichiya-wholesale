@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>प्राची ज्वेलर्स – स्टॉक मैनेजर</title>
+<style>
+:root{--bg:#fff;--card:#f6f6f8;--tx:#1a1a1a;--mut:#666;--red:#b71c1c;--redbg:#fde8e8;--grn:#128c7e;--bd:#ddd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1e1e22;--tx:#eee;--mut:#aaa;--red:#ef5350;--redbg:#3b1a1a;--grn:#25d366;--bd:#333}}
+:root[data-theme="dark"]{--bg:#121212;--card:#1e1e22;--tx:#eee;--mut:#aaa;--red:#ef5350;--redbg:#3b1a1a;--grn:#25d366;--bd:#333}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;padding-bottom:90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--bd);z-index:5}
+h1{margin:0 0 8px;font-size:18px;color:var(--red)}
+.row{display:flex;gap:8px}
+input{flex:1;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:15px}
+button{font:inherit;cursor:pointer}
+.sm{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+main{padding:10px 12px;max-width:720px;margin:auto}
+details{margin:10px 0;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+summary{background:var(--red);color:#fff;padding:11px 12px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}
+.g{padding:8px 10px 2px;font-weight:700;color:var(--red);font-size:14px}
+.it{display:flex;align-items:center;gap:8px;margin:5px 10px;padding:10px;border-radius:8px;background:var(--card);border:1px solid transparent}
+.it .n{flex:1;font-size:15px}
+.it.o{background:var(--redbg);border-color:var(--red)}
+.it.o .n{color:var(--red);font-weight:700}
+.it .b{width:22px;height:22px;border:2px solid var(--mut);border-radius:5px;flex:none;display:grid;place-items:center;font-size:14px;color:#fff}
+.it.o .b{background:var(--red);border-color:var(--red)}
+.w{border:0;background:none;font-size:20px;padding:2px 4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--bd);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;z-index:6}
+.bar .c{flex:1;font-weight:700;text-align:right;padding-right:70px}.send{order:-1}
+.send{background:var(--grn);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700}
+.hide{display:none!important}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;z-index:20;padding:16px}
+.md{background:var(--bg);color:var(--tx);border-radius:12px;padding:16px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.md p{margin:0;font-weight:600}.md .row button{flex:1}
+.x{border:0;background:none;color:var(--red);font-size:18px;font-weight:700;padding:2px 8px}
+summary .x{color:#fff}
+.adm{background:var(--redbg);border:1px solid var(--red);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.g{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.gb{margin:8px 10px;display:block}
+.adm+details,main>.gb{margin-top:10px}
+summary{align-items:center}
+</style></head><body>
+<header><h1>प्राची ज्वेलर्स – स्टॉक चेक</h1>
+<div class="row"><input id="q" placeholder="आइटम खोजें..."><button class="sm" id="rs">रीसेट</button><button class="sm" id="ad">🔒 एडमिन</button></div></header>
+<main id="m"></main>
+<div class="bar"><div class="c" id="cnt">0 आउट ऑफ स्टॉक</div><button class="send" id="go">WhatsApp पर भेजें</button></div>
+<script>
+var NUM="919109675184";
+var D=[
+["1. सिल्वर डिपार्टमेंट",[
+["(A) पायल","30 से 50 रुपये वाली सस्ती पायल|50 से 100 रुपये वाली पायल|100 से 150 रुपये वाली पायल|AD मनके वाली फैंसी पायल|सिंगल लाइन प्लेन पायल|चौड़ी ब्रांड पायल|झालर पायल|जोधा पायल|अद्दा पायल|राधे पायल|BS पायल|CB पायल|AG पायल|डिब्बी राजकोटी पायल|KG पायल|बच्चा पायल|लोहा पायल"],
+["(B) बिछिया","5 वाली बिछिया|6 वाली बिछिया|8-10-12 वाली बिछिया|15 से 25 रुपये सिंगापुरी बिछिया|AD 3-3 वाली बिछिया|AD अंगूठा सेट बिछिया|सिर्फ अंगूठा बिछिया|3-3 चेन बिछिया|चेन बिछिया|जोधा बिछिया|RK फैंसी बिछिया"],
+["(C) कंदोरा","2 नाका कंदोरा|3 नाका कंदोरा|पूरी कमर कंदोरा|गुच्छा / जुड़ा कंदोरा"],
+["(D) चुड़िया / चेन / ब्रेसलेट","चुड़िया|सिल्वर चेन|ब्रेसलेट"]]],
+["2. गोल्डन डिपार्टमेंट (फैंसी)",[
+["(A) बाली / टॉप्स / झुमकी","10-12 वाले टॉप्स|ब्लू कार्ड टॉप्स|सूई धागा टॉप्स|झुमकी|कानसर झुमकी|ऊपर पहनने वाली बाली|थोस प्लेन बाली (डजन)|मुस्लिम बाली|इंदौरी बाली|डायमंड कार्ड बाली"],
+["(B) पेंडेंट / नथ / लटकन","10-12 वाले पेंडेंट|15-35 वाले पेंडेंट|चेन पेंडेंट|AD नथ|AD नथ वाली हेवी|लटकन|गोल टॉप्स पल्लवी|ऑक्सीडाइज ब्लैक गोल टॉप्स|राखड़ी बोर"],
+["(C) कान चेन / गले की चेन","कान चेन 15-30 बिक्री|कान चेन मोती में|कान चेन धागे में|गले की चेन|डोकिया कम रेंज"],
+["(D) ऑक्सीडाइज आइटम","15-17 बिक्री ऑक्सीडाइज|30-60 बिक्री ऑक्सीडाइज|गौतम बाली पीस में|प्लेन बाली टच हारशा|प्लेन बाली गौतम कार्ड 6 पीस"],
+["(E) हारशा आइटम","हारशा बाली|हारशा नथ|हारशा सूई धागा|हारशा बटन टॉप्स"],
+["(F) अंगूठी","प्लेन छल्ला|मीना और प्लेन राउंड|डायमंड अंगूठी|सिंगल स्टोन अंगूठी"],
+["(G) कांटा","सिंगल डायमंड कांटा|भोपाली कांटा|राबा कांटा|पीतल कांटा|AD डायमंड कांटा"],
+["(H) बटन टॉप्स","डायमंड बटन टॉप्स|डायमंड बटन टॉप्स (कार्ड में)|प्लेन बटन टॉप्स|प्लेन बटन टॉप्स (कार्ड में)"]]],
+["3. माइक्रो डिपार्टमेंट",[
+["माइक्रो आइटम","माइक्रो पेंडेंट|माइक्रो सूई धागा|माइक्रो कटोरी|माइक्रो मंगलसूत्र|माइक्रो कटोरी बनी हुई|माइक्रो मंगलसूत्र बने हुए|माइक्रो सूई धागा लटकन|AD नथ|माइक्रो गले की चेन|माइक्रो झुमकी|माइक्रो मोती|माइक्रो हार|माइक्रो टीका|माइक्रो MS चेन|AD पेंडेंट|कंबरबंध / कधोना|माइक्रो टॉप्स|माइक्रो कान चेन|माइक्रो डिकिया|माइक्रो नथ|माइक्रो झाला|AD टॉप्स|बाजूबंद"]]],
+["4. मंगलसूत्र माला डिपार्टमेंट",[
+["(A) ब्लैक माला","10-15 रुपये चालू माला|15-30 रुपये चालू माला|सिंगल लाइन टायर माला|हाइड्रो मोती माला|18 इंच माला|24 इंच माला|30 इंच माला|पेटी मोती माला|चौड़ी माला|4F माला|लॉक / जरी माला"],
+["(B) रेड माला","10-15 रुपये चालू माला|15-30 रुपये चालू माला|सिंगल लाइन टायर माला|हाइड्रो मोती माला|18 इंच माला|24 इंच माला|30 इंच माला|पेटी मोती माला|चौड़ी माला|4F माला|लॉक / जरी माला"],
+["(C) कटोरी माला","ब्लैक चीड़ कटोरी माला|रेड चीड़ कटोरी माला|ब्लैक टायर कटोरी माला|रेड टायर कटोरी माला|हेवी कटोरी माला|10-15 रुपये बिक्री कटोरी माला|इंदौरी कटोरी माला|10 रुपये बिक्री कटोरी माला|स्पेशल कटोरी माला"],
+["(D) अन्य माला आइटम","चालू माला|केडिया माला|पिंजरा माला|चालू राजकोट डंकिया|मंगलसूत्र|मंगलसूत्र कटोरी|मंगलसूत्र माला"]]],
+["5. रॉ मटेरियल डिपार्टमेंट",[
+["रॉ मटेरियल","पेंच मंगलसूत्र का|बटन पेंच|स्क्रू पेंच|ट्रांसपेरेंट टायर|हार की डोरी|डिस्को मोती|धागा|काला टायर मोती|हाइड्रो मोती|लाल टायर मोती|डबल कलर मोती|काली चीड़|पीली चीड़|लाल चीड़"]]]
+];
+var DEF=D.map(function(d){return{n:d[0],g:d[1].map(function(g){return{n:g[0],i:g[1].split("|")}})}});
+var data=DEF;try{var S=JSON.parse(localStorage.getItem("pj_data"));if(S&&S.length)data=S}catch(e){}
+var out={};try{out=JSON.parse(localStorage.getItem("pj_out")||"{}")}catch(e){}
+var admin=false,openD={},m=document.getElementById("m");openD[data[0].n]=1;
+function sv(){try{localStorage.setItem("pj_data",JSON.stringify(data));localStorage.setItem("pj_out",JSON.stringify(out))}catch(e){}}
+function wa(t){var a=document.createElement("a");a.href="https://wa.me/"+NUM+"?text="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+function mk(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function ask(msg,inp,pw){return new Promise(function(res){
+ var o=mk("div","ov");o.innerHTML="<div class=md><p></p><input class=mi><div class=row><button class=sm>रद्द</button><button class=send>ठीक है</button></div></div>";
+ var p=o.querySelector("p"),i=o.querySelector("input"),b=o.querySelectorAll("button");
+ p.textContent=msg;if(!inp)i.style.display="none";else if(pw){i.type="password";i.inputMode="numeric";i.maxLength=4}
+ function done(v){o.remove();res(v)}
+ b[0].onclick=function(){done(null)};
+ b[1].onclick=function(){done(inp?i.value.trim():true)};
+ document.body.appendChild(o);if(inp)i.focus()})}
+function filt(){var v=document.getElementById("q").value.trim().toLowerCase();
+ document.querySelectorAll(".it").forEach(function(x){x.classList.toggle("hide",!!v&&x.dataset.n.toLowerCase().indexOf(v)<0)})}
+function render(){
+ m.innerHTML="";var tot=0;
+ if(admin){var a=mk("div","adm");a.appendChild(mk("b","","🔓 एडमिन मोड: ✕ से हटाएं, + से जोड़ें"));
+  var r=mk("div","row"),b1=mk("button","sm","PIN बदलें"),b2=mk("button","sm","डिफ़ॉल्ट लिस्ट");
+  b1.onclick=setPin;
+  b2.onclick=function(){ask("पूरी लिस्ट डिफ़ॉल्ट पर वापस लाएं? आपके जोड़े आइटम हट जाएंगे।").then(function(v){if(v){data=JSON.parse(JSON.stringify(DEF));out={};sv();render()}})};
+  r.append(b1,b2);a.appendChild(r);m.appendChild(a)}
+ data.forEach(function(d,i){
+  var det=mk("details");det.open=!!openD[d.n];det.ontoggle=function(){openD[d.n]=det.open};
+  var s=mk("summary");s.appendChild(mk("span","",d.n));var dc=mk("span","dc");s.appendChild(dc);var cnt=0;
+  if(admin){var x=mk("button","x","✕");x.onclick=function(e){e.preventDefault();e.stopPropagation();ask("डिपार्टमेंट हटाएं: "+d.n+" ?").then(function(v){if(v){data.splice(i,1);sv();render()}})};s.appendChild(x)}
+  det.appendChild(s);
+  d.g.forEach(function(g,j){
+   var h=mk("div","g");h.appendChild(mk("span","",g.n));
+   if(admin){var ad=mk("button","sm","+ आइटम");
+    ad.onclick=function(){ask("नए आइटम का नाम (कई हों तो कॉमा , से अलग करें)",1).then(function(v){if(v){v.split(",").forEach(function(n){n=n.trim();if(n)g.i.push(n)});sv();render()}})};
+    var dg=mk("button","x","✕");
+    dg.onclick=function(){ask("ग्रुप हटाएं: "+g.n+" ?").then(function(v){if(v){d.g.splice(j,1);sv();render()}})};
+    h.append(ad,dg)}
+   det.appendChild(h);
+   g.i.forEach(function(n,k){
+    var id=d.n+"|"+g.n+"|"+n,o=!!out[id];if(o){cnt++;tot++}
+    var el=mk("div","it"+(o?" o":""));el.dataset.n=n;
+    el.append(mk("span","b",o?"✓":""),mk("span","n",n));
+    var w=mk("button","w",admin?"✕":"💬");
+    w.onclick=function(e){e.stopPropagation();
+     if(admin){ask("आइटम हटाएं: "+n+" ?").then(function(v){if(v){g.i.splice(k,1);delete out[id];sv();render()}})}
+     else wa("*प्राची ज्वेलर्स – स्टॉक चेक करना है*\n"+g.n+": "+n)};
+    el.appendChild(w);
+    el.onclick=function(){if(out[id])delete out[id];else out[id]=1;sv();render()};
+    det.appendChild(el)});
+  });
+  if(admin){var ag=mk("button","sm gb","+ ग्रुप जोड़ें");
+   ag.onclick=function(){ask("नए ग्रुप का नाम",1).then(function(v){if(v){d.g.push({n:v,i:[]});sv();render()}})};det.appendChild(ag)}
+  dc.textContent=cnt?cnt+" खत्म":"";if(admin)dc.style.marginRight="8px";
+  m.appendChild(det)});
+ if(admin){var nd=mk("button","sm gb","+ नया डिपार्टमेंट");
+  nd.onclick=function(){ask("नए डिपार्टमेंट का नाम",1).then(function(v){if(v){data.push({n:v,g:[]});openD[v]=1;sv();render()}})};m.appendChild(nd)}
+ document.getElementById("cnt").textContent=tot+" आउट ऑफ स्टॉक";filt()}
+function setPin(){return ask("नया 4 अंकों का PIN डालें",1,1).then(function(v){if(v===null)return;
+ if(!/^\d{4}$/.test(v)){ask("PIN ठीक 4 अंकों का होना चाहिए");return}
+ try{localStorage.setItem("pj_pin",v)}catch(e){}
+ admin=true;document.getElementById("ad").textContent="🔓 लॉक";render()})}
+document.getElementById("ad").onclick=function(){var btn=this;
+ if(admin){admin=false;btn.textContent="🔒 एडमिन";render();return}
+ var p=null;try{p=localStorage.getItem("pj_pin")}catch(e){}
+ if(!p){setPin();return}
+ ask("एडमिन PIN डालें",1,1).then(function(v){if(v===null)return;
+  if(v===p){admin=true;btn.textContent="🔓 लॉक";render()}else ask("गलत PIN")})};
+document.getElementById("go").onclick=function(){
+ var t="*प्राची ज्वेलर्स – आउट ऑफ स्टॉक लिस्ट*\n"+new Date().toLocaleDateString("hi-IN")+"\n",any=false;
+ data.forEach(function(d){var L=[];
+  d.g.forEach(function(g){g.i.forEach(function(n){if(out[d.n+"|"+g.n+"|"+n])L.push(g.n.replace(/^\(.\) /,"")+" – "+n)})});
+  if(L.length){any=true;t+="\n*"+d.n+"*\n";L.forEach(function(l,x){t+=(x+1)+". "+l+"\n"})}});
+ if(!any){ask("पहले आउट ऑफ स्टॉक आइटम पर टैप करें");return}
+ wa(t+"\nकृपया स्टॉक चेक करें।")};
+document.getElementById("rs").onclick=function(){ask("सभी मार्क किए आइटम रीसेट करें?").then(function(v){if(v){out={};sv();render()}})};
+document.getElementById("q").oninput=function(e){if(e.target.value.trim())document.querySelectorAll("details").forEach(function(x){x.open=true});filt()};
+render();
+</script></body></html>

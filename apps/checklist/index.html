@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prachi Jewellers – Daily Checklist</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--tx:#2a2118;--mut:#7a6d5e;--ac:#b8860b;--ok:#2e7d32;--bd:#e6dccb;--wa:#25d366;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130e;--card:#221c14;--tx:#f3ebdd;--mut:#a89a86;--ac:#e0b04a;--ok:#66bb6a;--bd:#3a3226}}
+:root[data-theme="dark"]{--bg:#17130e;--card:#221c14;--tx:#f3ebdd;--mut:#a89a86;--ac:#e0b04a;--ok:#66bb6a;--bd:#3a3226}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+.w{max-width:560px;margin:0 auto;padding:16px 14px 100px}
+h1{font-size:20px;margin:0 0 2px;color:var(--ac)}
+.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+label.f{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;font-family:inherit}
+h2{font-size:14px;margin:0 0 8px;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+.sec{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
+.t{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd);font-size:15px}
+.t input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.t.done span{text-decoration:line-through;color:var(--mut)}
+.ar{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}
+.ar span{flex:1}
+.x{background:none;border:1px solid var(--bd);color:#c62828;border-radius:8px;padding:2px 10px;font-size:18px}
+.ghost{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:14px}
+.pub{width:100%;margin-top:10px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:700}
+.row{display:flex;gap:8px;margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.prog{font-size:13px;color:var(--mut);white-space:nowrap}
+.wa{flex:1;background:var(--wa);color:#08301a;border-radius:12px;padding:13px;font-size:16px;font-weight:700;text-decoration:none;text-align:center;display:block}
+.rb{background:#c62828;color:#fff;border:0;border-radius:12px;padding:13px 14px;font-size:15px;font-weight:700}
+.msg{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Prachi Jewellers – Daily Checklist</h1>
+  <div class="sub" id="date"></div>
+  <div id="adm"></div>
+  <div class="card"><label class="f">Aapka naam</label><input type="text" id="name" placeholder="Staff name"></div>
+  <div id="list"></div>
+  <div class="card">
+    <label class="f">Notes / Problem (agar koi ho)</label>
+    <textarea id="notes" rows="3" placeholder="Stock kam, customer complaint, etc."></textarea>
+  </div>
+  <div class="msg" style="text-align:center"><a href="#" id="clink">Code daalo</a> &middot; <a href="#" id="olink">Owner</a></div>
+  <div id="cbox"></div>
+</div>
+
+<div class="bar"><div class="in">
+  <div class="prog" id="prog">0/0</div>
+  <button class="rb" id="rst2">Reset</button>
+  <a class="wa" id="send" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp pe Bhejo</a>
+</div></div>
+
+<script type="application/json" id="cfg">{"owner": "Golu thakur", "num": "9109675184", "tasks": {"1. दुकान खोलने के काम": ["दुकान समय पर खोलना", "दुकान और काउंटर की सफाई करना", "सभी विभागों का माल व्यवस्थित करना", "बिलिंग सिस्टम तैयार करना", "UPI और QR चेक करना", "WhatsApp मैसेज चेक करना", "पिछले दिन के अधूरे काम देखना", "आज के काम स्टाफ को बताना"], "2. ग्राहक और बिक्री के काम": ["ग्राहक का स्वागत करना", "ग्राहक की जरूरत समझना", "सही विभाग में ग्राहक को माल दिखाना", "नए डिजाइन दिखाना", "सही होलसेल रेट बताना", "ग्राहक के चुने हुए माल को अलग करना", "माल की गिनती करना", "बिल बनाना", "पेमेंट चेक करना", "माल की पैकिंग करना", "नए ग्राहक का नाम और मोबाइल नंबर लेना", "ग्राहक को WhatsApp पर जोड़ना"], "3. स्टॉक चेक – SILVER": [], "3. स्टॉक चेक – MICRO": [], "3. स्टॉक चेक – GOLDEN": [], "3. स्टॉक चेक – MANGALSUTRA MALA": [], "3. स्टॉक चेक – RAW MATERIAL": [], "4. नया माल आने पर": ["माल का रेट तय करना", "माल पर कोड या पहचान लगाना", "नए माल की फोटो लेना", "नए माल की वीडियो बनाना", "माल सही विभाग में रखना", "नए माल की WhatsApp पर जानकारी देना"], "5. WhatsApp और ऑनलाइन काम": ["नए मैसेज चेक करना", "ग्राहकों को समय पर जवाब देना", "ग्राहक का नाम और शहर नोट करना", "कैटलॉग भेजना", "फोटो और वीडियो भेजना", "ग्राहक की पसंद नोट करना", "ऑर्डर का हिसाब भेजना", "पेंडिंग ग्राहकों से फॉलोअप करना", "पुराने ग्राहकों से संपर्क करना", "पेमेंट की पुष्टि करना", "ऑर्डर डिस्पैच टीम को देना"], "6. बिलिंग और हिसाब-किताब": ["हर बिक्री का बिल बनाना", "नकद पेमेंट की एंट्री करना", "UPI पेमेंट चेक करना", "खरीद के बिल की एंट्री करना", "ग्राहकों के बकाया पेमेंट की लिस्ट बनाना", "पुराने बकाया पेमेंट का फॉलोअप करना", "सप्लायर का हिसाब चेक करना", "दुकान के खर्चों की एंट्री करना", "पार्सल और ट्रांसपोर्ट खर्च लिखना", "दिन की कुल बिक्री निकालना", "नकद और UPI का हिसाब मिलाना"], "7. पैकिंग और डिस्पैच": ["पेंडिंग ऑर्डर चेक करना", "बिल के अनुसार माल निकालना", "सभी आइटम की गिनती करना", "पेमेंट की पुष्टि करना", "ग्राहक का नाम और मोबाइल नंबर चेक करना", "पूरा पता चेक करना", "माल की सुरक्षित पैकिंग करना", "पार्सल बुक करना", "डिस्पैच की एंट्री करना", "ग्राहक को पार्सल की जानकारी देना", "ट्रैकिंग डिटेल भेजना"], "8. स्टाफ मैनेजमेंट": ["सभी स्टाफ की उपस्थिति चेक करना", "समय पर दुकान आना", "हर स्टाफ की जिम्मेदारी तय करना", "रोज के काम बाँटना", "काम पूरा होने की पुष्टि करना", "अधूरे काम की रिपोर्ट लेना", "स्टाफ की गलतियाँ नोट करना", "नए स्टाफ को ट्रेनिंग देना", "ग्राहकों से व्यवहार चेक करना", "अच्छे काम पर प्रोत्साहन देना"], "9. दुकान की व्यवस्था": ["काउंटर साफ रखना", "माल सही जगह पर रखना", "बिखरे हुए माल को व्यवस्थित करना", "खाली डिब्बियों को व्यवस्थित रखना", "पैकिंग सामग्री चेक करना", "टूटे हुए माल को अलग रखना", "गलत जगह रखे माल को सही विभाग में रखना", "ग्राहकों के लिए जगह खाली रखना"], "10. मार्केटिंग और बिजनेस ग्रोथ": ["नए माल की वीडियो बनाना", "Instagram Reel पोस्ट करना", "YouTube Shorts पोस्ट करना", "WhatsApp Status अपडेट करना", "WhatsApp ग्रुप में नया माल पोस्ट करना", "पुराने ग्राहकों को नए माल की जानकारी देना", "नए होलसेल ग्राहकों से संपर्क करना", "नए ग्राहकों की पूछताछ का रिकॉर्ड रखना", "सबसे ज्यादा बिकने वाले आइटम पहचानना", "कम बिकने वाले माल की पहचान करना", "ग्राहकों से फीडबैक लेना", "कैटलॉग अपडेट करना"], "11. OWNER / CONTROL HEAD के काम": ["दिन की कुल बिक्री चेक करना", "बिक्री का लक्ष्य तय करना", "बड़े ग्राहकों की जानकारी लेना", "पेंडिंग ऑर्डर चेक करना", "पेंडिंग पेमेंट चेक करना", "कम स्टॉक की रिपोर्ट देखना", "खरीद की जरूरत तय करना", "स्टाफ की परफॉर्मेंस देखना", "ऑनलाइन ऑर्डर चेक करना", "नए ग्राहकों की संख्या देखना", "दुकान के खर्चों की समीक्षा करना", "अगले दिन की प्राथमिकताएँ तय करना"], "12. दुकान बंद करने के काम": ["सभी जरूरी ग्राहक कार्य पूरे करना", "पेंडिंग ऑर्डर की लिस्ट बनाना", "अगले दिन के पार्सल नोट करना", "स्टॉक व्यवस्थित करना", "कम स्टॉक वाले आइटम नोट करना", "दिन की बिक्री का हिसाब मिलाना", "नकद और UPI का हिसाब मिलाना", "पेंडिंग पेमेंट अपडेट करना", "WhatsApp की अधूरी पूछताछ नोट करना", "स्टाफ के अधूरे काम की रिपोर्ट बनाना", "अगले दिन के काम लिखना", "दुकान की सुरक्षा चेक करना", "दुकान बंद करना"], "13. साप्ताहिक काम": ["सभी विभागों के स्टॉक की समीक्षा", "सबसे ज्यादा बिकने वाले आइटम की रिपोर्ट", "कम बिकने वाले माल की पहचान", "पेंडिंग पेमेंट की समीक्षा", "पुराने ग्राहकों से संपर्क", "स्टाफ की परफॉर्मेंस की समीक्षा", "खरीद और बिक्री का हिसाब मिलाना", "सोशल मीडिया की परफॉर्मेंस देखना", "अगले सप्ताह के लक्ष्य तय करना"], "14. मासिक काम": ["पूरे महीने की बिक्री निकालना", "कुल खरीद का हिसाब निकालना", "सकल लाभ की गणना करना", "दुकान के खर्चों की समीक्षा करना", "बकाया पेमेंट की समीक्षा करना", "स्टॉक की भौतिक जाँच करना", "लंबे समय से न बिकने वाले माल की पहचान", "सप्लायर के रेट और गुणवत्ता की तुलना", "स्टाफ की मासिक परफॉर्मेंस देखना", "नए ग्राहकों की संख्या निकालना", "अगले महीने की योजना बनाना"]}}</script>
+<script>
+var CFG=JSON.parse(document.getElementById("cfg").textContent);
+var KEY="prachi_checklist_v2";
+var S={name:"",notes:"",day:"",done:{}};
+function today(){return new Date().toISOString().slice(0,10)}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){}
+ var d=today(),w=wk(),m=d.slice(0,7);
+ function clr(p){for(var id in S.done){if(per(id.split("|")[0])===p)delete S.done[id]}}
+ if(S.day!==d){clr("d");S.notes="";S.day=d}
+ if(S.wk!==w){clr("w");S.wk=w}
+ if(S.mo!==m){clr("m");S.mo=m}}
+function wk(){var d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()+"-"+Math.floor((d-j)/604800000)}
+function per(k){return k.indexOf("साप्ताहिक")>-1?"w":k.indexOf("मासिक")>-1?"m":"d"}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+
+function render(){
+ var g=CFG.tasks,pend="",dn="",tp=0,td=0;
+ for(var k in g){var ph="",dh="";
+  g[k].forEach(function(t){var id=k+"|"+t,c=!!S.done[id];
+   var row='<label class="t'+(c?' done':'')+'"><input type="checkbox" data-id="'+esc(id)+'"'+(c?' checked':'')+'><span>'+esc(t)+'</span></label>';
+   if(c)td++;else tp++;ph+=row});
+  pend+='<div class="card"><h2>'+esc(k)+'</h2>'+ph+'</div>'}
+ $("list").innerHTML=pend;
+ $("prog").textContent=td+" select";
+ document.querySelectorAll('#list input').forEach(function(el){el.onchange=function(){S.done[el.getAttribute("data-id")]=el.checked;save();render()}});
+}
+
+function report(){
+ var g=CFG.tasks,L=[],total=0,dn=0,pc=0,body=[];
+ L.push("*Prachi Jewellers – Daily Report*");
+ L.push("Date: "+new Date().toLocaleDateString("en-IN"));
+ L.push("Staff: "+(S.name||"-"));L.push("");
+ for(var k in g){var p=[];g[k].forEach(function(t){total++;if(S.done[k+"|"+t])p.push(t)});
+  if(p.length){pc+=p.length;body.push("*"+k+"*");p.forEach(function(t){body.push("- "+t)});body.push("")}}
+ L.push("*Kaam select kiye: "+pc+"*");L.push("");
+ if(pc){body.forEach(function(x){L.push(x)})}else{L.push("Koi kaam select nahi kiya")}
+ if(S.notes){L.push("");L.push("*Notes:* "+S.notes)}
+ return L.join("\n");
+}
+
+/* ---------- Owner panel (no sign-in, PIN + staff code) ---------- */
+var BASE=JSON.parse(JSON.stringify(CFG)),PIN="",OWN=false,CK="prachi_code_v1";
+var LINK="https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/checklist/";
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(s){s=s.trim().replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function applyCode(s){var c=dec(s),T=JSON.parse(JSON.stringify(BASE.tasks)),D=c.d||[];
+ for(var k in T){T[k]=T[k].filter(function(t){return D.indexOf(k+"|"+t)<0})}
+ (c.a||[]).forEach(function(x){(T[x[0]]=T[x[0]]||[]).push(x[1])});
+ CFG={owner:c.o!==undefined?c.o:BASE.owner,num:c.n!==undefined?c.n:BASE.num,tasks:T};PIN=c.p||""}
+function mkCode(){var c={p:PIN},D=[],A=[];
+ if(CFG.owner!==BASE.owner)c.o=CFG.owner;if(CFG.num!==BASE.num)c.n=CFG.num;
+ for(var k in BASE.tasks)BASE.tasks[k].forEach(function(t){if((CFG.tasks[k]||[]).indexOf(t)<0)D.push(k+"|"+t)});
+ for(var k2 in CFG.tasks)CFG.tasks[k2].forEach(function(t){if((BASE.tasks[k2]||[]).indexOf(t)<0)A.push([k2,t])});
+ if(D.length)c.d=D;if(A.length)c.a=A;return enc(c)}
+function saveCode(c){try{localStorage.setItem(CK,c)}catch(e){}}
+function omsg(t){var e=$("omsg");if(e)e.textContent=t}
+function authUI(){
+ $("adm").innerHTML='<div class="card"><h2>Owner Login</h2><label class="f">'+(PIN?"Owner PIN":"Naya PIN set karo (kam se kam 4 number)")+'</label><input type="tel" id="pin" inputmode="numeric"><button class="pub" id="pgo">'+(PIN?"Open":"PIN Set Karo")+'</button><div class="msg" id="omsg"></div></div>';
+ $("pgo").onclick=function(){var v=$("pin").value.trim();
+  if(PIN){if(v!==PIN){omsg("PIN galat hai");return}}else{if(v.length<4){omsg("Kam se kam 4 number daalo");return}PIN=v}
+  OWN=true;renderAdm()}}
+function renderAdm(){
+ if(!OWN){$("adm").innerHTML="";return}
+ var g=CFG.tasks,h='<div class="card"><h2>Owner Panel</h2>'+
+  '<label class="f">Owner ka naam</label><input type="text" id="oname" value="'+esc(CFG.owner)+'">'+
+  '<label class="f" style="margin-top:8px">Report ka WhatsApp number</label><input type="tel" id="onum" value="'+esc(CFG.num)+'" inputmode="numeric">';
+ for(var k in g){h+='<div class="sec">'+esc(k)+'</div>';
+  g[k].forEach(function(t,i){h+='<div class="ar"><span>'+esc(t)+'</span><button class="x" data-s="'+esc(k)+'" data-i="'+i+'">×</button></div>'})}
+ h+='<div class="sec">Naya task add karo</div><select id="osec">';
+ for(var k2 in g){h+='<option>'+esc(k2)+'</option>'}
+ h+='</select><div class="row"><input type="text" id="otask" placeholder="Task likho"><button class="ghost" id="oadd">Add</button></div>'+
+  '<button class="pub" id="ogen">Staff Code Banao</button><div id="ocode"></div><div class="msg" id="omsg">Badlav ke baad "Staff Code Banao" dabao aur code staff ko bhejo.</div><button class="ghost" id="oclose" style="margin-top:8px">Owner Panel band karo</button></div>';
+ $("adm").innerHTML=h;
+ $("oname").oninput=function(){CFG.owner=this.value};
+ $("onum").oninput=function(){CFG.num=this.value};
+ document.querySelectorAll("#adm .x").forEach(function(b){b.onclick=function(){CFG.tasks[b.getAttribute("data-s")].splice(+b.getAttribute("data-i"),1);renderAdm();render()}});
+ $("oadd").onclick=function(){var v=$("otask").value.trim();if(!v)return;CFG.tasks[$("osec").value].push(v);renderAdm();render()};
+ $("oclose").onclick=function(){OWN=false;renderAdm()};
+ $("ogen").onclick=function(){var code=mkCode();saveCode(code);
+  var txt="Prachi checklist update.\n1) Link kholo: "+LINK+"\n2) Page ke neeche Code daalo dabake ye code paste karo:\n"+code;
+  $("ocode").innerHTML='<label class="f" style="margin-top:8px">Staff Code</label><textarea id="ctx" rows="4" readonly>'+esc(code)+'</textarea>'+
+   '<div class="row"><button class="ghost" id="ccopy">Copy</button><a class="wa" style="padding:11px;font-size:14px" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">WhatsApp pe bhejo</a></div>';
+  $("ccopy").onclick=function(){var t=$("ctx");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}omsg("Code copy ho gaya")};
+  omsg("Code ban gaya. Ye staff ko bhejo.")}}
+$("olink").onclick=function(e){e.preventDefault();authUI()};
+$("clink").onclick=function(e){e.preventDefault();
+ $("cbox").innerHTML='<div class="card"><label class="f">Owner ka bheja hua code paste karo</label><textarea id="cin" rows="3"></textarea><button class="pub" id="cgo">Lagao</button><div class="msg" id="cmsg"></div></div>';
+ $("cgo").onclick=function(){try{var v=$("cin").value.trim();applyCode(v);saveCode(v);$("cbox").innerHTML="";render()}catch(x){$("cmsg").textContent="Code galat hai"}}};
+
+/* ---------- init ---------- */
+$("date").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+load();
+var nm=$("name"),no=$("notes");
+nm.value=S.name;no.value=S.notes;
+nm.oninput=function(){S.name=nm.value;save()};
+no.oninput=function(){S.notes=no.value;save()};
+var rt=null;
+$("rst2").onclick=function(){var b=this;
+ if(!rt){b.textContent="Pakka?";rt=setTimeout(function(){rt=null;b.textContent="Reset"},3000);return}
+ clearTimeout(rt);rt=null;b.textContent="Reset";S.done={};S.notes="";no.value="";save();render()};
+$("send").onclick=function(e){
+ if(!S.name){e.preventDefault();$("prog").textContent="Naam likho!";nm.focus();return}
+ var n=(CFG.num||"9109675184").replace(/\D/g,"");
+ if(!n){e.preventDefault();$("prog").textContent="Owner no. set nahi";return}
+ if(n.length===10)n="91"+n;
+ this.href="https://wa.me/"+n+"?text="+encodeURIComponent(report());
+};
+try{var hh=location.hash,cs=hh.indexOf("#c=")===0?hh.slice(3):localStorage.getItem(CK);if(cs){applyCode(cs);if(hh.indexOf("#c=")===0)saveCode(cs)}}catch(e){}
+render();
+</script>
+</body>
+</html>

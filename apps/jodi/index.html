@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>मंगलसूत्र जोड़ी मशीन</title>
+<meta name="claude:search" content="A Hindi tool for a jewellery wholesaler: spin through black-bead chains and gold pendants to pair them into a mangalsutra design. Real bead photos in 3 to 10 mm, lengths of 18, 24 and 30 inches, and a 3D view to turn and zoom. Drag single beads up and down to edit a chain, add pendants from the phone camera, hold a side, mark items out of stock, save pairs to an order list and see a map of every pair. Plain light page with iPhone-style liquid glass controls. Also: mix and match, slot machine, jewellery designer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#f1f3f8;--ink:#111114;--soft:#55565f;--line:#c9d0df;--blue:#0062d6;--gold:#b8862b;--glass:linear-gradient(145deg,#fffffff0,#ffffff9e);--edge:inset 0 1px 0 #fff,inset 0 -1px 1px #ffffffb0,inset 0 0 0 1px #ffffffc0;--lift:0 8px 24px #283c641f,0 1px 3px #283c6414}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text","Noto Sans Devanagari",system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.b{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--glass);box-shadow:var(--edge),0 0 0 1px #b9c3d666,0 3px 10px #283c6414;font-weight:600;white-space:nowrap}
+.b:active{transform:scale(.97)}
+.b.on,.b.p{background:linear-gradient(#3d8ff7,var(--blue));color:#fff;box-shadow:inset 0 1px 0 #ffffff80,0 6px 16px #0062d638}
+.gl{background:#ffffff94;-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:var(--edge),var(--lift)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 4px}
+h1{font-size:23px;line-height:1.3;font-weight:700}
+#back{font-size:14px;padding:0 12px}
+</style>
+</head>
+<body>
+<header><h1>मंगलसूत्र जोड़ी मशीन</h1><button class="b" id="back" disabled>सब माल आ गया</button></header>
+
+<style>
+main{position:relative;overflow:hidden;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#stage{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:var(--bg)}
+.it{position:absolute;left:0;top:0;visibility:hidden;will-change:transform}
+.it canvas,.it img{display:block;width:100%;height:100%;pointer-events:none}
+.it.m{filter:drop-shadow(0 7px 5px rgba(30,35,60,.2))}
+.it.pn{filter:drop-shadow(0 9px 7px rgba(40,35,50,.26))}
+.it.x canvas,.it.x img{filter:grayscale(1) opacity(.35)}
+#count{position:absolute;left:16px;top:10px;line-height:1.1;pointer-events:none}
+#count b{display:block;font-size:38px;font-weight:700;line-height:1.1}
+#count span{font-size:14px;color:var(--soft)}
+#hint{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-size:15px;color:var(--soft);text-align:center;width:9em;line-height:1.4;pointer-events:none}
+.fab{position:absolute;right:12px;width:64px;min-height:62px;border-radius:22px;display:grid;justify-items:center;align-content:center;gap:1px;font-size:13px;font-weight:600;line-height:1.35;z-index:14;color:var(--blue)}#bE{top:8px}#bC{top:80px}
+#sz{position:absolute;left:12px;top:88px;border-radius:24px;padding:4px;display:grid;gap:2px;z-index:14}#sz button{width:46px;min-height:44px;border-radius:20px;font-weight:600;font-size:15px}#sz button[aria-pressed=true]{background:linear-gradient(#3d8ff7,var(--blue));color:#fff}
+.tag{position:absolute;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:2px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
+#tT{top:36%}#tB{bottom:8px}
+#plate{margin:0 12px 10px;border-radius:30px;padding:12px 14px 14px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.row p{line-height:1.5;padding-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row p b{font-weight:700;margin-right:4px}
+.row p span{display:block;font-size:13px;line-height:1.5;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.row .b{font-size:14px;padding:0 13px}
+#go{display:grid;grid-template-columns:minmax(0,1.25fr) auto minmax(0,1.1fr);gap:8px}
+#go .b{min-height:52px;border-radius:26px}
+#spin{font-size:21px;font-weight:700}
+</style>
+<main>
+  <section id="stage" aria-label="ऊपर माला, नीचे पेंडल">
+    <div id="rail"></div>
+    <div id="count"><b id="num">0</b><span>जोड़ियाँ</span></div>
+    <div id="sz" class="gl" role="group" aria-label="माला की लंबाई"><button data-z="18">18″</button><button data-z="24">24″</button><button data-z="30">30″</button></div>
+    <button class="fab gl" id="bE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16.5 4.5a1.8 1.8 0 0 1 2.6 0l.4.4a1.8 1.8 0 0 1 0 2.6L9 18l-4 1ZM14.5 6.5l3 3"/></svg>डिज़ाइन</button><button class="fab gl" id="bC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.6"/></svg>पेंडल</button>
+    <div id="hint">माला या पेंडल को उंगली से सरकाओ</div>
+    <span class="tag" id="tT" hidden></span><span class="tag" id="tB" hidden></span>
+  </section>
+  <section id="plate" class="gl">
+    <div class="row"><p id="nT"></p><button class="b" id="hT">रोको</button><button class="b" id="oT">खत्म है</button></div>
+    <div class="row"><p id="nB"></p><button class="b" id="hB">रोको</button><button class="b" id="oB">खत्म है</button></div>
+    <div id="go"><button class="b p" id="spin">घुमाओ</button><button class="b" id="zoom">3D देखो</button><button class="b" id="save">लिस्ट में डालो</button></div>
+  </section>
+</main>
+
+<style>
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:86%;overflow:auto;background:#f3f5fbd9;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);border-radius:32px 32px 0 0;padding:22px 16px 110px;z-index:20;box-shadow:inset 0 1px 0 #fff,0 -14px 40px #1e285030}
+#scrim{position:fixed;inset:0;background:#1e28502e;z-index:15}
+#panel h2,.dlg h2{font-size:23px;font-weight:700;line-height:1.35;margin-bottom:2px}
+.sub{color:var(--soft);font-size:15px;margin-bottom:14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:0 12px calc(12px + env(safe-area-inset-bottom,0px));padding:5px;border-radius:33px;z-index:21;position:relative}#nav{background:#fbfcffeb}
+nav button{min-height:54px;font-weight:600;font-size:13px;border-radius:28px;color:var(--soft);display:grid;justify-items:center;align-content:center;line-height:1.35;position:relative}
+nav button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 2px 8px #283c6424}
+nav i{position:absolute;top:2px;left:calc(50% + 8px);font-style:normal;background:var(--blue);color:#fff;border-radius:99px;font-size:13px;line-height:18px;min-width:18px;text-align:center;padding:0 5px}
+.o{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;margin-top:10px;border-radius:24px;background:var(--glass);box-shadow:var(--edge),var(--lift);align-items:center}
+.o canvas{width:84px;height:118px;background:#fff;border-radius:16px;cursor:pointer}
+.o b{font-weight:700}.o small{display:block;font-size:13px;color:var(--soft)}
+.o .c{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.seg{display:inline-flex;border-radius:22px;padding:3px;background:#dfe4ee99;box-shadow:inset 0 1px 3px #283c6424}
+.seg button{min-height:42px;min-width:42px;padding:0 10px;font-weight:600;font-size:15px;border-radius:20px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 2px 7px #283c642e,inset 0 1px 0 #fff}
+.seg input{width:52px;text-align:center;border:0;font-size:16px;font-weight:700;background:none}
+.lnk{min-height:44px;color:var(--blue);font-weight:600;padding:0 6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.acts a{display:inline-flex;align-items:center;text-decoration:none}
+#map{display:grid;gap:3px;align-items:center}
+#map span{font-size:13px;color:var(--soft);white-space:nowrap}
+#map img{width:100%;height:30px;object-fit:contain}
+#map button{height:30px;border-radius:9px;background:#fff;box-shadow:0 1px 3px #283c641f}
+#map button.x{background:repeating-linear-gradient(45deg,#d4d9e4 0 3px,#eef1f7 3px 6px)}
+#map button.l{background:var(--gold)}
+#map button.cur{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin-top:12px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin:8px 0 20px}
+.t{background:var(--glass);box-shadow:var(--edge),var(--lift);border-radius:22px;padding:10px 6px;text-align:center;font-size:13px;line-height:1.3;width:100%}
+.t img,.t canvas{display:block;width:100%;height:92px;object-fit:contain;margin-bottom:4px}
+.t b{display:block;font-size:14px}.t.x img,.t.x canvas{filter:grayscale(1) opacity(.35)}.t em{font-style:normal;color:var(--blue);font-weight:700}
+.t.add{border:2px dashed var(--blue);color:var(--blue);font-weight:700;font-size:15px;min-height:140px;background:#0062d60d;box-shadow:none}
+#panel h3{font-size:18px;font-weight:700;margin-top:14px}
+#mk{display:grid;gap:14px}
+#mkc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.f{display:grid;gap:4px}.f>span{font-size:14px;color:var(--soft);font-weight:600}.f .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.f .seg button{padding:0 4px}
+.in{min-height:48px;border:1px solid var(--line);border-radius:18px;padding:0 16px;font-size:16px;width:100%;background:#fffffff0}
+@media(min-width:1000px){
+ body{grid-template-columns:minmax(0,1fr) 440px;grid-template-rows:auto auto minmax(0,1fr)}
+ header{grid-column:1/-1}main{grid-row:2/4}nav{grid-column:2;grid-row:2;margin:4px 14px 8px 0}
+ #panel.split{height:auto;max-height:none}#panel{position:static;grid-column:2;grid-row:3;max-height:none;border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px 18px 30px 4px}#scrim{display:none}
+ #plate{grid-template-columns:1fr 1fr;gap:10px 24px;padding:16px 20px;margin:0 20px 18px}#go{grid-column:1/-1}
+}
+</style>
+<nav id="nav" class="gl"><button data-p="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 1.6-2M3.5 12l1 1 1.6-2M3.5 18l1 1 1.6-2"/></svg>लिस्ट<i id="ln" hidden></i></button><button data-p="map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>नक्शा</button><button data-p="stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4v10l-8 4-8-4V7l8-4ZM4 7l8 4 8-4M12 11v10"/></svg>माल</button><button data-p="make"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4c0 9 3 12 7 12s7-3 7-12"/><circle cx="12" cy="18.5" r="2.5"/></svg>नई माला</button></nav>
+<div id="scrim" hidden></div>
+<aside id="panel" hidden></aside>
+
+<style>
+.dlg{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+.dh h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:20px}
+.df{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));justify-content:center;flex-wrap:wrap}
+#zv{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:#e8ecf4}
+#zc,#z3{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#zmsg{position:absolute;inset:40% 20px auto;text-align:center;color:var(--soft)}
+#ztop{position:absolute;left:0;right:0;top:4px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;pointer-events:none}#ztop>*{pointer-events:auto;background:#dfe4eee6}#ztop button{padding:0 12px}#zk{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:none;padding:0 6px}#zk .b{pointer-events:auto;padding:0 13px;font-size:15px}
+#addb{overflow:auto;padding:0 16px;display:grid;gap:12px;align-content:start;max-width:640px;width:100%;margin:auto;height:100%}
+#lc{width:100%;touch-action:none;border-radius:22px;background:#fff;display:block}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+#card{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#1e285047;padding:16px}
+#card>div{background:#f6f8fcf2;border-radius:32px;box-shadow:var(--edge),0 24px 60px #1e285040;padding:20px;width:min(400px,100%);display:grid;gap:12px}
+#toast{position:fixed;left:50%;top:150px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 18px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw;text-align:center;font-size:15px}
+#toast.on{opacity:1}
+.cam{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:8px}
+.cam label{display:grid;justify-items:center;align-content:center;gap:4px;min-height:170px;border-radius:30px;padding:12px;text-align:center;white-space:normal;cursor:pointer;position:relative}
+.cam svg{width:46px;height:46px;stroke-width:1.4}.cam b{font-size:18px}.cam small{font-size:14px;font-weight:400}.cam input{position:absolute;width:1px;height:1px;opacity:0}
+.tips{padding:14px 18px 14px 36px;border-radius:24px;background:#ffffffa8;line-height:1.9}
+#edit{grid-template-rows:auto minmax(0,1.25fr) auto minmax(0,1fr) auto}
+#ew{position:relative;overflow:hidden;touch-action:none;margin:0 10px;border-radius:26px;background:#fff}.zb{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;border-radius:26px;padding:4px;gap:2px;z-index:2;background:#f1f4fae0}.zb button{width:50px;min-height:44px;border-radius:21px;font-size:13px;font-weight:600;color:var(--blue)}.zb button:nth-child(-n+2){font-size:24px;line-height:1}.view{position:relative;height:min(38vh,340px);border-radius:24px;overflow:hidden;background:#fff;touch-action:none}#panel.split{display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;height:88%;max-height:88%;padding-bottom:0}.mtop{padding-bottom:8px}.split #mk{overflow:auto;align-content:start;padding:4px 2px 110px}#ec{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#eb{overflow:auto;margin:0 10px;padding:12px;border-radius:28px;display:grid;gap:10px;align-content:start;grid-auto-rows:max-content}
+#eb .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}#ei{font-size:14px;color:var(--soft);text-align:center;padding:6px 16px 8px;line-height:1.4;max-height:3.6em;overflow:auto}
+#gal{grid-template-rows:auto minmax(0,1fr)}#galb{overflow:auto;padding:0 12px 24px}.gg{position:relative;display:grid;grid-template-columns:repeat(var(--c),1fr)}.gg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.gg .sub{position:absolute;inset:40px 0 auto;text-align:center}.gg button{aspect-ratio:1/1.27;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:15px;line-height:1.35;padding:0 2px 4px;border-radius:26px;box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 200px #ffffffb0}.gg small{color:var(--soft);font-size:13px}.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cmp figure{margin:0;background:#fff;border-radius:20px;padding:10px;text-align:center;font-size:14px;color:var(--soft)}.cmp img{height:110px;max-width:100%;object-fit:contain;display:block;margin:0 auto 6px}.on3{background:linear-gradient(#3d8ff7,var(--blue))!important;color:#fff!important;border:0!important}
+.mv{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.mv .b{padding:0 6px;font-size:15px}
+.mv.cp{grid-template-columns:auto 1fr auto}.cp .b{color:var(--blue)}.kd{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px}.kd button{flex:none;width:72px;font-size:13px;font-weight:600;border-radius:18px;padding:6px 2px;background:#ffffffd9;box-shadow:0 1px 4px #283c641f;line-height:1.3}.kd canvas{display:block;width:44px;height:44px;margin:0 auto 2px}.kd button[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue)}.kd .plus{color:var(--blue);background:#0062d612;box-shadow:none}#mc{width:min(100%,300px);margin:auto;background:#fff;border-radius:22px}#addb .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}#addb .seg button{padding:0 2px}
+@media(min-width:1000px){#edit{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) 420px}#edit .dh,#edit .df{grid-column:1/-1}#eb{max-height:none;margin-right:20px;grid-column:2;grid-row:2/4}#ei{grid-column:1;grid-row:3}}
+</style>
+<div class="dlg" id="big" hidden role="dialog" aria-label="बड़ा करके देखो"><div class="dh"><h2 id="zt"></h2><button class="b" id="zx">बंद करो</button></div><div id="zv"><canvas id="z3"></canvas><canvas id="zc" hidden></canvas><p id="zmsg" hidden></p>
+<div id="ztop"><div class="seg" id="ztab"><button data-t="3d">3D</button><button data-t="on">पहना हुआ</button></div><div class="seg" id="zsz"><button data-z="18">18″</button><button data-z="24">24″</button><button data-z="30">30″</button></div></div>
+<div id="zk"><button class="b" data-v="all" data-m>पूरा</button><button class="b" data-v="pen" data-m>पेंडल</button><button class="b" data-v="moti" data-m>मोती</button><button class="b" data-v="back">पीछे</button><button class="b" data-v="in" aria-label="पास लाओ">+</button><button class="b" data-v="out" aria-label="दूर करो">−</button></div></div><div class="df"><button class="b" id="ze">डिज़ाइन बदलो</button><button class="b" id="zd" hidden>फ़ोटो सेव करो</button><button class="b p" id="zs">लिस्ट में डालो</button></div></div>
+<div class="dlg" id="add" hidden role="dialog" aria-label="पेंडल जोड़ो"><div class="dh"><h2 id="ah">नया पेंडल जोड़ो</h2><button class="b" id="ax">बंद करो</button></div><div id="addb"></div><div class="df" id="af"></div></div>
+<div class="dlg" id="edit" hidden role="dialog" aria-label="डिज़ाइन बदलो"><div class="dh"><h2 id="et"></h2><span style="display:flex;gap:8px;flex:none"><button class="b" id="eu">वापस लो</button><button class="b" id="ex">बंद करो</button></span></div><div id="ew"><canvas id="ec" aria-label="मोती को पकड़कर ऊपर या नीचे सरकाओ"></canvas></div><p id="ei"></p><div id="eb" class="gl"></div><div class="df"><button class="b" id="er" hidden>पहले जैसी</button><button class="b" id="en">नई बनाकर रखो</button><button class="b p" id="es">इसी में सेव करो</button></div></div>
+<div class="dlg" id="gal" hidden role="dialog" aria-label="सब मोती 3D में"><div class="dh"><h2>आपके मोती, 3D में</h2><button class="b" id="galx">बंद करो</button></div><div id="galb"></div></div>
+<div id="card" hidden role="dialog"><div></div></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

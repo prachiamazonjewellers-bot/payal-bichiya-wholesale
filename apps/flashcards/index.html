@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prachi Jewellers – Staff Flashcards</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2f5;--ink:#241a20;--mute:#6d5f67;--front:#6b1f3a;--front-ink:#f3d98b;--back:#ffffff;--line:#ddd3d9;--gold:#b8892b;--ok:#2f7a4d;--redo:#a8452b;--chip:#e9e1e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17111a;--ink:#f1e9ee;--mute:#b3a5ad;--front:#7d2646;--front-ink:#f3d98b;--back:#241b27;--line:#3a2e3e;--gold:#e0b45a;--ok:#5fc08a;--redo:#e8876b;--chip:#2d2330}}
+:root[data-theme="dark"]{--bg:#17111a;--ink:#f1e9ee;--mute:#b3a5ad;--front:#7d2646;--front-ink:#f3d98b;--back:#241b27;--line:#3a2e3e;--gold:#e0b45a;--ok:#5fc08a;--redo:#e8876b;--chip:#2d2330}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind",system-ui,sans-serif;font-size:17px;line-height:1.5}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:"Yatra One","Hind",serif;font-weight:400;font-size:26px;margin:4px 0 2px;letter-spacing:.2px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);padding:6px 14px;border-radius:999px;font-size:15px}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1d1305;font-weight:600}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;margin-bottom:8px}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.scene{perspective:1100px}
+.card{position:relative;width:100%;min-height:280px;height:min(58vh,340px);border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform .5s}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;overflow:auto}
+.front{background:var(--front);color:var(--front-ink);border:2px solid var(--gold);font-family:"Yatra One","Hind",serif;font-size:24px;line-height:1.35}
+.back{background:var(--back);border:2px solid var(--gold);transform:rotateY(180deg);font-size:19px}
+.tag{font-family:"Hind",sans-serif;font-size:14px;opacity:.8;margin-bottom:10px}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 14px}
+.row{display:flex;gap:10px;margin-bottom:10px}
+.row button{flex:1;padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:var(--back)}
+.ok{border-color:var(--ok)!important;color:var(--ok)}
+.redo{border-color:var(--redo)!important;color:var(--redo)}
+.tools{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:15px;padding:6px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;margin-top:10px;font-size:15px;color:var(--mute)}
+input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--back);color:var(--ink);margin-top:4px}
+.add{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;background:var(--gold);color:#1d1305;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Prachi Jewellers</h1>
+  <p class="sub">Staff training flashcards: card dabao, jawab dekho.</p>
+  <div class="chips" id="chips" role="group" aria-label="Category"></div>
+  <div class="meta"><span id="pos"></span><span id="score"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="scene" id="scene">
+    <button class="card" id="card" aria-label="Card palatne ke liye dabayein">
+      <div class="face front"><div class="tag" id="ftag"></div><div id="q"></div></div>
+      <div class="face back"><div class="tag" id="btag">Jawab</div><div id="a"></div></div>
+    </button>
+  </div>
+  <div class="hint">Card dabao ya Space dabao. Left/Right arrow se aage-peeche.</div>
+  <div class="row">
+    <button class="redo" id="redo">Dobara dekhna hai</button>
+    <button class="ok" id="ok">Yaad hai</button>
+  </div>
+  <div class="row">
+    <button id="prev">Pichla</button>
+    <button id="next">Agla</button>
+  </div>
+  <div class="tools">
+    <button class="link" id="shuffle">Shuffle</button>
+    <button class="link" id="reset">Progress reset</button>
+    <button class="link" id="del">Ye card hatao</button>
+  </div>
+
+  <details>
+    <summary>Naya card jodo</summary>
+    <label>Category
+      <select id="ncat"></select>
+    </label>
+    <label>Sawaal
+      <textarea id="nq" rows="2"></textarea>
+    </label>
+    <label>Jawab
+      <textarea id="na" rows="3"></textarea>
+    </label>
+    <button class="add" id="add">Card save karo</button>
+  </details>
+</main>
+
+<script>
+var CATS = ["Basics","Product lines","Care & tips","Dispatch & service"];
+var DEFAULTS = [
+ {c:0,q:"Imitation jewellery kya hota hai?",a:"Brass, copper ya alloy jaise base metal par gold/silver jaisi plating wali jewellery. Isme asli sona ya chandi nahi hoti."},
+ {c:0,q:"Hamare wholesale customers kaun hain?",a:"Retailers, resellers aur shop owners, poore India me."},
+ {c:0,q:"Prachi Jewellers ki product lines kaun si hain?",a:"Silver, Golden, Micro, Mangalsutra & Mala, aur Raw Material."},
+ {c:0,q:"Rate poochne par kya dhyan rakhna hai?",a:"Hamesha latest rate-list dekh kar hi rate batayein. Purane rate se ya andaaze se rate na bolein."},
+ {c:1,q:"Micro plating kya hai?",a:"Base metal par bahut patli (micron level) gold ki layer chadhana, jisse jewellery halki aur gold jaisi dikhti hai."},
+ {c:1,q:"Mangalsutra kya hota hai?",a:"Shaadi-shuda mahilaon ka pavitra gehna: kaale moti (mohti) aur pendant wali chain ya mala."},
+ {c:1,q:"Mohti kya hoti hai?",a:"Mangalsutra aur mala me pirone wale chhote moti/beads."},
+ {c:1,q:"Gathna kya hota hai?",a:"Moti ya components ko dhaage/wire me pirokar mala ya mangalsutra banane ka karigar ka kaam."},
+ {c:1,q:"Raw Material line me kya milta hai?",a:"Jewellery banane ke components, jaise moti, chain, hooks aur pendant, jo reseller ya karigar khud assemble karne ke liye lete hain."},
+ {c:2,q:"Jewellery kaali (tarnish) kyun padti hai?",a:"Nami, pasina, perfume aur chemicals ke contact se plating ghisti ya oxidize hoti hai."},
+ {c:2,q:"Customer ko jewellery lambi chalane ke liye kya batayein?",a:"Perfume, paani aur pasine se door rakhein. Pehenne ke baad soft cloth se ponchhein aur alag dabbi/pouch me rakhein."},
+ {c:3,q:"Parcel dispatch se pehle kya check karna hai?",a:"Maal ki ginti, quality, packing, bill/slip, party ka naam aur address."},
+ {c:3,q:"Design ka stock kam dikhe to kya karein?",a:"Turant stock incharge ya owner ko batayein, taaki party ka order na ruke."},
+ {c:3,q:"Customer complaint aaye to pehle kya karein?",a:"Shaanti se puri baat sunein, photo/video maangein, aur owner ko batayein. Bina puchhe koi wada ya replacement na bolein."}
+];
+var KEY = "prachi_flash_v1";
+var state = {cards:[],known:{},cat:-1,idx:0,order:[]};
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var s = JSON.parse(raw); if(s && s.cards){ state.cards=s.cards; state.known=s.known||{}; return; } }
+  }catch(e){}
+  state.cards = DEFAULTS.map(function(d,i){ d.id="d"+i; return d; });
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify({cards:state.cards,known:state.known})); }catch(e){}
+}
+function visible(){
+  return state.cards.filter(function(c){ return state.cat<0 || c.c===state.cat; });
+}
+var $ = function(id){ return document.getElementById(id); };
+
+function buildChips(){
+  var box = $("chips"); box.innerHTML="";
+  var all = ["Sab"].concat(CATS);
+  all.forEach(function(name,i){
+    var b = document.createElement("button");
+    b.className="chip"; b.textContent=name;
+    b.setAttribute("aria-pressed", String(state.cat===i-1));
+    b.onclick=function(){ state.cat=i-1; state.idx=0; buildChips(); render(); };
+    box.appendChild(b);
+  });
+  var sel = $("ncat"); sel.innerHTML="";
+  CATS.forEach(function(n,i){ var o=document.createElement("option"); o.value=i; o.textContent=n; sel.appendChild(o); });
+}
+function render(){
+  var list = visible();
+  var card = $("card");
+  card.classList.remove("flip");
+  if(!list.length){
+    $("scene").innerHTML='<div class="empty">Is category me abhi koi card nahi hai. Neeche se naya card jodo.</div>';
+    $("pos").textContent="0 / 0"; $("score").textContent=""; $("fill").style.width="0";
+    return;
+  }
+  if(!$("card")){ location.reload(); return; }
+  if(state.idx>=list.length) state.idx=0;
+  if(state.idx<0) state.idx=list.length-1;
+  var c = list[state.idx];
+  $("q").textContent=c.q; $("a").textContent=c.a;
+  $("ftag").textContent=CATS[c.c]; $("btag").textContent="Jawab";
+  $("pos").textContent="Card "+(state.idx+1)+" / "+list.length;
+  var k = list.filter(function(x){ return state.known[x.id]===1; }).length;
+  $("score").textContent="Yaad hai: "+k+" / "+list.length;
+  $("fill").style.width=(k/list.length*100)+"%";
+}
+function move(d){ state.idx+=d; render(); }
+function mark(v){
+  var list = visible(); if(!list.length) return;
+  state.known[list[state.idx].id]=v; save(); move(1);
+}
+$("card").onclick=function(){ $("card").classList.toggle("flip"); };
+$("next").onclick=function(){ move(1); };
+$("prev").onclick=function(){ move(-1); };
+$("ok").onclick=function(){ mark(1); };
+$("redo").onclick=function(){ mark(0); };
+$("shuffle").onclick=function(){
+  for(var i=state.cards.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=state.cards[i]; state.cards[i]=state.cards[j]; state.cards[j]=t; }
+  state.idx=0; save(); render();
+};
+$("reset").onclick=function(){ state.known={}; save(); render(); };
+$("del").onclick=function(){
+  var list = visible(); if(!list.length) return;
+  var c = list[state.idx];
+  if(!confirm("Ye card hata dein?\n\n"+c.q)) return;
+  state.cards = state.cards.filter(function(x){ return x.id!==c.id; });
+  save(); render();
+};
+$("add").onclick=function(){
+  var q=$("nq").value.trim(), a=$("na").value.trim();
+  if(!q||!a){ alert("Sawaal aur jawab dono likhein."); return; }
+  state.cards.push({id:"n"+Date.now(),c:parseInt($("ncat").value,10),q:q,a:a});
+  $("nq").value=""; $("na").value=""; save();
+  state.cat=-1; buildChips(); state.idx=state.cards.length-1; render();
+};
+document.addEventListener("keydown",function(e){
+  var t=e.target.tagName;
+  if(t==="TEXTAREA"||t==="INPUT"||t==="SELECT") return;
+  if(e.key==="ArrowRight") move(1);
+  else if(e.key==="ArrowLeft") move(-1);
+  else if(e.key===" "){ e.preventDefault(); $("card").classList.toggle("flip"); }
+});
+load(); buildChips(); render();
+</script>
+</body>
+</html>

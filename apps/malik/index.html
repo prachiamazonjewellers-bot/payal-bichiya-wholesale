@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>प्राची मालिक</title>
+<meta name="claude:search" content="Hindi owner dashboard and question box for a small wholesale jewellery shop. Shows what needs attention today, staff attendance, low stock, supplier payments due and new orders, filled by pasting WhatsApp messages. Answers fixed kinds of questions by rules, without AI. Light frosted glass look for phones.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6edfa,#0e1420);--ink:light-dark(#111114,#f1f4fa);--mut:light-dark(#54565f,#aab4c6);--glass:light-dark(#ffffffb8,#1e283ae0);--line:light-dark(#ffffff,#35435b);--field:light-dark(#ffffff,#121a28);--edge:light-dark(#c3cddf,#435370);--blue:light-dark(#0062d6,#72b2ff);--on:light-dark(#fff,#071222);--red:light-dark(#c0261c,#ff9f96);--grn:light-dark(#17733a,#7fdca0);--org:light-dark(#8f5200,#ffc570)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(60% 420px at 90% 0,light-dark(#a9c8ff,#1c3566),transparent),radial-gradient(60% 420px at 0 300px,light-dark(#ffd3e2,#3a2136),transparent),var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:auto;padding:16px 16px 48px}
+h1{font-size:32px;line-height:1.15;margin:4px 0 0}h2{font-size:21px;margin:0}p{margin:8px 0}
+section{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:14px;box-shadow:0 8px 28px #283c8c1a}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 15px;border-radius:22px;border:1px solid var(--edge);background:var(--field);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--blue);color:var(--on);border-color:transparent}.wa{background:#0b7a45;color:#fff;border-color:transparent}
+input,textarea{font:inherit;width:100%;min-height:46px;padding:9px 13px;border:1px solid var(--edge);border-radius:14px;background:var(--field);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mut{color:var(--mut);font-size:15px}.red{color:var(--red)}.grn{color:var(--grn)}.org{color:var(--org)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+summary{min-height:44px;padding:8px 0;font-weight:600;cursor:pointer}label{display:block;margin:10px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>प्राची मालिक</h1><p class="mut" id="date" style="margin-top:2px"></p>
+<section id="demo" hidden><p style="margin-top:0"><b>ये नमूना है, असली डेटा नहीं।</b></p><button id="demooff">नमूना बंद करो</button></section>
+<style>
+#nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+#nums a{background:var(--field);border:1px solid var(--edge);border-radius:18px;padding:10px 4px;text-align:center;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#nums b{display:block;font-size:30px;line-height:1.2}
+#alerts{list-style:none;margin:10px 0 0;padding:0}#alerts li{padding:9px 0;border-top:1px solid var(--edge);font-weight:600}
+</style>
+<section><h2>आज ध्यान दो</h2><ul id="alerts"></ul><div id="nums"></div></section>
+<style>
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#askf{display:flex;gap:8px}#askf input{flex:1}
+#ans{white-space:pre-line;background:var(--field);border:1px solid var(--edge);border-radius:18px;padding:12px 14px;margin-top:10px}
+</style>
+<section><h2>पूछो</h2><div id="chips"></div>
+<form id="askf"><input id="q" autocomplete="off" placeholder="आज कौन लेट आया?" aria-label="सवाल"><button class="main">पूछो</button></form>
+<div id="ans" role="status" hidden></div></section>
+<section><h2>WhatsApp मैसेज से अपडेट</h2>
+<p class="mut">हाज़िरी, स्टॉक, पेमेंट या ऑर्डर ऐप से आया मैसेज कॉपी करके यहाँ पेस्ट करो। कई मैसेज एक साथ भी चलेंगे।</p>
+<textarea id="paste" rows="4" aria-label="WhatsApp मैसेज"></textarea>
+<div class="row" style="margin-top:8px"><button id="put" class="main">अपडेट करो</button><button id="demoon">नमूना देखो</button></div>
+<p id="msg" role="status"></p><button id="undo" hidden>पिछला वापस लो</button></section>
+<style>
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.it{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--edge)}.it>div{flex:1}.it small{display:block;color:var(--mut);font-size:14px;white-space:pre-line}.it button{flex:none}
+.list{margin-top:8px}
+</style>
+<section id="hajri"><div class="hd"><h2>हाज़िरी</h2><span class="mut" id="ah"></span></div><div class="list" id="lh"></div>
+<div id="live"><p class="mut" id="livemsg"></p><form id="livef" class="row"><input id="lpin" type="password" inputmode="numeric" placeholder="हाज़िरी ऐप का मालिक PIN" aria-label="मालिक PIN"><button>लाइव जोड़ो</button></form></div></section>
+<section id="stock"><div class="hd"><h2>कम माल</h2><span class="mut" id="as"></span></div><div class="list" id="ls"></div></section>
+<section id="payment"><div class="hd"><h2>व्यापारी पेमेंट</h2><span class="mut" id="ap"></span></div><div class="list" id="lp"></div></section>
+<section id="order"><div class="hd"><h2>नए ऑर्डर</h2><span class="mut" id="ao"></span></div><div class="list" id="lo"></div></section>
+<section><a class="btn wa" id="rep" target="_blank" rel="noopener" style="width:100%">आज की रिपोर्ट WhatsApp पर</a>
+<details style="margin-top:10px"><summary>सेटिंग</summary>
+<label>इस समय के बाद आया तो लेट<input id="late" type="time"></label>
+<label>स्टाफ़ के नाम, हर लाइन में एक<textarea id="staff" rows="6"></textarea></label>
+<p class="mut">पेमेंट, स्टॉक और ऑर्डर सिर्फ़ इसी फ़ोन में सेव होते हैं।</p></details></section>
+</main>
+<script>
+/*LOGIC*/
+const N=s=>String(s).normalize('NFD').replace(/\u093c/g,'').replace(/ँ/g,'ं').toLowerCase().normalize('NFC').replace(/[\u202f\u00a0]/g,' ');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const day=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const left=(s,now)=>Math.round((day(s)-day(iso(now)))/864e5);
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const mins=t=>{const m=N(t).match(/(\d{1,2}):(\d{2})\s*([ap])?/);if(!m)return null;let h=+m[1];if(m[3])h=h%12+(m[3]==='p'?12:0);return h*60+ +m[2]};
+const clock=m=>`${(m/60|0)%12||12}:${p2(m%60)} ${m<720?'am':'pm'}`;
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+function dueDate(t,now){const m=t.match(/(\d{1,2})\s+([A-Za-z]{3})/);if(!m)return null;const k=MON.indexOf(m[2].toLowerCase());if(k<0)return null;
+ return iso([-1,0,1].map(y=>new Date(now.getFullYear()+y,k,+m[1])).sort((a,b)=>Math.abs(a-now)-Math.abs(b-now))[0])}
+// Reads messages made by the shop's own apps. Returns only the kinds it found.
+function read(text,now){
+ const out={orders:[],bad:0};
+ try{const j=JSON.parse(text);if(Array.isArray(j.V)&&Array.isArray(j.E)){const nm=new Map(j.V.map(v=>[v.id,v.n]));
+  out.pay=j.E.filter(x=>!x.paid&&+x.a>0&&/^\d{4}-\d\d-\d\d$/.test(x.d)).map(x=>({n:String(nm.get(x.v)||'?'),a:+x.a,d:x.d}));return out}}catch{}
+ const kind=l=>{const n=N(l);return /प्राची ज्वेलर्स ऑर्डर/.test(n)?'o':/प्राची स्टॉक.*मंगवाना/.test(n)?'s':/पेमेंट लिस्ट/.test(n)?'p':/प्राची हाजिरी/.test(n)?'h':''};
+ const blocks=[];for(const l of text.replace(/\*/g,'').split(/\r?\n/)){const k=kind(l);if(k)blocks.push({k,h:l,l:[]});else if(l.trim()&&blocks.length)blocks.at(-1).l.push(l.trim())}
+ for(const b of blocks){
+  if(b.k==='o'){const o={n:'',d:'',rows:[]};for(const l of b.l){let m;
+    if(m=l.match(/^नाम:\s*(.+)/))o.n=m[1];else if(m=l.match(/^तारीख:\s*(.+)/))o.d=m[1];else if(m=l.match(/^\d+\.\s*(.+)$/))o.rows.push(m[1])}
+   o.rows.length?out.orders.push(o):out.bad++}
+  if(b.k==='s'){const r=[];for(const l of b.l){const i=l.indexOf(':');if(i<0)continue;const c=l.slice(0,i).trim();
+    for(const x of l.slice(i+1).split(',')){const m=x.trim().match(/^(.+?)\s*\((कम|खत्म|ख़त्म)\)$/);if(m)r.push({c,n:m[1],s:m[2]==='कम'?'कम':'खत्म'})}}
+   r.length?out.stock=r:out.bad++}
+  if(b.k==='p'){const r=[];for(const l of b.l){const m=l.match(/^\d+\.\s*(.+)\s+[–—-]\s+₹\s*([\d,.]+)\s+[–—-]\s+(.+)$/);if(!m)continue;const d=dueDate(m[3],now);if(d)r.push({n:m[1],a:+m[2].replace(/,/g,''),d});else out.bad++}
+   r.length?out.pay=r:out.bad++}
+  if(b.k==='h'){const m=b.h.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/),r=[];for(const l of b.l){const x=l.match(/^(.+?):\s*अंदर\s*(.+?),\s*बाहर\s*(.+)$/);if(x)r.push({n:x[1].trim(),i:mins(x[2]),o:mins(x[3])})}
+   m&&r.length?out.att={d:`${m[3]}-${p2(m[2])}-${p2(m[1])}`,r}:out.bad++}}
+ return out}
+function facts(S,now){
+ const today=!!S.att&&S.att.d===iso(now),lim=mins(S.late)??630,r=today?S.att.r:[];
+ const come=r.filter(x=>x.i!==null),late=come.filter(x=>x.i>lim);
+ const seen=new Set(come.map(x=>N(x.n))),miss=today?S.staff.filter(n=>!seen.has(N(n))):[];
+ const stock=[...S.stock].sort((a,b)=>(b.s==='खत्म')-(a.s==='खत्म')),pay=[...S.pay].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+ return{today,lim,come,late,miss,due:now.getHours()*60+now.getMinutes()>lim,stock,out:stock.filter(x=>x.s==='खत्म'),pay,plate:pay.filter(x=>left(x.d,now)<0),pnow:pay.filter(x=>left(x.d,now)===0),orders:S.orders.filter(o=>!o.done)}}
+const when=(d,now)=>{const n=left(d,now);return n<0?-n+' दिन लेट':n===0?'आज देना है':n===1?'कल देना है':n+' दिन बाकी'};
+const li=a=>a.map(x=>'• '+x).join('\n');
+function answer(q,S,now){
+ const t=N(q),F=facts(S,now),has=(...w)=>w.some(x=>t.includes(N(x))),word=(...w)=>w.some(x=>t.split(/[\s?,.।]+/).includes(N(x)));
+ const noAtt='आज की हाज़िरी अभी नहीं आई है। हाज़िरी ऐप का मैसेज पेस्ट करो।';
+ const payL=a=>li(a.map(x=>`${x.n}: ${inr(x.a)}, ${when(x.d,now)}`)),sum=a=>inr(a.reduce((s,x)=>s+x.a,0));
+ const stL=a=>li(a.map(x=>`${x.n} (${x.s})`));
+ const orL=a=>li(a.map(o=>`${o.n||'बिना नाम'}: ${o.rows.join(', ')}`));
+ const nameIn=(a,k)=>a.filter(x=>{const n=N(k(x));return n.length>1&&(t.includes(n)||n.split(' ').some(w=>w.length>2&&!['भाई','सेल्स','वाली','पायल','बिछिया'].includes(w)&&word(w)))});
+ const isPay=has('पेमेंट','पैसा','पैसे','रकम','उधार','payment','paisa','paise','udhaar','udhar')||word('देना','dena');
+ const isOrd=has('ऑर्डर','आर्डर','order'),isStock=has('माल','स्टॉक','खत्म','stock','khatam','khatm')||word('कम','kam','maal','mal');
+ const isAtt=has('हाजिरी','स्टाफ','लेट','देर','आया','आए','छुट्टी','staff','late','hajri','hajiri','aaya','aaye','absent');
+ if(has('रिपोर्ट','report','summary')||word('सब','sab'))return report(S,now);
+ if(isPay){const m=nameIn(F.pay,x=>x.n);if(m.length)return payL(m);
+  if(!S.pay.length)return S.pt?'कोई पेमेंट बाकी नहीं है।':'पेमेंट लिस्ट अभी नहीं डाली है।';
+  if(has('लेट','late'))return F.plate.length?`${F.plate.length} पेमेंट लेट, कुल ${sum(F.plate)}\n${payL(F.plate)}`:'कोई पेमेंट लेट नहीं है।';
+  if(word('आज','aaj'))return F.pnow.length||F.plate.length?`आज तक के ${F.plate.length+F.pnow.length} पेमेंट\n${payL([...F.plate,...F.pnow])}`:'आज कोई पेमेंट नहीं देना है।';
+  return`कुल बाकी ${sum(F.pay)}\n${payL(F.pay)}`}
+ if(isOrd)return F.orders.length?`${F.orders.length} ऑर्डर बाकी\n${orL(F.orders)}`:'कोई ऑर्डर बाकी नहीं है।';
+ if(isStock){const m=nameIn(F.stock,x=>x.n);if(m.length)return stL(m);
+  if(!S.stock.length)return S.st?'कम माल की लिस्ट खाली है।':'स्टॉक की लिस्ट अभी नहीं डाली है।';
+  const a=has('खत्म','khatam','khatm')?F.out:F.stock;return a.length?`${a.length} आइटम\n${stL(a)}`:'कोई आइटम खत्म नहीं है।'}
+ const who=nameIn(S.staff,x=>x);
+ if(isAtt||who.length){
+  if(word('कल','परसों','kal')||has('महीने','हफ्ते','mahine'))return'यहाँ सिर्फ़ आज की हाज़िरी है। पुरानी हाज़िरी ऐप के हिसाब में देखो।';
+  if(!F.today)return noAtt;
+  if(who.length)return li(who.map(n=>{const r=F.come.find(x=>N(x.n)===N(n));return r?`${n}: ${clock(r.i)} पर आया${r.i>F.lim?', लेट':''}${r.o!==null?`, ${clock(r.o)} पर गया`:''}`:`${n}: अभी नहीं आया`}));
+  if(has('लेट','देर','late'))return F.late.length?`${F.late.length} लोग लेट\n`+li(F.late.map(x=>`${x.n}: ${clock(x.i)}`)):'आज कोई लेट नहीं आया।';
+  if(has('नहीं','nahi','छुट्टी','absent'))return F.miss.length?'अभी नहीं आए\n'+li(F.miss):'सब आ गए हैं।';
+  return`${F.come.length} लोग आए\n`+li(F.come.map(x=>`${x.n}: ${clock(x.i)}`))+(F.miss.length?'\nनहीं आए: '+F.miss.join(', '):'')}
+ const m1=nameIn(F.pay,x=>x.n),m2=nameIn(F.stock,x=>x.n);if(m1.length)return payL(m1);if(m2.length)return stL(m2);
+ return'ये सवाल मैं नहीं समझा। हाज़िरी, कम माल, पेमेंट या ऑर्डर के बारे में पूछो।'}
+function report(S,now){const F=facts(S,now),L=[`प्राची रिपोर्ट, ${now.toLocaleDateString('hi-IN-u-nu-latn',{day:'numeric',month:'long'})}`,''];
+ L.push(F.today?`हाज़िरी: ${F.come.length} आए${F.late.length?', लेट: '+F.late.map(x=>x.n).join(', '):''}${F.miss.length?', नहीं आए: '+F.miss.join(', '):''}`:'हाज़िरी: आज की नहीं आई');
+ L.push(S.st?`माल: ${F.out.length} खत्म, ${F.stock.length-F.out.length} कम`:'माल: लिस्ट नहीं डाली');
+ L.push(S.pt?`पेमेंट: ${inr(F.pay.reduce((s,x)=>s+x.a,0))} बाकी, ${F.plate.length} लेट, ${F.pnow.length} आज`:'पेमेंट: लिस्ट नहीं डाली');
+ L.push(`ऑर्डर: ${F.orders.length} बाकी`);return L.join('\n')}
+/*END*/
+{
+const $=i=>document.getElementById(i),K='prachi-owner-v1';
+const NEW=()=>({late:'10:30',staff:[],att:null,stock:[],st:0,pay:[],pt:0,orders:[],ot:0});
+let S=NEW(),back=null,demo=false,liveOn=false;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+const keep=()=>{if(demo)return true;try{localStorage.setItem(K,JSON.stringify(S));return true}catch{return false}};
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const ago=t=>{if(!t)return'';const d=new Date(t);return'अपडेट '+(iso(d)===iso(new Date())?'आज':d.toLocaleDateString('hi-IN-u-nu-latn',{day:'numeric',month:'short'}))+' '+clock(d.getHours()*60+d.getMinutes())};
+const change=(f,m)=>{back=JSON.stringify(S);f();const ok=keep();draw();$('undo').hidden=false;$('msg').textContent=ok?m:'फ़ोन में सेव नहीं हुआ। पेज बंद करने पर ये चला जाएगा।'};
+const row=(t,s,c,b,f)=>{const d=el('div',{},el('b',{textContent:t}),el('small',{textContent:s,className:c||''}));if(c)d.lastChild.style.color=`var(--${c})`;return el('div',{className:'it'},d,...(b?[el('button',{textContent:b,onclick:f})]:[]))};
+const none=t=>el('p',{className:'mut',textContent:t});
+function draw(){
+ const now=new Date(),F=facts(S,now);
+ $('date').textContent=now.toLocaleDateString('hi-IN-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+ $('demo').hidden=!demo;
+ const A=[];
+ if(F.plate.length)A.push(['red',`${F.plate.length} पेमेंट लेट: ${F.plate.map(x=>x.n).join(', ')}`]);
+ if(F.pnow.length)A.push(['org',`आज देना है: ${F.pnow.map(x=>x.n+' '+inr(x.a)).join(', ')}`]);
+ if(F.today&&F.due&&F.miss.length)A.push(['red',`नहीं आए: ${F.miss.join(', ')}`]);
+ if(F.late.length)A.push(['org',`लेट आए: ${F.late.map(x=>x.n+' '+clock(x.i)).join(', ')}`]);
+ if(F.out.length)A.push(['red',`${F.out.length} माल खत्म: ${F.out.slice(0,4).map(x=>x.n).join(', ')}${F.out.length>4?' और '+(F.out.length-4):''}`]);
+ if(F.orders.length)A.push(['org',`${F.orders.length} ऑर्डर बाकी`]);
+ const empty=!S.att&&!S.st&&!S.pt&&!S.ot;
+ if(!A.length)A.push(empty?['mut','अभी डेटा नहीं है। नीचे WhatsApp मैसेज पेस्ट करो या नमूना देखो।']:['grn','जो डेटा आया है, उसमें कोई ज़रूरी काम नहीं।']);
+ if(!empty&&!F.today)A.push(['mut','आज की हाज़िरी अभी नहीं आई।']);
+ $('alerts').replaceChildren(...A.map(([c,t])=>el('li',{className:c,textContent:t})));
+ $('nums').replaceChildren(...[['hajri',F.today?F.come.length:'?','आए'],['stock',S.st?F.stock.length:'?','कम माल'],['payment',S.pt?F.pay.length:'?','पेमेंट'],['order',S.ot?F.orders.length:'?','ऑर्डर']].map(([h,n,t])=>el('a',{href:'#'+h,onclick(e){e.preventDefault();$(h).scrollIntoView({block:'start'})}},el('b',{textContent:n}),t)));
+ $('ah').textContent=liveOn?'लाइव':ago(S.att?.at);$('as').textContent=ago(S.st);$('ap').textContent=ago(S.pt);$('ao').textContent=ago(S.ot);
+ $('lh').replaceChildren(...(F.today?[...F.come.map(x=>row(x.n,`${clock(x.i)} पर आया${x.i>F.lim?', लेट':''}${x.o!==null?`, ${clock(x.o)} पर गया`:''}`,x.i>F.lim?'org':'grn')),...F.miss.map(n=>row(n,'अभी नहीं आया','red'))]:[none('आज की हाज़िरी अभी नहीं आई।')]));
+ $('ls').replaceChildren(...(F.stock.length?F.stock.map(x=>row(x.n,x.c+', '+x.s,x.s==='खत्म'?'red':'org','आ गया',()=>change(()=>S.stock.splice(S.stock.indexOf(x),1),x.n+' लिस्ट से हटाया।'))):[none(S.st?'लिस्ट खाली है।':'स्टॉक ऐप का मैसेज पेस्ट करो।')]));
+ $('lp').replaceChildren(...(F.pay.length?[el('p',{},el('b',{textContent:'कुल '+inr(F.pay.reduce((s,x)=>s+x.a,0))})),...F.pay.map(x=>{const n=left(x.d,now);return row(`${x.n}, ${inr(x.a)}`,when(x.d,now),n<0?'red':n<4?'org':'grn','दे दिया',()=>change(()=>S.pay.splice(S.pay.indexOf(x),1),x.n+' का पेमेंट हटाया। पेमेंट ऐप में भी टिक कर देना।'))})]:[none(S.pt?'कोई पेमेंट बाकी नहीं।':'पेमेंट रिमाइंडर का मैसेज या बैकअप पेस्ट करो।')]));
+ $('lo').replaceChildren(...(F.orders.length?F.orders.map(o=>row(o.n||'बिना नाम',[o.d,...o.rows].filter(Boolean).join('\n'),'','भेज दिया',()=>change(()=>{o.done=1},'ऑर्डर पूरा हुआ।'))):[none(S.ot?'कोई ऑर्डर बाकी नहीं।':'बोलकर ऑर्डर ऐप का मैसेज पेस्ट करो।')]));
+ $('rep').href='https://wa.me/?text='+encodeURIComponent(report(S,now));
+ if(document.activeElement!==$('staff'))$('staff').value=S.staff.join('\n');if(document.activeElement!==$('late'))$('late').value=S.late}
+const addStaff=a=>{for(const n of a)if(!S.staff.some(x=>N(x)===N(n)))S.staff.push(n)};
+$('put').onclick=()=>{const t=$('paste').value;if(!t.trim()){$('msg').textContent='पहले मैसेज पेस्ट करो।';return}
+ const r=read(t,new Date()),now=Date.now(),done=[];
+ if(!r.att&&!r.stock&&!r.pay&&!r.orders.length){$('msg').textContent='ये मैसेज पहचान में नहीं आया। ऐप से आया पूरा मैसेज, ऊपर की हेडिंग के साथ, कॉपी करो।';return}
+ if(demo){demo=false;S=saved}
+ const stale=r.att&&r.att.d!==iso(new Date());let dup=0;
+ change(()=>{
+  if(r.att&&!stale&&!liveOn){S.att={...r.att,at:now};addStaff(r.att.r.map(x=>x.n));done.push('हाज़िरी')}
+  if(r.stock){S.stock=r.stock;S.st=now;done.push(r.stock.length+' कम माल')}
+  if(r.pay){S.pay=r.pay;S.pt=now;done.push(r.pay.length+' पेमेंट')}
+  for(const o of r.orders){if(S.orders.some(x=>x.n===o.n&&x.d===o.d&&x.rows.join()===o.rows.join())){dup++;continue}S.orders.unshift(o)}
+  if(r.orders.length){S.ot=now;done.push((r.orders.length-dup)+' नए ऑर्डर')}
+  S.orders=S.orders.slice(0,300)},'');
+ $('msg').textContent=[done.length?'अपडेट हुआ: '+done.join(', ')+'।':'',dup?dup+' ऑर्डर पहले से था।':'',stale?'हाज़िरी का मैसेज आज का नहीं है, इसलिए नहीं लिया।':'',r.bad?r.bad+' हिस्सा समझ नहीं आया।':''].filter(Boolean).join(' ');$('paste').value=''};
+$('undo').onclick=()=>{if(back){S=JSON.parse(back);back=null;keep();draw();$('undo').hidden=true;$('msg').textContent='वापस ले लिया।'}};
+const show=q=>{$('ans').hidden=false;$('ans').textContent=answer(q,S,new Date())};
+$('askf').onsubmit=e=>{e.preventDefault();if($('q').value.trim())show($('q').value)};
+$('chips').append(...['आज कौन लेट आया?','कौन नहीं आया?','क्या खत्म है?','किसका पेमेंट लेट है?','कौन से ऑर्डर बाकी हैं?','पूरी रिपोर्ट'].map(t=>el('button',{type:'button',textContent:t,onclick(){$('q').value=t;show(t)}})));
+$('late').onchange=()=>{if($('late').value){S.late=$('late').value;keep();draw()}};
+$('staff').oninput=()=>{S.staff=[...new Set($('staff').value.split('\n').map(s=>s.trim()).filter(Boolean))];keep();draw()};
+let saved=S;
+$('demoon').onclick=()=>{if(demo)return;saved=S;demo=true;back=null;$('undo').hidden=true;const n=new Date(),d=k=>iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+k)),t=Date.now();
+ S={...NEW(),staff:['स्टाफ़ 1','स्टाफ़ 2','स्टाफ़ 3','स्टाफ़ 4'],att:{d:iso(n),at:t,r:[{n:'स्टाफ़ 1',i:615,o:null},{n:'स्टाफ़ 2',i:665,o:null},{n:'स्टाफ़ 3',i:622,o:null}]},st:t,stock:[{c:'Silver पायल',n:'जोधा पायल',s:'खत्म'},{c:'Silver बिछिया',n:'नौ तार',s:'कम'}],pt:t,pay:[{n:'व्यापारी A',a:25000,d:d(-2)},{n:'व्यापारी B',a:12000,d:d(0)},{n:'व्यापारी C',a:18000,d:d(6)}],ot:t,orders:[{n:'दुकानदार A',d:'',rows:['पायल - 5 दर्जन','माला - 20 पीस']}]};
+ $('msg').textContent='';draw();scrollTo(0,0)};
+$('demooff').onclick=()=>{demo=false;S=saved;back=null;$('undo').hidden=true;$('ans').hidden=true;draw()};
+// Live attendance from the shop's own Firebase project. Only reads; never writes.
+const lm=t=>$('livemsg').textContent=t;
+const js=u=>new Promise((ok,no)=>document.head.append(el('script',{src:u,onload:ok,onerror:no})));
+async function live(pin){lm('जुड़ रहा है…');
+ try{if(!self.firebase){const b='https://cdn.jsdelivr.net/npm/firebase@10.12.5/firebase-';await js(b+'app-compat.js');await js(b+'firestore-compat.js')}
+  if(!firebase.apps.length)firebase.initializeApp({apiKey:'AIzaSyCJA43E6zuRPEPVnY_50nMiHQZTOwryVuA',authDomain:'prachi-hajri-1284b.firebaseapp.com',projectId:'prachi-hajri-1284b',appId:'1:332451960863:web:120bf10b56a1883226dd2a'});
+  const db=firebase.firestore(),c=await Promise.race([db.collection('config').doc('main').get(),new Promise((_,no)=>setTimeout(()=>no(new Error('time')),12000))]);
+  if(!c.exists)throw new Error('none');
+  if(String(c.data().pin)!==pin){lm('PIN गलत है।');try{localStorage.removeItem(K+'-pin')}catch{}return}
+  try{localStorage.setItem(K+'-pin',pin)}catch{}
+  const names=(c.data().staff||[]).map(x=>String(x.name||x)).filter(Boolean);
+  let stop=null,dayOf='';
+  const sub=()=>{const n=new Date();if(dayOf===iso(n))return;dayOf=iso(n);stop?.();
+   stop=db.collection('records').where('id','>=',day(dayOf).getTime()).onSnapshot(s=>{
+    const m=new Map();for(const x of s.docs){const r=x.data(),t=new Date(r.time);if(iso(t)!==dayOf)continue;const k=String(r.name),v=t.getHours()*60+t.getMinutes(),e=m.get(k)||{n:k,i:null,o:null};
+     if(r.kind==='IN')e.i=e.i===null?v:Math.min(e.i,v);if(r.kind==='OUT')e.o=e.o===null?v:Math.max(e.o,v);m.set(k,e)}
+    const T=demo?saved:S;T.staff=names.length?names:T.staff;T.att={d:dayOf,at:Date.now(),r:[...m.values()]};liveOn=true;keep();$('livef').hidden=true;lm('हाज़िरी ऐप से लाइव जुड़ा है।');draw()
+   },()=>{liveOn=false;$('livef').hidden=false;lm('हाज़िरी का लाइव कनेक्शन टूट गया। दोबारा जोड़ो।');draw()})};
+  sub();setInterval(sub,60000);
+ }catch{lm('हाज़िरी ऐप से नहीं जुड़ पाया। इंटरनेट देखो, या मैसेज पेस्ट करो।')}}
+if(self.claude){$('livef').hidden=true;lm('लाइव हाज़िरी अपनी वेबसाइट पर डालने के बाद चलेगी। यहाँ मैसेज पेस्ट करो।')}
+else{lm('हाज़िरी ऐप का मालिक PIN डालो, फिर हाज़िरी अपने आप आएगी।');$('livef').onsubmit=e=>{e.preventDefault();const p=$('lpin').value.trim();if(p)live(p)};
+ let p=null;try{p=localStorage.getItem(K+'-pin')}catch{}if(p)live(p)}
+draw();setInterval(()=>{if(!document.hidden)draw()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+}
+</script></body></html>

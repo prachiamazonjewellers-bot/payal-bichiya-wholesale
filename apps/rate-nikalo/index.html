@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rate Nikalo</title>
+<style>
+:root{--bg:#20262f;--card:#2a323e;--line:#3f4959;--ink:#eceff4;--mute:#a3adbb;--acc:#7cc4b4;--ok:#7cc4b4;--bad:#e88a8a;color-scheme:dark;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:2px solid var(--acc);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:12px;align-items:center}
+header b{font-size:18px;color:var(--acc)}
+#mb{background:none;border:0;color:var(--ink);font-size:26px;padding:0 4px;line-height:1}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;background:var(--card);z-index:30;padding:calc(20px + env(safe-area-inset-top,0px)) 12px 12px;border-right:2px solid var(--acc)}
+nav[hidden],#ov[hidden]{display:none}
+nav button{display:block;width:100%;text-align:left;font:inherit;font-size:18px;padding:14px 12px;border:0;border-radius:8px;background:none;color:var(--ink)}
+nav button.on{background:var(--bg);color:var(--acc);font-weight:700}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25}
+main{max-width:500px;margin:0 auto;padding:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 6px;color:var(--acc)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc)}
+.big input{font-size:30px;font-weight:700;color:var(--acc);border-color:var(--acc);text-align:center}
+.dh{display:flex;gap:12px;align-items:center}
+.dh img{width:90px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.dh .ph{width:90px;height:90px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mute)}
+.dh div{flex:1}.dh b{font-size:20px;color:var(--acc)}
+.sm{padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+.ctl{display:flex;justify-content:space-between;gap:10px}
+.chips,.seg{display:flex;gap:4px}
+.chips button,.seg button{padding:4px 9px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:6px;font:inherit;font-size:12px}
+.chips button.on,.seg button.on{background:var(--acc);color:#1a1200;border-color:var(--acc);font-weight:700}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.res div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 6px;text-align:center}
+.res small{display:block;font-size:13px;color:var(--mute)}
+.res b{font-size:28px;color:var(--ink)}
+.res .hl{border-color:var(--acc)}.res .hl b{color:var(--acc)}
+.pb{width:100%;margin-top:12px;padding:13px;border:0;border-radius:8px;background:var(--acc);color:#1a1200;font:inherit;font-weight:700;font-size:16px}
+.pb.wa{background:#25d366;color:#06240f}
+.pb.alt{background:none;color:var(--acc);border:1px solid var(--acc)}
+.ex{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left}
+.ex span:last-child{color:var(--acc);font-weight:700}
+.ex.ed{padding:6px 0}.ex.ed input{width:90px;text-align:right}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-align:center}
+.gc>button{display:block;width:100%;border:0;background:none;color:var(--ink);font:inherit;padding:0}
+.gc img,.gc .ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--mute);font-size:13px}
+.gc b{display:block;color:var(--acc);padding-top:6px}.gc small{display:block;color:var(--mute);padding-bottom:4px}
+.gc .sm{margin:0 0 8px}
+.row{display:grid;grid-template-columns:1.6fr .7fr auto;gap:6px;margin-bottom:6px}
+.rs{display:grid;grid-template-columns:1.6fr 1fr auto;gap:6px;margin-bottom:6px}
+.x{border:1px solid var(--line);background:var(--bg);color:var(--bad);border-radius:8px;font-size:18px;padding:0 12px}
+.add{margin:2px 0 8px;padding:8px 12px;border:1px dashed var(--acc);background:none;color:var(--acc);border-radius:8px;font:inherit;font-size:14px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:#1a1200;padding:8px 16px;border-radius:20px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><button id="mb" aria-label="Menu">☰</button><b id="tt"></b></header>
+<div id="ov" hidden></div>
+<nav id="nv" hidden></nav>
+<main id="v"></main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function f(x){return (Math.round(x*100)/100).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function n(x){var v=parseFloat(x);return isNaN(v)?0:v}
+function toast(s){var t=$("toast");t.textContent=s;t.className="toast show";setTimeout(function(){t.className="toast"},1600)}
+function init(){var m=[];["S ओवल","S राउंड","बिंदी पारा","बिंदी ओवल","V कट"].forEach(function(a){[3,4,5,6].forEach(function(s){m.push({n:a+" "+s+" mm",r:""})})});m.push({n:"पाइप 6×12",r:""},{n:"पाइप 4×6",r:""},{n:"डंडा मोती",r:""});
+ return{moti:m,chid:[{n:"चालू चिड़",r:""},{n:"12-0 फ्रेश चिड़",r:""},{n:"चाइना मोती",r:""},{n:"हाइड्रो 2 mm",r:""},{n:"हाइड्रो 3 mm",r:""},{n:"हाइड्रो 4 mm",r:""}],gath:"",pack:"",vr:["मंगलसूत्र पेंडल","कटोरी माला पेंडल"],des:[],wa:"",ex:[]}}
+var S=null;try{S=JSON.parse(localStorage.getItem("rate_nikalo_v2"))}catch(x){}
+if(!S)S=init();
+if(!S.ex||!S.ex.length)S.ex=[1,2,3,4].map(function(i){return{n:"एक्स्ट्रा "+i,r:""}});
+function sv(){try{localStorage.setItem("rate_nikalo_v2",JSON.stringify(S))}catch(x){toast("Storage full")}}
+var V="home",pc=20,mode="cost",edx=-1,dr=null,T={};
+var cur={no:"",pend:"",ex:[]};
+function resetEx(){cur.ex=S.ex.map(function(x){return x.r})}
+resetEx();
+function dg(no){return S.des.filter(function(d){return d.no===no})[0]}
+function rt(l,name){var o=S[l].filter(function(x){return x.n===name})[0];return o?n(o.r):0}
+function oS(a,sl){return a.map(function(x){return'<option'+(x===sl?" selected":"")+'>'+esc(x)+'</option>'}).join("")}
+function fixed(d){if(!d)return 0;var t=n(d.g)+n(d.p);d.m.forEach(function(r){t+=n(r.q)*rt("moti",r.n)});d.c.forEach(function(r){t+=n(r.q)*rt("chid",r.n)});return t}
+function vH(){
+ var d=dg(cur.no),h='<div class="c"><div class="dh">'+(d&&d.photo?'<img src="'+d.photo+'" alt="">':'<div class="ph">'+(d?"फोटो नहीं":"डिज़ाइन")+'</div>')+'<div>'+(d?'<b>'+esc(d.no)+'</b><br>'+esc(d.n)+'<br><small style="color:var(--mute)">'+esc(d.v)+'</small>':'<span style="color:var(--mute)">कोई डिज़ाइन नहीं चुना</span>')+'</div><button class="sm" data-v="gal">'+(d?"बदलो":"चुनो")+'</button></div>';
+ h+='<div class="big"><label>पेंडल का रेट (₹)</label><input type="number" inputmode="decimal" id="pend" value="'+esc(cur.pend)+'" placeholder="0"></div></div>';
+ h+='<div class="c"><div class="ctl"><div class="chips"><button data-pc="20">20%</button><button data-pc="25">25%</button></div><div class="seg"><button data-m="cost">Cost पे</button><button data-m="sell">Sell पे</button></div></div>';
+ h+='<div class="res"><div><small>कॉस्ट</small><b id="co"></b></div><div class="hl"><small>सेल</small><b id="so"></b></div></div><button class="pb wa" data-a="wa">WhatsApp पर भेजो</button></div>';
+ h+='<div class="c"><h2>एक्स्ट्रा</h2><div id="ex"></div></div>';
+ $("v").innerHTML=h;drawEx();calc()}
+function drawEx(){var e=$("ex");if(!e)return;var h="";
+ S.ex.forEach(function(x,i){h+=i===edx?'<div class="ex ed"><span>'+(i+1)+'. '+esc(x.n)+'</span><input type="number" inputmode="decimal" id="exi" data-xi="'+i+'" value="'+esc(cur.ex[i])+'"></div>':'<button class="ex" data-xe="'+i+'"><span>'+(i+1)+'. '+esc(x.n)+'</span><span>₹'+f(n(cur.ex[i]))+'</span></button>'});
+ e.innerHTML=h;var i=$("exi");if(i){i.focus();i.select()}}
+function calc(){
+ var ex=0;cur.ex.forEach(function(r){ex+=n(r)});
+ var c=n(cur.pend)+fixed(dg(cur.no))+ex,p=pc/100,s=mode==="cost"?c*(1+p):c/(1-p);T={c:c,s:s};
+ var a=$("co");if(!a)return;a.textContent="₹"+f(c);$("so").textContent="₹"+f(s);
+ document.querySelectorAll("[data-pc]").forEach(function(b){b.className=+b.dataset.pc===pc?"on":""});
+ document.querySelectorAll("[data-m]").forEach(function(b){b.className=b.dataset.m===mode?"on":""})}
+function vG(){var h='<button class="pb alt" style="margin:0 0 12px" data-a="newD">+ नया डिज़ाइन</button><div class="g">';
+ S.des.forEach(function(d,i){h+='<div class="gc"><button data-pick="'+i+'">'+(d.photo?'<img src="'+d.photo+'" alt="">':'<div class="ph">फोटो नहीं</div>')+'<b>'+esc(d.no)+'</b><small>'+esc(d.n)+'</small></button><button class="sm" data-ed="'+i+'">✎ बदलो</button></div>'});
+ if(!S.des.length)h+='<p style="color:var(--mute);grid-column:1/-1">अभी कोई डिज़ाइन नहीं है। ऊपर से जोड़ो।</p>';
+ return h+'</div>'}
+function rows(l,t){var h="";dr[l].forEach(function(r,i){h+='<div class="row"><select data-d="'+l+'.'+i+'.n">'+oS(S[t].map(function(x){return x.n}),r.n)+'</select><input type="number" inputmode="numeric" placeholder="कितने" data-d="'+l+'.'+i+'.q" value="'+esc(r.q)+'"><button class="x" data-rm="'+l+'" data-i="'+i+'">×</button></div>'});return h}
+function vD(){var h='<div class="c"><label>डिज़ाइन नंबर</label><input data-d="no" value="'+esc(dr.no)+'"><label>नाम</label><input data-d="n" value="'+esc(dr.n)+'"><label>वैरायटी</label><select data-d="v">'+oS(S.vr,dr.v)+'</select>';
+ h+='<label>फोटो</label>'+(dr.photo?'<img src="'+dr.photo+'" alt="" style="width:110px;border-radius:8px;display:block;margin-bottom:6px">':"")+'<input type="file" accept="image/*" id="ph"></div>';
+ h+='<div class="c"><h2>मोती (प्रति pc)</h2>'+rows("m","moti")+'<button class="add" data-add="m">+ मोती</button><h2>चिड़ (प्रति pc)</h2>'+rows("c","chid")+'<button class="add" data-add="c">+ चिड़</button>';
+ h+='<div class="r2"><div><label>गठाई ₹</label><input type="number" inputmode="decimal" data-d="g" value="'+esc(dr.g)+'"></div><div><label>पैकिंग ₹</label><input type="number" inputmode="decimal" data-d="p" value="'+esc(dr.p)+'"></div></div></div>';
+ h+='<button class="pb" data-a="saveD">सेव करो</button>';if(dg(dr.old))h+='<button class="pb alt" data-a="delD">डिज़ाइन हटाओ</button>';return h}
+function sl(l,t,sfx){var h='<div class="c"><h2>'+t+'</h2>';S[l].forEach(function(r,i){h+='<div class="rs"><input data-l="'+l+'" data-i="'+i+'" data-f="n" value="'+esc(r.n)+'"><input type="number" inputmode="decimal" placeholder="₹" data-l="'+l+'" data-i="'+i+'" data-f="r" value="'+esc(r.r)+'"><button class="x" data-ld="'+l+'" data-i="'+i+'">×</button></div>'});return h+'<button class="add" data-la="'+l+'">+ जोड़ो</button></div>'}
+function vS(){var h='<div class="c"><h2>फिक्स रेट (नए डिज़ाइन के लिए)</h2><div class="r2"><div><label>गठाई ₹</label><input type="number" inputmode="decimal" data-s="gath" value="'+esc(S.gath)+'"></div><div><label>पैकिंग ₹</label><input type="number" inputmode="decimal" data-s="pack" value="'+esc(S.pack)+'"></div></div><label>WhatsApp नंबर (खाली = खुद चुनो)</label><input data-s="wa" inputmode="tel" value="'+esc(S.wa)+'"></div>';
+ h+=sl("moti","मोती (₹ per piece)")+sl("chid","चिड़ (₹ per piece)")+sl("ex","एक्स्ट्रा (नाम और रेट)");
+ h+='<div class="c"><h2>वैरायटी</h2>';S.vr.forEach(function(r,i){h+='<div class="rs" style="grid-template-columns:1fr auto"><input data-vr="'+i+'" value="'+esc(r)+'"><button class="x" data-vd="'+i+'">×</button></div>'});return h+'<button class="add" data-va="1">+ वैरायटी जोड़ो</button></div>'}
+var VW={home:["रेट निकालो",vH],gal:["डिज़ाइन गैलरी",vG],dsg:["डिज़ाइन",vD],set:["सेटिंग",vS]},NAV=[["home","🧮 रेट निकालो"],["gal","🖼 डिज़ाइन गैलरी"],["set","⚙ सेटिंग"]];
+function R(){var w=VW[V],o;$("tt").textContent=w[0];$("v").innerHTML="";o=w[1]();if(typeof o==="string")$("v").innerHTML=o;$("nv").innerHTML=NAV.map(function(x){return'<button data-v="'+x[0]+'"'+(x[0]===V?' class="on"':"")+'>'+x[1]+'</button>'}).join("")}
+function nv(o){$("nv").hidden=!o;$("ov").hidden=!o}
+function photo(inp){var fl=inp.files[0];if(!fl)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,420/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);dr.photo=c.toDataURL("image/jpeg",.65);R()};im.src=r.result};r.readAsDataURL(fl)}
+function setP(o,p,v){var a=p.split(".");for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+var A={
+ wa:function(){if(!T.c){toast("पेंडल का रेट डालो");return}var d=dg(cur.no),t=(d?"*"+d.no+" "+d.n+"*\n":"")+"कॉस्ट: ₹"+f(T.c)+"\nसेल: ₹"+f(T.s),no=S.wa.replace(/\D/g,"");if(no.length===10)no="91"+no;window.open("https://wa.me/"+no+"?text="+encodeURIComponent(t),"_blank")},
+ newD:function(){dr={old:"",no:"",n:"",v:S.vr[0]||"",photo:"",m:[],c:[],g:S.gath,p:S.pack};V="dsg";R()},
+ saveD:function(){dr.no=dr.no.trim();if(!dr.no){toast("डिज़ाइन नंबर डालो");return}
+  if(dr.no!==dr.old&&dg(dr.no)){toast("ये नंबर पहले से है");return}
+  var o=dr.old,d={no:dr.no,n:dr.n,v:dr.v,photo:dr.photo,m:dr.m,c:dr.c,g:dr.g,p:dr.p},k=-1;S.des.forEach(function(x,i){if(x.no===o)k=i});if(k<0)S.des.push(d);else S.des[k]=d;if(cur.no===o)cur.no=d.no;sv();V="gal";R();toast("सेव हो गया")},
+ delD:function(){if(!confirm("डिज़ाइन हटाओ?"))return;S.des=S.des.filter(function(x){return x.no!==dr.old});if(cur.no===dr.old)cur.no="";sv();V="gal";R()}
+};
+document.addEventListener("click",function(x){var t=x.target.closest("button");if(!t)return;var d=t.dataset;
+ if(d.v){V=d.v;nv(false);R();window.scrollTo(0,0)}
+ else if(d.a)A[d.a]();
+ else if(d.pc){pc=+d.pc;calc()}
+ else if(d.m){mode=d.m;calc()}
+ else if(d.xe!==undefined){edx=+d.xe;drawEx()}
+ else if(d.pick!==undefined){cur.no=S.des[+d.pick].no;cur.pend="";edx=-1;resetEx();V="home";R();window.scrollTo(0,0)}
+ else if(d.ed!==undefined){var s=S.des[+d.ed];dr=JSON.parse(JSON.stringify(s));dr.old=s.no;V="dsg";R()}
+ else if(d.add){var l=d.add,src=S[l==="m"?"moti":"chid"];if(!src.length){toast("पहले सेटिंग में लिस्ट भरो");return}dr[l].push({n:src[0].n,q:""});R()}
+ else if(d.rm){dr[d.rm].splice(+d.i,1);R()}
+ else if(d.la){S[d.la].push({n:"नया",r:""});if(d.la==="ex")resetEx();sv();R()}
+ else if(d.ld){if(confirm("हटाओ?")){S[d.ld].splice(+d.i,1);if(d.ld==="ex")resetEx();sv();R()}}
+ else if(d.va){S.vr.push("नई वैरायटी");sv();R()}
+ else if(d.vd){if(confirm("हटाओ?")){S.vr.splice(+d.vd,1);sv();R()}}});
+function H(x,ch){var t=x.target,d=t.dataset;
+ if(t.id==="pend"){cur.pend=t.value;calc()}
+ else if(d.xi!==undefined){cur.ex[+d.xi]=t.value;calc()}
+ else if(t.id==="ph"&&ch)photo(t)
+ else if(d.d){setP(dr,d.d,t.value)}
+ else if(d.s){S[d.s]=t.value;sv()}
+ else if(d.l){S[d.l][+d.i][d.f]=t.value;if(d.l==="ex"&&d.f==="r")cur.ex[+d.i]=t.value;sv()}
+ else if(d.vr!==undefined){S.vr[+d.vr]=t.value;sv()}}
+document.addEventListener("input",function(x){H(x,0)});
+document.addEventListener("change",function(x){H(x,1)});
+document.addEventListener("focusout",function(x){if(x.target.id==="exi"){edx=-1;drawEx()}});
+$("mb").onclick=function(){nv($("nv").hidden)};$("ov").onclick=function(){nv(false)};
+R();
+})();
+</script>
+</body>
+</html>

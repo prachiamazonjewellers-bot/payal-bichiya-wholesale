@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prachi Barcode Billing</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--tx:#2a2118;--mu:#7a6d5f;--pr:#9c2f4a;--pt:#fff;--bd:#e8dfd2;--ok:#1d7a46;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1613;--card:#262019;--tx:#f3ece2;--mu:#a89b8b;--pr:#e0607e;--pt:#1a1613;--bd:#3a3128;--ok:#4cc27f;--bad:#ff7a6b}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding-bottom:70px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--pr);color:var(--pt);display:flex;align-items:center;gap:12px;padding:12px 14px;z-index:5}
+header b{font-size:18px}
+button{font:inherit;border:0;border-radius:10px;padding:11px 14px;background:var(--pr);color:var(--pt);font-weight:600}
+button.g{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+button.r{background:var(--bad);color:#fff}
+#burger{background:transparent;font-size:24px;padding:0 6px;color:var(--pt)}
+input{font:inherit;width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+main{padding:14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.s{flex:0 0 auto}
+label{font-size:13px;color:var(--mu);display:block;margin:8px 0 3px}
+.mu{color:var(--mu);font-size:13px}
+#menu{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:9}
+#menu nav{background:var(--card);width:78%;max-width:300px;height:100%;padding:calc(env(safe-area-inset-top,0px) + 16px) 12px;}
+#menu nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);padding:14px;font-size:17px}
+#menu nav button.on{background:var(--pr);color:var(--pt)}
+#scan{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
+#scan video{flex:1;width:100%;object-fit:cover;min-height:0}
+#scan .bar{padding:12px;color:#fff;display:flex;gap:10px;align-items:center;justify-content:space-between;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+#line{position:absolute;left:10%;right:10%;top:40%;height:2px;background:#ff3b3b;box-shadow:0 0 8px #f33}
+.tot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;justify-content:space-between;align-items:center;z-index:4}
+.low{color:var(--bad);font-weight:700}
+.q{display:flex;align-items:center;gap:6px}.q button{padding:4px 12px;font-size:18px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#222;color:#fff;padding:9px 16px;border-radius:20px;display:none;z-index:30}
+</style></head><body>
+<header><button id="burger" onclick="M(1)">☰</button><b id="ttl">बिलिंग</b></header>
+<main id="app"></main>
+<div id="menu" onclick="M(0)"><nav onclick="event.stopPropagation()" id="nav"></nav></div>
+<div id="scan"><video id="vid" playsinline muted></video><div id="line"></div>
+<div class="bar"><span id="smsg">बारकोड कैमरे के सामने रखें</span><button class="r" onclick="stopScan()">बंद करें</button></div></div>
+<div id="toast"></div>
+<script>
+var P={},B=[],cart=[],disc=0,cust="",page="bill",pend=null;
+try{P=JSON.parse(localStorage.getItem("pb_p")||"{}");B=JSON.parse(localStorage.getItem("pb_b")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("pb_p",JSON.stringify(P));localStorage.setItem("pb_b",JSON.stringify(B))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1800)}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.frequency.value=1000;o.connect(a.destination);o.start();setTimeout(function(){o.stop();a.close()},120)}catch(e){}}
+var pages=[["bill","🧾 बिलिंग"],["add","➕ प्रोडक्ट ऐड"],["stock","📦 स्टॉक"],["bills","📜 पुराने बिल"],["bk","💾 बैकअप"]];
+function M(o){$("menu").style.display=o?"block":"none";if(o)$("nav").innerHTML=pages.map(function(p){return '<button class="'+(p[0]==page?"on":"")+'" onclick="go(\''+p[0]+'\')">'+p[1]+'</button>'}).join("")}
+function go(p,x){page=p;pend=x||null;M(0);render()}
+function render(){$("ttl").textContent=pages.filter(function(p){return p[0]==page})[0][1].replace(/^\S+\s/,"");({bill:rBill,add:rAdd,stock:rStock,bills:rBills,bk:rBk})[page]()}
+/* ---------- scanner ---------- */
+var stream=null,rd=null,tm=null,cb=null,cont=false,last="",lt=0;
+function loadZX(f){if(window.ZXing)return f();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";s.onload=f;s.onerror=function(){toast("स्कैनर लोड नहीं हुआ");stopScan()};document.head.appendChild(s)}
+function hit(c){var n=Date.now();if(c==last&&n-lt<2000)return;last=c;lt=n;beep();cb(c);if(!cont)stopScan()}
+function startScan(f,continuous){cb=f;cont=continuous;last="";$("scan").style.display="flex";
+ if("BarcodeDetector" in window&&navigator.mediaDevices){
+  var d=new BarcodeDetector();
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(s){stream=s;var v=$("vid");v.srcObject=s;v.play();
+   tm=setInterval(function(){d.detect(v).then(function(r){if(r.length)hit(r[0].rawValue)}).catch(function(){})},250)}).catch(function(){stopScan();toast("लाइव कैमरा बंद है, फोटो से स्कैन करें");photoScan()});
+ }else loadZX(function(){rd=new ZXing.BrowserMultiFormatReader();rd.decodeFromVideoDevice(undefined,"vid",function(r){if(r)hit(r.getText())}).catch(function(){stopScan();toast("लाइव कैमरा बंद है, फोटो से स्कैन करें");photoScan()})})}
+function stopScan(){clearInterval(tm);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}if(rd){try{rd.reset()}catch(e){}rd=null}$("scan").style.display="none"}
+function photoScan(){var i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture","environment");i.onchange=function(){var f=i.files[0];if(!f)return;toast("पढ़ रहा हूँ...");var done=function(c){if(c){beep();cb(c)}else toast("बारकोड नहीं पढ़ा, पास से फिर फोटो लें")};if("BarcodeDetector" in window){createImageBitmap(f).then(function(b){return new BarcodeDetector().detect(b)}).then(function(r){done(r.length?r[0].rawValue:"")}).catch(function(){done("")})}else loadZX(function(){var u=URL.createObjectURL(f);new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u).then(function(r){done(r.getText())}).catch(function(){done("")})})};i.click()}
+/* ---------- billing ---------- */
+function addCode(c){c=String(c).trim();if(!c)return;var p=P[c];
+ if(!p){toast("नया बारकोड — पहले प्रोडक्ट ऐड करें");stopScan();go("add",c);return}
+ var it=cart.filter(function(x){return x.c==c})[0];if(it)it.q++;else cart.push({c:c,n:p.n,p:p.p,q:1});
+ if(page=="bill")rBill();toast("✓ "+p.n)}
+function total(){var s=0;cart.forEach(function(x){s+=x.p*x.q});return Math.max(0,s-disc)}
+function rBill(){var h='<div class="row"><button onclick="startScan(addCode,true)">📷 लाइव स्कैन</button><button onclick="cb=addCode;photoScan()">📸 फोटो से स्कैन</button></div>'+
+ '<div class="card row" style="margin-top:10px"><input id="mc" inputmode="numeric" placeholder="बारकोड टाइप / स्कैनर गन" onkeydown="if(event.key==\'Enter\'){addCode(this.value);this.value=\'\'}"><button class="s g" onclick="addCode($(\'mc\').value);$(\'mc\').value=\'\'">ऐड</button></div>';
+ h+=cart.length?cart.map(function(x,i){return '<div class="card"><div class="row"><b>'+esc(x.n)+'</b><span class="s mu">'+esc(x.c)+'</span></div><div class="row" style="margin-top:6px"><div class="q"><button class="g" onclick="qty('+i+',-1)">−</button><b>'+x.q+'</b><button class="g" onclick="qty('+i+',1)">+</button></div><input type="number" value="'+x.p+'" onchange="cart['+i+'].p=+this.value;rBill()" style="max-width:100px"><b class="s">₹'+(x.p*x.q)+'</b></div></div>'}).join(""):'<p class="mu" style="text-align:center;margin:30px 0">स्कैन करते जाइए, बिल बनता जाएगा</p>';
+ h+='<div class="row"><input id="cu" placeholder="ग्राहक / पार्टी का नाम" value="'+esc(cust)+'" onchange="cust=this.value"><input id="ds" type="number" placeholder="छूट ₹" value="'+(disc||"")+'" onchange="disc=+this.value||0;rBill()"></div>'+
+ '<div class="tot"><div><div class="mu">कुल ('+cart.reduce(function(a,x){return a+x.q},0)+' पीस)</div><b style="font-size:22px">₹'+total()+'</b></div><div class="row"><button class="g s" onclick="cart=[];disc=0;rBill()">क्लियर</button><button class="s" onclick="saveBill()">बिल सेव</button></div></div>';
+ $("app").innerHTML=h}
+function qty(i,d){cart[i].q+=d;if(cart[i].q<1)cart.splice(i,1);rBill()}
+function billText(b){return "*Prachi Jewellers*\nबिल #"+b.no+" | "+b.d+(b.cu?"\n"+b.cu:"")+"\n\n"+b.it.map(function(x){return x.n+" × "+x.q+" = ₹"+x.p*x.q}).join("\n")+(b.ds?"\nछूट: ₹"+b.ds:"")+"\n\n*कुल: ₹"+b.t+"*"}
+function saveBill(){if(!cart.length)return toast("कोई प्रोडक्ट नहीं");
+ var b={no:(B.length?B[0].no+1:1),d:new Date().toLocaleString("en-IN"),cu:cust,it:cart.map(function(x){return{c:x.c,n:x.n,p:x.p,q:x.q}}),ds:disc,t:total()};
+ b.it.forEach(function(x){if(P[x.c])P[x.c].s-=x.q});B.unshift(b);save();cart=[];disc=0;cust="";rBill();
+ if(confirm("बिल #"+b.no+" सेव हो गया। WhatsApp पर भेजें?"))window.open("https://wa.me/?text="+encodeURIComponent(billText(b)))}
+/* ---------- add product ---------- */
+function rAdd(){var c=pend||"",p=P[c]||{n:"",p:"",s:""};
+ $("app").innerHTML='<div class="card"><div class="row"><button onclick="startScan(function(x){pend=x;rAdd()},false)">📷 लाइव स्कैन</button><button onclick="cb=function(x){pend=x;rAdd()};photoScan()">📸 फोटो से स्कैन</button></div>'+
+ '<label>बारकोड</label><input id="a1" value="'+esc(c)+'" placeholder="स्कैन करें या टाइप करें" onchange="pend=this.value;rAdd()">'+
+ (P[c]?'<div class="mu">⚠ यह प्रोडक्ट पहले से है — सेव करने पर अपडेट होगा</div>':"")+
+ '<label>प्रोडक्ट का नाम</label><input id="a2" value="'+esc(p.n)+'"><label>रेट (₹)</label><input id="a3" type="number" value="'+p.p+'"><label>स्टॉक (पीस)</label><input id="a4" type="number" value="'+p.s+'">'+
+ '<button style="width:100%;margin-top:14px" onclick="saveP()">सेव करें</button></div>';
+ if(c&&!p.n)$("a2").focus()}
+function saveP(){var c=$("a1").value.trim(),n=$("a2").value.trim();if(!c||!n)return toast("बारकोड और नाम ज़रूरी");
+ P[c]={n:n,p:+$("a3").value||0,s:+$("a4").value||0};save();pend=null;toast("सेव हो गया");rAdd();$("a1").value=""}
+/* ---------- stock ---------- */
+function rStock(){var q=(window.sq||"").toLowerCase(),ks=Object.keys(P).filter(function(k){return (P[k].n+k).toLowerCase().indexOf(q)>-1});
+ var h='<div class="row"><input placeholder="खोजें" value="'+esc(window.sq||"")+'" oninput="window.sq=this.value;rStock();var e=document.querySelector(\'main input\');e.focus();e.setSelectionRange(99,99)"><button class="s" onclick="startScan(function(c){window.sq=c;rStock()},false)">📷</button></div><p class="mu">कुल '+ks.length+' प्रोडक्ट</p>';
+ h+=ks.map(function(k){var p=P[k];return '<div class="card"><div class="row"><b>'+esc(p.n)+'</b><span class="s mu">'+esc(k)+'</span></div><div class="row" style="margin-top:6px"><span>₹'+p.p+'</span><span class="'+(p.s<=5?"low":"")+'">स्टॉक: '+p.s+(p.s<=5?" ⚠":"")+'</span><div class="s q"><button class="g" onclick="adj(\''+esc(k)+'\',-1)">−</button><button class="g" onclick="adj(\''+esc(k)+'\',1)">+</button><button class="g" onclick="go(\'add\',\''+esc(k)+'\')">✎</button><button class="r" onclick="del(\''+esc(k)+'\')">✕</button></div></div></div>'}).join("");
+ $("app").innerHTML=h}
+function adj(k,d){P[k].s+=d;save();rStock()}
+function del(k){if(confirm(P[k].n+" हटाएं?")){delete P[k];save();rStock()}}
+/* ---------- bills / backup ---------- */
+function rBills(){var td=new Date().toLocaleDateString("en-IN"),s=0;B.forEach(function(b){if(b.d.indexOf(td)==0)s+=b.t});
+ $("app").innerHTML='<div class="card"><b>आज की बिक्री: ₹'+s+'</b></div>'+(B.length?B.map(function(b,i){return '<div class="card"><div class="row"><b>#'+b.no+' '+esc(b.cu||"")+'</b><b class="s">₹'+b.t+'</b></div><div class="mu">'+b.d+' · '+b.it.length+' आइटम</div><button class="g" style="margin-top:6px" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(billText(B['+i+'])))">WhatsApp भेजें</button></div>'}).join(""):'<p class="mu">अभी कोई बिल नहीं</p>')}
+function rBk(){$("app").innerHTML='<div class="card"><p class="mu">डेटा इसी फोन के ब्राउज़र में सेव है। बैकअप ज़रूर रखें।</p><button style="width:100%" onclick="var t=JSON.stringify({P:P,B:B});$(\'bt\').value=t;$(\'bt\').select();try{navigator.clipboard.writeText(t);toast(\'कॉपी हो गया\')}catch(e){}">बैकअप कॉपी करें</button><label>बैकअप यहां पेस्ट करें (रिस्टोर)</label><textarea id="bt" rows="6" style="width:100%;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px"></textarea><button class="g" style="width:100%;margin-top:8px" onclick="try{var d=JSON.parse($(\'bt\').value);P=d.P;B=d.B;save();toast(\'रिस्टोर हो गया\')}catch(e){toast(\'गलत डेटा\')}">रिस्टोर करें</button></div>'}
+render();
+</script></body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>पायल इंक्वायरी गाइड</title>
+<meta name="claude:search" content="A phone-friendly guide for a jewellery seller handling customer inquiries after a viral reel about silver anklets and toe rings. It has ready-made wholesale WhatsApp reply messages with copy buttons that fill in the seller's link, UPI and address, plus step-by-step setup for WhatsApp Business, Instagram, order flow and the website. Styled like iPhone Settings and Notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--ink2:light-dark(rgba(60,60,67,.65),rgba(235,235,245,.62));--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));--blue:light-dark(#007aff,#0a84ff);--green:light-dark(#1f9d45,#30d158)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 -apple-system,BlinkMacSystemFont,"Noto Sans Devanagari","Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:34px;line-height:1.1;margin:18px 0 6px;font-weight:800}
+h2{font-size:22px;margin:34px 0 4px;font-weight:800}
+.sub{color:var(--ink2);margin:0 0 6px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:5}
+.toc a{flex:none;background:var(--card);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+.group{background:var(--card);border-radius:12px;overflow:hidden;margin-top:10px}
+.field{display:flex;align-items:center;gap:10px;padding:6px 16px;min-height:50px;position:relative}
+.field+.field::before,.item+.item::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.field span{flex:0 0 45%}
+.field input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;text-align:right;padding:8px 0;color:inherit;width:100%}
+.item{position:relative;padding:14px 16px}
+.item h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item h3 code{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--blue);background:light-dark(#eef5ff,#0d2440);padding:4px 7px;border-radius:6px}
+.item .when{font-size:13.5px;color:var(--ink2);margin:0 0 8px}
+.msg{white-space:pre-wrap;background:light-dark(#dcf8c6,#005c4b);color:light-dark(#111,#e9edef);border-radius:12px 12px 12px 4px;padding:10px 12px;font-size:15.5px;margin:0}
+.copy{margin-top:8px;border:0;background:var(--blue);color:#fff;font:600 15px inherit;font-family:inherit;border-radius:10px;padding:0 16px;min-height:40px;cursor:pointer}
+.copy.done{background:var(--green)}
+ol,ul{margin:6px 0 0;padding-left:22px}
+li{margin:6px 0}
+.steps{background:var(--card);border-radius:12px;padding:12px 16px 12px 8px;margin-top:10px}
+.note{font-size:14px;color:var(--ink2);margin:8px 4px 0}
+.flow{display:grid;gap:6px;margin-top:10px}
+.flow div{background:var(--card);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center}
+.flow b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;margin:3px 2px;color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>रील वायरल हुई है: होलसेल इंक्वायरी कैसे संभालें</h1>
+<p class="sub">हर ग्राहक को 1 मिनट में जवाब, बिना टाइप किए। नीचे अपनी जानकारी भरें तो सारे जवाब अपने आप भर जाएँगे।</p>
+
+<nav class="toc"><a href="#apni-jankari">अपनी जानकारी</a><a href="#jawab">तैयार जवाब</a><a href="#whatsapp">WhatsApp सेटअप</a><a href="#instagram">Instagram</a><a href="#order">ऑर्डर का तरीका</a><a href="#website">वेबसाइट चालू करें</a><a href="#roz">रोज़ का काम</a></nav>
+
+<h2 id="apni-jankari">अपनी जानकारी</h2>
+<div class="group">
+  <label class="field"><span>दुकान का नाम</span><input id="g-shop" value="चांदी पायल घर"></label>
+  <label class="field"><span>वेबसाइट लिंक</span><input id="g-link" placeholder="वेबसाइट चालू होने पर डालें" inputmode="url"></label>
+  <label class="field"><span>UPI ID</span><input id="g-upi" placeholder="जैसे दुकान@upi"></label>
+  <label class="field"><span>दुकान का पता</span><input id="g-addr" placeholder="बाज़ार, शहर"></label>
+  <label class="field"><span>डिलीवरी के दिन</span><input id="g-days" value="4–7"></label>
+</div>
+<p class="note">यह जानकारी सिर्फ़ इसी फ़ोन में याद रहती है।</p>
+
+<h2 id="jawab">तैयार जवाब</h2>
+<p class="sub">"कॉपी" दबाएँ और WhatsApp में पेस्ट करें। हर जवाब के आगे लिखा शॉर्टकट WhatsApp Business के Quick Reply में डालें; फिर चैट में बस <b>/</b> टाइप करना होगा।</p>
+<div class="group" id="replies"></div>
+
+<h2 id="whatsapp">WhatsApp Business सेटअप (20 मिनट)</h2>
+<div class="steps"><ol>
+  <li>Play Store / App Store से <b>WhatsApp Business</b> ऐप डालें (मुफ़्त)। दुकान का नंबर उसी में चलाएँ।</li>
+  <li><b>प्रोफ़ाइल:</b> Settings › Business tools › Business profile। दुकान का नाम, पता, समय, कैटेगरी "Jewelry & Watches" और <b>वेबसाइट लिंक</b> डालें।</li>
+  <li><b>Greeting message</b> (Business tools › Greeting message): चालू करें और नीचे वाला "पहला मैसेज" (/hello) पेस्ट करें। नए ग्राहक को अपने आप जवाब जाएगा।</li>
+  <li><b>Away message:</b> दुकान बंद होने के समय के लिए "/raat" वाला जवाब डालें, "Outside of business hours" चुनें।</li>
+  <li><b>Quick replies:</b> ऊपर के हर जवाब को उसके शॉर्टकट के साथ जोड़ें।</li>
+  <li><b>Labels</b> बनाएँ, हर चैट पर लगाएँ ताकि कोई ग्राहक छूटे नहीं:<br>
+    <span class="tag" style="background:#007aff">नई इंक्वायरी</span><span class="tag" style="background:#ff9500">रेट भेजा</span><span class="tag" style="background:#af52de">पेमेंट बाकी</span><span class="tag" style="background:#34c759">पेमेंट आया</span><span class="tag" style="background:#5856d6">पार्सल भेजा</span><span class="tag" style="background:#8e8e93">डिलीवर हुआ</span></li>
+  <li><b>Catalog</b> की ज़रूरत नहीं: वेबसाइट ही आपका कैटलॉग है, उसका लिंक भेजें।</li>
+</ol></div>
+
+<h2 id="instagram">Instagram / Facebook</h2>
+<div class="steps"><ol>
+  <li><b>Bio में वेबसाइट लिंक</b> डालें। लाइन लिखें: "हर पायल का रेट 👇 लिंक में"।</li>
+  <li>वायरल रील पर <b>पिन कमेंट</b> करें: "रेट और सारे डिज़ाइन bio के लिंक में हैं। WhatsApp: नंबर"।</li>
+  <li>रील के कैप्शन में उस पायल का <b>डिज़ाइन कोड</b> (जैसे P-101) लिखें, ताकि ग्राहक कोड बताकर पूछे।</li>
+  <li>Instagram › Settings › Business tools › <b>Saved replies</b> में भी "/hello" और "/rate" वाले जवाब डालें।</li>
+  <li>रील पर साफ़ लिखें "सिर्फ़ होलसेल · कोई मिनिमम नहीं", ताकि सही ग्राहक आएँ।</li>
+  <li>DM में "price", "rate", "kitne ka" लिखने वालों को एक ही जवाब: वेबसाइट लिंक + WhatsApp नंबर।</li>
+  <li>हर हफ़्ते 2–3 नई रील डालें: पायल पहनकर चलने की आवाज़, वज़न तौलते हुए, पैकिंग, और ग्राहक की खुशी (उनकी इजाज़त से)।</li>
+</ol></div>
+
+<h2 id="order">ऑर्डर का तरीका</h2>
+<div class="flow">
+  <div><b>1</b>ग्राहक वेबसाइट देखे और "WhatsApp पर पूछें" दबाए: मैसेज में डिज़ाइन कोड और रेट अपने आप आता है।</div>
+  <div><b>2</b>कितना माल चाहिए (किलो या जोड़ी) और शहर/पिनकोड पूछें, डिलीवरी चार्ज बताएँ (/delivery)।</div>
+  <div><b>3</b>नाम, पूरा पता, पिनकोड और फ़ोन नंबर लें (/pata)।</div>
+  <div><b>4</b>हिसाब भेजें (/hisab) और पूरा पेमेंट UPI से पहले लें। स्क्रीनशॉट मिलने पर "पेमेंट आया" लेबल लगाएँ।</div>
+  <div><b>5</b>पैक करते हुए वीडियो बनाएँ, तौल की फ़ोटो लें, बिल रखें।</div>
+  <div><b>6</b>India Post / Shiprocket / Delhivery से भेजें, ट्रैकिंग नंबर भेजें (/track)।</div>
+  <div><b>7</b>डिलीवरी के बाद पूछें कि माल कैसा बिका। अच्छे रीसेलर को नए डिज़ाइन सबसे पहले भेजें।</div>
+</div>
+<p class="note">ऑर्डर लिखने के लिए एक कॉपी या Google Sheet रखें: तारीख, नाम, फ़ोन, शहर, कोड, किलो/जोड़ी, रकम, पेमेंट, ट्रैकिंग नंबर।</p>
+
+<h2 id="website">वेबसाइट चालू करें (एक बार, 30 मिनट)</h2>
+<div class="steps"><ol>
+  <li><b>supabase.com</b> पर मुफ़्त अकाउंट बनाएँ › New project (Region: Mumbai)।</li>
+  <li>SQL Editor खोलें, <b>setup.sql</b> फ़ाइल पूरी पेस्ट करें, सबसे नीचे अपना ईमेल डालें, Run दबाएँ।</li>
+  <li>Authentication › Users › Add user: वही ईमेल और एक मज़बूत पासवर्ड। फिर Authentication › Sign In / Providers में <b>"Allow new users to sign up" बंद</b> करें।</li>
+  <li>Project Settings › API से <b>Project URL</b> और <b>anon public key</b> कॉपी करके <b>config.js</b> में डालें।</li>
+  <li>पूरा फ़ोल्डर <b>Netlify</b> (app.netlify.com/drop पर खींचकर छोड़ें) या GitHub Pages पर डालें। आपको मुफ़्त लिंक मिलेगा।</li>
+  <li>एडमिन लिंक (आपकी-साइट/admin.html) खोलें › पासवर्ड डालें › सेटिंग में दुकान का नाम, WhatsApp नंबर, पता भरें। फिर फ़ोटो डालकर हर डिज़ाइन पर किलो और जोड़ी का रेट लिखें।</li>
+</ol></div>
+<p class="note">मुफ़्त Supabase में 1 GB जगह मिलती है। वेबसाइट हर फ़ोटो को अपने आप लगभग 180 KB की कर देती है, यानी लगभग 5,000 फ़ोटो। हर महीने 5 GB तक ग्राहक देख सकते हैं, जो 200 ग्राहकों के लिए बहुत ज़्यादा है।</p>
+
+<h2 id="roz">रोज़ का काम (10 मिनट)</h2>
+<div class="steps"><ul>
+  <li><b>सुबह:</b> नए आए डिज़ाइन वेबसाइट पर डालें और उन पर "नया" लेबल लगाएँ।</li>
+  <li>जो डिज़ाइन बिक गया, उस पर "स्टॉक में है" बंद करें।</li>
+  <li><b>दिन में 3 बार</b> (11, 3, 7 बजे) सारी चैट का जवाब दें। "नई इंक्वायरी" लेबल खाली होना चाहिए।</li>
+  <li>जिसने रेट पूछा पर जवाब नहीं दिया, उसे अगले दिन /yaad वाला मैसेज भेजें।</li>
+  <li><b>फ़ोटो:</b> दिन की रोशनी में, सफ़ेद या काले कपड़े पर लें। एक फ़ोटो पैर में पहनाकर, और एक किलो के ढेर की, ताकि रीसेलर को माल का अंदाज़ा हो।</li>
+</ul></div>
+</main>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const ids = ['g-shop','g-link','g-upi','g-addr','g-days'];
+try { const s = JSON.parse(localStorage.getItem('payal-guide') || '{}'); ids.forEach(i => { if (s[i] != null) $(i).value = s[i]; }); } catch {}
+const R = [
+ ['/hello','नए ग्राहक का पहला मैसेज (Greeting)', v => `नमस्ते 🙏 ${v.shop} में आपका स्वागत है!\nहम जर्मन सिल्वर पायल और बिछिया का होलसेल करते हैं।\n\nसारे डिज़ाइन फ़ोटो-वीडियो और रेट (किलो और जोड़ी दोनों) के साथ यहाँ देखें:\n👉 ${v.link}\n\nजो डिज़ाइन पसंद आए उस पर "WhatsApp पर पूछें" दबाएँ, या उसका कोड (जैसे P-101) यहाँ लिख दें।`],
+ ['/rate','रील देखकर रेट पूछा', v => `जी, रील वाला डिज़ाइन और बाकी सारे डिज़ाइन रेट के साथ यहाँ हैं:\n👉 ${v.link}\n\nहर डिज़ाइन पर दो रेट लिखे हैं: किलो का रेट और जोड़ी का रेट। किलो में लें या जोड़ी में, आपकी मर्ज़ी।\nकौन सा डिज़ाइन और कितना माल चाहिए, बता दीजिए।`],
+ ['/holesale','"क्या 1-2 जोड़ी मिलेगी?" / रिटेल ग्राहक', v => `जी, हम होलसेल रेट पर ही देते हैं, पर कोई मिनिमम ऑर्डर नहीं है।\nजितनी जोड़ी चाहिए उतनी लीजिए, जोड़ी वाला रेट लगेगा। किलो में लेंगे तो और सस्ता पड़ेगा।\n👉 ${v.link}`],
+ ['/minimum','मिनिमम ऑर्डर पूछा', v => `कोई मिनिमम ऑर्डर नहीं है जी 🙏\nजोड़ी में लें या किलो में, जितना चाहिए उतना। हर डिज़ाइन पर दोनों रेट लिखे हैं।`],
+ ['/maal','कौन सा माल है / चांदी है?', v => `यह जर्मन सिल्वर का माल है जी, चांदी जैसी चमक वाला। असली चांदी नहीं है, इसीलिए रेट किलो के हिसाब से फ़िक्स है।\nफ़िनिशिंग और घुँघरू की क्वालिटी अच्छी है। चाहें तो वीडियो कॉल पर माल दिखा सकते हैं।`],
+ ['/kitni','1 किलो में कितनी जोड़ी?', v => `डिज़ाइन पर निर्भर करता है जी। हल्के डिज़ाइन में ज़्यादा जोड़ी आती है, भारी में कम।\nडिज़ाइन कोड बताइए, उस डिज़ाइन में 1 किलो में कितनी जोड़ी आएँगी, गिनकर बता देता/देती हूँ।`],
+ ['/delivery','डिलीवरी और चार्ज', v => `पूरे भारत में कूरियर से भेजते हैं, आमतौर पर ${v.days} दिन लगते हैं।\nडिलीवरी चार्ज माल के वज़न और आपकी जगह के हिसाब से लगता है। अपना शहर/पिनकोड और कितना माल चाहिए, बताइए, चार्ज बता देंगे।`],
+ ['/pay','पेमेंट का तरीका', v => `पेमेंट दो तरीके से:\n1. ऑनलाइन: पूरा पेमेंट पहले UPI से, फिर उसी दिन/अगले दिन पार्सल।\n2. ऑफ़लाइन: दुकान पर आकर माल देखकर ले सकते हैं।\n\nCOD (कैश ऑन डिलीवरी) नहीं है जी।`],
+ ['/hisab','ऑर्डर का हिसाब भेजना', v => `आपके ऑर्डर का हिसाब:\nडिज़ाइन: ______\nमाल: ____ किलो / ____ जोड़ी\nरेट: ₹______\nडिलीवरी चार्ज: ₹______\nकुल: ₹______\n\nUPI: ${v.upi}\nपेमेंट के बाद स्क्रीनशॉट भेज दीजिए, पैकिंग शुरू कर देंगे 🙏`],
+ ['/pata','पता माँगना', v => `ऑर्डर भेजने के लिए ये भेज दीजिए:\n• नाम / दुकान का नाम\n• पूरा पता\n• शहर और पिनकोड\n• फ़ोन नंबर\n• डिज़ाइन कोड और कितना माल (किलो/जोड़ी)`],
+ ['/dukan','दुकान पर आना चाहते हैं', v => `बिल्कुल आइए जी 🙏\nपता: ${v.addr}\nआने से पहले एक बार WhatsApp कर दीजिए, ताकि आपके डिज़ाइन का माल तैयार रखें।`],
+ ['/track','पार्सल भेज दिया', v => `आपका पार्सल भेज दिया गया है 📦\nकूरियर: ______\nट्रैकिंग नंबर: ______\n\nपार्सल खोलते समय वीडियो ज़रूर बनाइए। टूटा या गलत माल हो तो 48 घंटे में बताइए, बदल देंगे।`],
+ ['/return','वापसी / बदलाव पूछा', v => `सिर्फ़ टूटा या गलत माल बदला जाता है जी।\nउसके लिए पार्सल खोलने का वीडियो और 48 घंटे के अंदर WhatsApp ज़रूरी है। पसंद न आने पर वापसी नहीं होती, इसलिए ऑर्डर से पहले वीडियो देख लीजिए।`],
+ ['/yaad','जवाब नहीं आया (अगले दिन)', v => `नमस्ते 🙏 कल आपने पायल/बिछिया के बारे में पूछा था। कोई डिज़ाइन पसंद आया?\nनए डिज़ाइन भी डाले हैं: ${v.link}`],
+ ['/raat','दुकान बंद होने पर (Away)', v => `नमस्ते 🙏 अभी दुकान बंद है, सुबह सबसे पहले आपको जवाब देंगे।\nतब तक सारे डिज़ाइन और रेट यहाँ देखें: ${v.link}`]
+];
+function vals(){ const g = i => $(i).value.trim(); return { shop: g('g-shop') || 'हमारी दुकान', link: g('g-link') || '(वेबसाइट लिंक)', upi: g('g-upi') || '______', addr: g('g-addr') || '______', days: g('g-days') || '4–7' }; }
+function draw(){
+  const v = vals();
+  $('replies').innerHTML = '';
+  R.forEach(([sc, when, fn]) => {
+    const d = document.createElement('div'); d.className = 'item';
+    const h = document.createElement('h3'); h.textContent = when; const c = document.createElement('code'); c.textContent = sc; h.appendChild(c);
+    const m = document.createElement('p'); m.className = 'msg'; m.textContent = fn(v);
+    const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'कॉपी';
+    b.onclick = async () => { try { await navigator.clipboard.writeText(m.textContent); b.textContent = 'कॉपी हो गया'; b.classList.add('done'); setTimeout(() => { b.textContent = 'कॉपी'; b.classList.remove('done'); }, 1600); } catch { const r = document.createRange(); r.selectNodeContents(m); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'टेक्स्ट चुना गया, कॉपी करें'; } };
+    d.append(h, m, b); $('replies').appendChild(d);
+  });
+}
+ids.forEach(i => $(i).addEventListener('input', () => { try { const s = {}; ids.forEach(k => s[k] = $(k).value); localStorage.setItem('payal-guide', JSON.stringify(s)); } catch {} draw(); }));
+draw();
+addEventListener('claude:export', e => e.detail?.setRows?.('#replies', R.map(([sc, when, fn]) => ({ 'शॉर्टकट': sc, 'कब': when, 'मैसेज': fn(vals()) }))));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

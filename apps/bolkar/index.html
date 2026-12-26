@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>बोलकर ऑर्डर</title>
+<meta name="claude:search" content="Voice order pad in Hindi for a wholesale jewellery shop. Staff speak or type an order such as payal 5 dozen, mala 20 piece, and it becomes a list of items with quantity and unit to check, save and send on WhatsApp. Light frosted glass look, large buttons, made for phones.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfe9f5,#0d1420);--ink:light-dark(#10203a,#eef3fb);--mut:light-dark(#4a5a74,#a9b7cc);--glass:light-dark(#ffffffc4,#1d2838d9);--line:light-dark(#ffffff,#33425a);--field:light-dark(#ffffff,#111a28);--edge:light-dark(#b9c8dc,#41526d);--blue:light-dark(#0a5fd8,#6aaeff);--on:light-dark(#fff,#071222);--warn:light-dark(#fff0c2,#493800);--red:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:16px 16px 48px}
+h1{font-size:32px;line-height:1.15;margin:4px 0 14px}h2{font-size:21px;margin:0 0 10px}
+section{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 6px 24px #1b3a6614}
+button,.btn{font:inherit;font-weight:600;min-height:46px;padding:8px 16px;border-radius:23px;border:1px solid var(--edge);background:var(--field);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--blue);color:var(--on);border-color:transparent}.wa{background:#0b7a45;color:#fff;border-color:transparent}
+.red{color:var(--red)}button:disabled,.off{opacity:.45;pointer-events:none}
+input,textarea,select{font:inherit;width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--edge);border-radius:14px;background:var(--field);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px}
+label{font-size:15px;color:var(--mut);display:block}p{margin:8px 0}.mut{color:var(--mut);font-size:15px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>बोलकर ऑर्डर</h1>
+<style>
+#say{min-height:112px;font-size:20px;margin:0 0 10px;resize:vertical}
+#mic{width:100%;min-height:64px;font-size:20px;border-radius:32px;margin-bottom:10px}
+#mic.on{background:#c62828;color:#fff}
+</style>
+<section>
+<div class="row" style="margin-bottom:12px"><label>दुकानदार का नाम<input id="party" autocomplete="off"></label><label>WhatsApp नंबर<input id="mob" type="tel" inputmode="numeric" placeholder="10 अंक"></label></div>
+<button id="mic" class="main" hidden>बोलना शुरू करो</button>
+<label for="say">ऑर्डर बोलो या लिखो</label>
+<textarea id="say" placeholder="पायल 5 दर्जन, माला 20 पीस"></textarea>
+<div class="row"><button id="add" class="main">लिस्ट बनाओ</button><button id="eg">उदाहरण देखो</button></div>
+<p class="mut" id="hint">बॉक्स दबाओ, फिर कीबोर्ड का माइक दबाकर बोलो।</p>
+</section>
+<style>
+#rows>div{padding:10px;border-radius:16px;margin-bottom:8px;border:1px solid var(--edge)}
+#rows>.w{background:var(--warn)}
+.q{display:grid;grid-template-columns:1fr 1.3fr 46px;gap:8px;margin-top:8px}.q button{padding:0;font-size:22px}
+#sum{font-size:20px;font-weight:700}
+</style>
+<section>
+<h2>चेक करो</h2>
+<p id="none" class="mut">अभी कोई आइटम नहीं है।</p>
+<div id="rows"></div>
+<p id="sum"></p>
+<div class="row"><button id="plus">आइटम जोड़ो</button><button id="undo">पिछला वापस लो</button></div>
+<p id="msg" role="status"></p>
+<div class="row"><button id="save" class="main">सब सही है, सेव करो</button></div>
+</section>
+<style>#old details{border-top:1px solid var(--edge);padding:8px 0}#old summary{min-height:44px;cursor:pointer;padding:8px 0;font-weight:600}#old pre{white-space:pre-wrap;font:inherit;margin:0 0 10px}</style>
+<section><h2>सेव किए ऑर्डर</h2><p id="onone" class="mut">सेव किया हुआ ऑर्डर यहाँ दिखेगा।</p><div id="old"></div>
+<p class="mut">ऑर्डर सिर्फ़ इसी फ़ोन में सेव होते हैं।</p></section>
+<section><details><summary style="min-height:44px;padding:8px 0;font-weight:600">आइटम के नाम</summary><p class="mut">हर लाइन में एक नाम। नाम में नंबर हो, जैसे "सात तार", तो उसे यहाँ ज़रूर लिखो।</p><textarea id="cat" rows="12" aria-label="आइटम के नाम"></textarea></details></section>
+<datalist id="dl"></datalist>
+</main>
+<script>
+/*PARSER*/
+const UNITS=['पीस','दर्जन','जोड़ी','पैकेट','सेट','बॉक्स','ग्रोस','लड़ी','किलो','ग्राम'];
+const norm=s=>s.normalize('NFD').replace(/\u093c/g,'').replace(/ँ/g,'ं').toLowerCase().normalize('NFC');
+const dict=o=>{const m=new Map();for(const[k,v]of o)for(const w of v.split(' '))m.set(norm(w),k);return m};
+const UW=dict([['पीस','पीस पिस पीसेस नग piece pieces pcs pc pis nag'],['दर्जन','दर्जन दरजन डजन डज़न dozen dozens darjan darzan dz'],['जोड़ी','जोड़ी जोड़े जोड़ा jodi joda jode pair pairs'],['पैकेट','पैकेट पैकिट पैक packet packets pack pkt'],['सेट','सेट set sets'],['बॉक्स','बॉक्स डिब्बा डिब्बे box boxes dibba dibbe'],['ग्रोस','ग्रोस गुरुस gross gros'],['लड़ी','लड़ी लड़ियां ladi'],['किलो','किलो kilo kg'],['ग्राम','ग्राम gram grams gm']]);
+const HN='एक,दो,तीन,चार,पांच,छह,सात,आठ,नौ,दस,ग्यारह,बारह,तेरह,चौदह,पंद्रह,सोलह,सत्रह,अठारह,उन्नीस,बीस,इक्कीस,बाईस,तेईस,चौबीस,पच्चीस,छब्बीस,सत्ताईस,अट्ठाईस,उनतीस,तीस,इकतीस,बत्तीस,तैंतीस,चौंतीस,पैंतीस,छत्तीस,सैंतीस,अड़तीस,उनतालीस,चालीस,इकतालीस,बयालीस,तैंतालीस,चवालीस,पैंतालीस,छियालीस,सैंतालीस,अड़तालीस,उनचास,पचास'.split(',');
+const NW=new Map(HN.map((w,i)=>[norm(w),i+1]));
+for(const[k,v]of Object.entries({6:'छः छे छ',15:'पन्द्रह',60:'साठ',70:'सत्तर',75:'पचहत्तर',80:'अस्सी',90:'नब्बे',.5:'आधा आधी aadha adha half',1.5:'डेढ़ dedh',2.5:'ढाई अढाई dhai',
+1:'ek one',2:'do two',3:'teen tin three',4:'char chaar four',5:'paanch panch five',7:'saat seven',8:'aath eight',9:'nau nine',10:'das ten',11:'gyarah eleven',12:'barah twelve',20:'bees bis twenty',25:'pachis pachees',30:'tees thirty',40:'chalis forty',50:'pachas fifty'}))for(const w of v.split(' '))NW.set(norm(w),+k);
+for(const w of['six','chhe','cheh'])NW.set(w,6);
+for(const[w,n]of[['fifteen',15],['pandrah',15],['sixty',60],['saath',60]])NW.set(w,n);
+const MUL=new Map([['सौ',100],['sau',100],['hundred',100],['हजार',1000],['hazar',1000],['thousand',1000]]);
+const PRE=new Map([['साढे',.5],['sadhe',.5],['सवा',.25],['sava',.25],['पौने',-.25],['paune',-.25]]);
+const RS=/^(रुपए|रुपये|रुपया|रूपये|रूपए|रु|₹|rupees?|rupaye|rs)$/;
+const FILL=new Set('चाहिए चाहिये भेजना भेजो भेज लिखो लिख देना देदो plz please chahiye chaiye bhejna bhejo bhej likho'.split(' ').map(norm));
+const ALIAS={payal:'पायल',bichiya:'बिछिया',bichhiya:'बिछिया',mala:'माला',mangalsutra:'मंगलसूत्र',kandora:'कंदोरा',bracelet:'ब्रेसलेट',chudi:'चूड़ी',choodi:'चूड़ी',chain:'चेन',jhumki:'झुमकी',pendal:'पेंडल',pendant:'पेंडल',tops:'टॉप्स',anguthi:'अंगूठी',nath:'नथ',latkan:'लटकन',moti:'मोती',micro:'माइक्रो'};
+const split=s=>s.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d)\.(?=\d)/g,'$1\u0001')
+ .replace(/[,;\n।|+]+/g,' , ').replace(/[.:!?()"'=]/g,' ').replace(/\u0001/g,'.').replace(/(\d)(?=[^\d.\s])/g,'$1 ').replace(/([^\d.\s])(?=\d)/g,'$1 ').split(/\s+/).filter(Boolean);
+function parse(text,cat){
+ const w=split(text.replace(/(भेज|लिख|दे|कर|bhej|likh|de|kar)\s+(दो|do)(?=[\s,।.]|$)/gi,' ')),n=w.map(norm);
+ const names=cat.map(c=>({c,t:split(c).map(norm)})).filter(x=>x.t.length).sort((a,b)=>b.t.length-a.t.length);
+ const out=[];let i=0;
+ const num=j=>{ // {v,j} or null
+  let p=0,s=j;if(PRE.has(n[j])){p=PRE.get(n[j]);j++}
+  const val=k=>/^\d+(\.\d+)?$/.test(n[k]||'')?+n[k]:NW.get(n[k]);
+  let v=val(j),any=v!==undefined;if(any)j++;else v=0;
+  if(MUL.has(n[j])){v=((any?v:1)+p)*MUL.get(n[j]);p=0;any=true;j++;
+   if(v>=1000&&val(j)!==undefined&&MUL.get(n[j+1])===100){v+=val(j)*100;j+=2}
+   const r=val(j);if(r!==undefined&&r<100&&r%1===0){v+=r;j++}}
+  return any?{v:v+p,j}:null};
+ while(i<w.length){
+  if(w[i]===','||['और','aur','and','तथा','&'].includes(n[i])){out.push({k:','});i++;continue}
+  const m=names.find(x=>x.t.every((t,k)=>n[i+k]===t));
+  if(m){out.push({k:'t',s:m.c,full:1});i+=m.t.length;continue}
+  const a=num(i);
+  if(a){
+   let e=a.j;const sep=['से','se','-','to'].includes(n[e]),b=sep?num(e+1):null;
+   if(b&&RS.test(n[b.j]||'')){out.push({k:'t',s:w.slice(i,b.j+1).join(' ')});i=b.j+1;continue}
+   if(RS.test(n[e]||'')){out.push({k:'t',s:w.slice(i,e+1).join(' ')});i=e+1;continue}
+   let q=a.v,warn=false;if(b){q=b.v;e=b.j;warn=true}
+   const u=UW.get(n[e]);out.push({k:'q',q,u:u||'पीस',warn:warn||!u});i=u?e+1:e;continue}
+  if(!FILL.has(n[i])&&n[i]!=='-')out.push({k:'t',s:ALIAS[n[i]]||w[i]});
+  i++}
+ const items=[];let seg=[];
+ const flush=()=>{
+  if(!seg.length)return;const S=seg;seg=[];
+  if(S.every(x=>x.k==='q')&&S.length===1&&items.length&&items.at(-1).q===null){Object.assign(items.at(-1),{q:S[0].q,u:S[0].u,w:S[0].warn});return}
+  const first=S[0].k==='q';let c=null;
+  const push=()=>{if(c)items.push({n:c.n.join(' '),q:c.q,u:c.u,w:c.w||!c.n.length||c.q===null})};
+  const nw=()=>({n:[],q:null,u:'पीस',w:false});
+  for(const x of S){
+   if(x.k==='q'){if(!c||first||c.q!==null){push();c=nw()}c.q=x.q;c.u=x.u;c.w=x.warn}
+   else{if(!c||(!first&&c.q!==null)){push();c=nw()}c.n.push(x.s)}}
+  push()};
+ for(const x of out)x.k===','?flush():seg.push(x);flush();
+ return items}
+/*END*/
+{
+const $=i=>document.getElementById(i),K='prachi-bolkar-order-v1';
+const DEF=`लोहा पायल
+प्लेन पायल
+AD पायल
+जोधा पायल
+राधे पायल
+गोटा चांदी पायल
+पीले में पायल
+वेडिंग पायल
+साकल पायल
+मोतिया पायल
+सड़क चेन पायल
+पटा चेन पायल
+सिंगल स्टोन पायल
+जोधा बिछिया
+सात तार
+नौ तार
+मुच्छी जोड़ा
+शक्कर पारा
+प्लेन सिंगापुरी पीतल
+मिरेबल प्लेन सिंगापुरी
+मिरेबल सिंगापुरी
+मिरेबल सिंगापुरी अंगूठा
+मिरेबल सिंगापुरी अंगूठा सेट
+AD वाली सिंगापुरी
+AD सिंगापुरी तीन-तीन
+AD बिछिया अंगूठा सेट
+AD अंगूठा
+प्लेन अंगूठा
+फैंसी अंगूठा
+अंगूठा सेट
+सिंगल कड़ी कंदोरा
+जुड़ा कंदोरा
+दो कड़ी कंदोरा
+पूरी कमर का कंदोरा
+बच्चों की चूड़ी मिरेबल
+बच्चों की चूड़ी फुल वाइट
+बड़ों की चूड़ी मिरेबल
+बड़ों की चूड़ी फुल वाइट
+प्लेन चेन
+होलो चेन
+जेंस कड़ा
+माइक्रो के पेंडल
+माइक्रो कटोरी
+माइक्रो के मोती
+माइक्रो के टॉप्स
+माइक्रो के सुई धागे
+माइक्रो के लटकन
+माइक्रो झुमकी
+माइक्रो कान चैन
+माइक्रो अंगूठी
+माइक्रो सुई धागा लटकन
+पायल
+बिछिया
+माला
+मंगलसूत्र
+कंदोरा
+ब्रेसलेट
+चूड़ी
+चेन`;
+let S={party:'',mob:'',say:'',rows:[],old:[],cat:DEF},hist=[],stored=true;
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch{}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch{return false}};
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const cat=()=>S.cat.split('\n').map(s=>s.trim()).filter(Boolean);
+const say=t=>$('msg').textContent=t;
+const snap=()=>{hist.push(JSON.stringify(S.rows));if(hist.length>30)hist.shift()};
+const total=r=>{const m={};for(const x of r)if(x.q)m[x.u]=(m[x.u]||0)+x.q;return Object.entries(m).map(([u,q])=>+q.toFixed(2)+' '+u).join(' + ')};
+const bad=x=>!x.n.trim()||!(x.q>0);
+const text=o=>[`*प्राची ज्वेलर्स ऑर्डर*`,o.party&&`नाम: ${o.party}`,`तारीख: ${o.d}`,'',...o.rows.map((x,i)=>`${i+1}. ${x.n} - ${x.q} ${x.u}`),'',`कुल: ${total(o.rows)}`].filter(x=>x!==''&&x!==undefined||x==='').join('\n');
+const phone=m=>{const d=m.replace(/\D/g,'').replace(/^0+/,'');return d.length===10?'91'+d:d.length===12&&d.startsWith('91')?d:''};
+function foot(){$('none').hidden=S.rows.length>0;$('sum').textContent=S.rows.length?`${S.rows.length} आइटम, कुल ${total(S.rows)||0}`:'';$('save').disabled=!S.rows.length;$('undo').disabled=!hist.length}
+function draw(){
+ $('rows').replaceChildren(...S.rows.map((x,i)=>{
+  const d=el('div'),note=el('p',{className:'mut',style:'margin:6px 0 0'});
+  const mark=()=>{const dup=S.rows.some((y,j)=>j!==i&&y.n&&norm(y.n)===norm(x.n));
+   note.textContent=!x.n.trim()?'आइटम का नाम लिखो':!(x.q>0)?'कितना चाहिए? मात्रा भरो':x.w?'मात्रा या यूनिट एक बार देख लो':dup?'यह आइटम दो बार है':'';
+   d.className=note.textContent?'w':'';note.hidden=!note.textContent};
+  const ch=()=>{keep();mark();foot()};
+  const n=el('input',{value:x.n,ariaLabel:'आइटम का नाम',oninput(){x.n=n.value;ch()}});n.setAttribute('list','dl');
+  const q=el('input',{value:x.q??'',inputMode:'decimal',ariaLabel:'मात्रा',oninput(){x.q=parseFloat(q.value)||null;x.w=false;ch()}});
+  const u=el('select',{ariaLabel:'यूनिट',onchange(){x.u=u.value;x.w=false;ch()}},...UNITS.map(v=>el('option',{textContent:v})));u.value=x.u;
+  const del=el('button',{className:'red',textContent:'×',ariaLabel:'हटाओ',onclick(){snap();S.rows.splice(i,1);keep();draw()}});
+  d.append(n,el('div',{className:'q'},q,u,del),note);mark();return d}));
+ foot()}
+function wa(o){const p=phone(o.mob||'');const a=el('a',{className:'btn wa',textContent:'WhatsApp पर भेजो',target:'_blank',rel:'noopener'});a.href='https://wa.me/'+p+'?text='+encodeURIComponent(text(o));return a}
+function drawOld(open){
+ $('onone').hidden=S.old.length>0;
+ $('old').replaceChildren(...S.old.map((o,i)=>{
+  const copy=el('button',{textContent:'कॉपी करो',async onclick(){try{await navigator.clipboard.writeText(text(o));copy.textContent='कॉपी हो गया'}catch{copy.textContent='कॉपी नहीं हुआ'}}});
+  const ed=el('button',{textContent:'दोबारा लिस्ट में लाओ',onclick(){snap();S.rows=JSON.parse(JSON.stringify(o.rows));S.party=$('party').value=o.party;S.mob=$('mob').value=o.mob;keep();draw();$('rows').scrollIntoView({block:'center'})}});
+  let sure=false;const del=el('button',{className:'red',textContent:'हटाओ',onclick(){if(!sure){sure=true;del.textContent='पक्का हटाओ?';return}S.old.splice(i,1);keep();drawOld()}});
+  return el('details',{open:open&&i===0},el('summary',{textContent:`${o.party||'बिना नाम'}, ${o.d}, ${o.rows.length} आइटम`}),el('pre',{textContent:text(o)}),el('div',{className:'row'},wa(o),copy,ed,del))}))}
+function list(){$('dl').replaceChildren(...cat().map(c=>el('option',{value:c})))}
+for(const f of['party','mob','say','cat']){$(f).value=S[f];$(f).addEventListener('input',()=>{S[f]=$(f).value;keep();if(f==='cat')list()})}
+$('add').onclick=()=>{const r=parse($('say').value,cat());if(!r.length){$('hint').textContent='पहले ऑर्डर बोलो या लिखो, जैसे: पायल 5 दर्जन';return}
+ snap();S.rows.push(...r);S.say=$('say').value='';keep();draw();say(r.length+' आइटम जुड़े। अब चेक करो।');$('rows').children[S.rows.length-r.length].scrollIntoView({block:'center'})};
+$('eg').onclick=()=>{S.say=$('say').value='पायल 5 दर्जन, माला 20 पीस, सात तार डेढ़ दर्जन, 10 रुपए वाली बिछिया 50 जोड़ी';keep()};
+$('plus').onclick=()=>{snap();S.rows.push({n:'',q:null,u:'पीस',w:false});keep();draw();$('rows').lastChild.querySelector('input').focus()};
+$('undo').onclick=()=>{if(hist.length){S.rows=JSON.parse(hist.pop());keep();draw();say('')}};
+$('save').onclick=()=>{const b=S.rows.findIndex(bad);if(b>=0){say(`आइटम ${b+1} में नाम या मात्रा अधूरी है।`);$('rows').children[b].scrollIntoView({block:'center'});return}
+ if($('mob').value.trim()&&!phone($('mob').value)){say('WhatsApp नंबर 10 अंक का होना चाहिए।');return}
+ const o={party:S.party.trim(),mob:S.mob,d:new Date().toLocaleString('hi-IN-u-nu-latn',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),rows:S.rows};
+ S.old.unshift(o);const back=S;S={...S,rows:[],party:'',mob:''};
+ if(!keep()){S=back;S.old.shift();S.old.unshift(o);say('फ़ोन में सेव नहीं हुआ। नीचे से WhatsApp पर भेज दो।');drawOld(true);return}
+ hist=[];$('party').value=$('mob').value='';draw();drawOld(true);say('ऑर्डर सेव हो गया।');$('old').scrollIntoView({block:'center'})};
+// Mic button: only where the browser allows it; the keyboard mic works everywhere else.
+const R=self.SpeechRecognition||self.webkitSpeechRecognition;
+if(R){const m=$('mic');m.hidden=false;let r=null;
+ const off=()=>{r=null;m.className='main';m.textContent='बोलना शुरू करो'};
+ m.onclick=()=>{if(r){r.stop();return}
+  const base=$('say').value.trim();r=new R();r.lang='hi-IN';r.interimResults=true;r.continuous=false;
+  r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(' ');S.say=$('say').value=(base?base+', ':'')+t.trim();keep()};
+  r.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){m.hidden=true;$('hint').textContent='यहाँ माइक बटन नहीं चलेगा। बॉक्स दबाओ और कीबोर्ड के माइक से बोलो।'}else if(e.error==='no-speech')$('hint').textContent='आवाज़ नहीं आई। दोबारा बोलो।';else if(e.error==='network')$('hint').textContent='इंटरनेट देख लो, फिर दोबारा बोलो।'};
+  r.onend=off;m.className='on';m.textContent='सुन रहा हूँ, रोकने के लिए दबाओ';try{r.start()}catch{off()}}}
+list();draw();drawOld();
+}
+</script></body></html>

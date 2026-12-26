@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>प्राची: सब लिंक और QR</title>
+<meta name="description" content="प्राची ज्वेलर्स की हर वेबसाइट का नाम, QR कोड और लिंक एक जगह।">
+<meta name="theme-color" content="#eef1fa">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* theme.css वैसी की वैसी है। नीचे सिर्फ़ QR वाले पेज के नए हिस्से */
+[hidden]{display:none!important}
+html body header{justify-content:space-between;padding:14px 16px 14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px))}
+#moon{width:44px;height:44px;border-radius:50%;border:0;background:rgba(120,120,128,.16);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+main{padding:96px 14px 130px}
+.qg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html body .qc{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:14px 10px 12px;font:inherit;color:inherit;text-align:center;cursor:pointer}
+.qc b{font-size:16px;line-height:1.35;min-height:2.7em;display:grid;place-items:center}
+.qc img{width:100%;aspect-ratio:1;border-radius:16px;background:#fff;display:block}
+.qc small{font-size:12px;line-height:1.4;color:var(--ac);font-weight:600;overflow-wrap:anywhere}
+html body .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html body .mt{display:flex;flex-direction:column;font:inherit;color:inherit;cursor:pointer;min-height:140px}
+#one{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#one>div{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:14px;text-align:center}
+#one .top{display:flex;align-items:center;gap:10px;min-height:44px}
+#one h2{flex:1;margin:0 44px 0 0;font-size:21px;line-height:1.35}
+#one .x{width:44px;height:44px;border:0;border-radius:50%;background:rgba(120,120,128,.16);color:var(--tx);display:grid;place-items:center;cursor:pointer}
+#one img{width:100%;border-radius:26px;background:#fff;box-shadow:0 14px 40px rgba(40,60,140,.18)}
+#one a.u{color:var(--ac);font-weight:600;font-size:15px;overflow-wrap:anywhere;text-decoration:none}
+#one p{margin:0;font-size:14px;color:var(--mu)}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .ac :is(a,button){margin:0;width:auto;min-height:52px;padding:10px;font:inherit;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;border-radius:999px}
+html body .ac a.p{grid-column:1/-1;background:linear-gradient(180deg,#2f8df5,#0068dc);color:#fff}
+html body .ac .s{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);color:var(--tx)}
+html body .toast{top:auto;bottom:calc(110px + env(safe-area-inset-bottom,0px));background:rgba(17,17,20,.9);color:#fff;white-space:nowrap}
+html.nt:root:root:root:root{--bg:#0d0f16;--cd:#1b1e29;--tx:#f3f4f8;--mu:#a9adba;--ac:#6db0ff;--hl:inset 0 1px 0 rgba(255,255,255,.12);color-scheme:dark}
+html.nt{background:#0d0f16!important}
+html.nt body::before{background:radial-gradient(60% 45% at 85% 4%,rgba(45,95,200,.45),transparent 70%),radial-gradient(55% 40% at 4% 30%,rgba(140,45,90,.35),transparent 70%),radial-gradient(60% 45% at 96% 68%,rgba(20,110,90,.35),transparent 70%),#0d0f16}
+html.nt body :is(.card,.mt){background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border-color:rgba(255,255,255,.16)}
+html.nt body :is(header,#bn){background:rgba(28,32,46,.72);border-color:rgba(255,255,255,.14)}html.nt body #ttl{color:#f3f4f8}
+html.nt body #bn button{color:#b4b8c6}html.nt body #bn button.on{background:#fff;color:#0062d6}
+html.nt body .ac .s{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18)}
+html.nt body .mt i{background:#fff}
+@media(min-width:700px){main{max-width:860px}.qg,html body .mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<script>{let t='';try{t=localStorage.getItem('links-night')||''}catch{}if(t==='1')document.documentElement.classList.add('nt')}</script>
+</head><body>
+<header><div id="ttl">ग्राहक</div><button id="moon" aria-label="लाइट या डार्क"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button></header>
+<main id="app"></main>
+<nav id="bn"></nav>
+<div id="one" role="dialog" aria-modal="true" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+// नई चीज़ जोड़नी हो तो यहाँ एक लाइन और qr/ में उसी id की .svg और .jpg
+const ITEMS = [
+{"id": "payal", "tab": "c", "name": "पायल बिछिया कैटलॉग", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/", "ic": "ring", "note": ""},
+{"id": "mangalsutra", "tab": "c", "name": "मंगलसूत्र माला कैटलॉग", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/mangalsutra/", "ic": "mala", "note": ""},
+{"id": "dukan3d", "tab": "c", "name": "3D दुकान", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/dukan-3d/", "ic": "shop", "note": ""},
+{"id": "staff", "tab": "t", "name": "स्टाफ़ टास्क", "url": "https://prachi-staff.web.app/", "ic": "task", "note": "नए फ़ोन में पहली बार वही पूरा लिंक चाहिए जो WhatsApp पर भेजते हो।"},
+{"id": "mala", "tab": "t", "name": "माला हिसाब", "url": "https://prachiamazonjewellers-bot.github.io/karigar-hisab/", "ic": "book", "note": "पासवर्ड से खुलेगा।"},
+{"id": "rajkot", "tab": "t", "name": "राजकोट खरीदी", "url": "https://prachi-rajkot.web.app/", "ic": "pin", "note": "नए फ़ोन में पहली बार पूरा लिंक और ओनर PIN माँगेगा।"},
+{"id": "grahak", "tab": "t", "name": "प्राची ग्राहक", "url": "https://prachi-grahak.web.app/", "ic": "people", "note": "नए फ़ोन में पहली बार पूरा लिंक और ओनर PIN माँगेगा।"},
+{"id": "rate", "tab": "t", "name": "रेट डेस्क", "url": "https://prachirate.netlify.app/", "ic": "rupee", "note": "PIN से खुलेगा।"},
+{"id": "moti", "tab": "t", "name": "मोती ऑर्डर", "url": "https://sndndn.netlify.app/", "ic": "moti", "note": ""},
+{"id": "admin", "tab": "t", "name": "फ़ोटो डालने वाला एडमिन", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/admin.html", "ic": "camera", "note": "पासवर्ड से खुलेगा।"},
+{"id": "adminapk", "tab": "t", "name": "एडमिन ऐप (APK)", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/payal-bichiya-admin.apk", "ic": "down", "note": "Android फ़ोन में इंस्टॉल करने की फ़ाइल।"},
+{"id": "malaapk", "tab": "t", "name": "माला ऐप (APK)", "url": "https://prachiamazonjewellers-bot.github.io/karigar-hisab/mala.apk", "ic": "down", "note": "Android फ़ोन में इंस्टॉल करने की फ़ाइल।"},
+{"id": "jodi", "tab": "u", "name": "मंगलसूत्र जोड़ी मशीन", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/jodi/", "ic": "mala", "note": ""},
+{"id": "bolkar", "tab": "u", "name": "बोलकर ऑर्डर", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/bolkar/", "ic": "mic", "note": ""},
+{"id": "barcode", "tab": "u", "name": "बारकोड बिलिंग", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/barcode/", "ic": "bar", "note": ""},
+{"id": "ratenikalo", "tab": "u", "name": "रेट निकालो", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/rate-nikalo/", "ic": "rupee", "note": ""},
+{"id": "profit", "tab": "u", "name": "प्रॉफिट कैलकुलेटर", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/profit/", "ic": "calc", "note": ""},
+{"id": "pick", "tab": "u", "name": "पिक हिसाब", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/pick-hisab/", "ic": "book", "note": ""},
+{"id": "stock", "tab": "u", "name": "स्टॉक चेक", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/stock-check/", "ic": "box", "note": ""},
+{"id": "malik", "tab": "u", "name": "प्राची मालिक", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/malik/", "ic": "people", "note": ""},
+{"id": "radar", "tab": "u", "name": "पार्टी रिमाइंडर", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/party-radar/", "ic": "bell", "note": ""},
+{"id": "checklist", "tab": "u", "name": "रोज़ की चेकलिस्ट", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/checklist/", "ic": "task", "note": ""},
+{"id": "staffguide", "tab": "u", "name": "स्टाफ़ गाइड", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/staff-guide/", "ic": "book", "note": ""},
+{"id": "flashcards", "tab": "u", "name": "स्टाफ़ ट्रेनिंग कार्ड", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/flashcards/", "ic": "cards", "note": ""},
+{"id": "ratevideo", "tab": "u", "name": "रेट डेस्क वीडियो", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/rate-video/", "ic": "play", "note": ""},
+{"id": "inquiry", "tab": "u", "name": "इंक्वायरी गाइड", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/inquiry-guide/", "ic": "chat", "note": ""},
+{"id": "fasal", "tab": "u", "name": "फसल भाव", "url": "https://prachiamazonjewellers-bot.github.io/payal-bichiya-wholesale/apps/fasal/", "ic": "leaf", "note": ""}
+];
+const IC = {
+ ring:'<path d="M4 8c2 5 4.500 7 8 7s6-2 8-7"/><circle cx="7" cy="16" r="1.600"/><circle cx="12" cy="18" r="1.600"/><circle cx="17" cy="16" r="1.600"/>',
+ mala:'<path d="M5 3c0 8 3 12 7 12s7-4 7-12"/><path d="M12 15l3 3-3 3.500L9 18z"/>',
+ shop:'<path d="M4 9l1.500-5h13L20 9a2.700 2.700 0 0 1-5.300 0 2.700 2.700 0 0 1-5.400 0A2.700 2.700 0 0 1 4 9zM5 12v8h14v-8M10 20v-5h4v5"/>',
+ task:'<path d="M4 6.500l1.500 1.500L8 5M11 6.500h9M4 12.500L5.500 14 8 11M11 12.500h9M4 18.500L5.500 20 8 17M11 18.500h9"/>',
+ book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+ pin:'<path d="M12 21c5-5.500 7-8.500 7-11.500a7 7 0 0 0-14 0c0 3 2 6 7 11.500z"/><circle cx="12" cy="9.500" r="2.500"/>',
+ people:'<circle cx="9" cy="8" r="3.500"/><path d="M3 20c.5-4 3-6 6-6s5.500 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3 2.700 3.300 5.500"/>',
+ rupee:'<path d="M7 4.500h10M7 9h10M7 4.500h3.500a4.500 4.500 0 0 1 0 9H7l8 6.500"/>',
+ moti:'<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/>',
+ camera:'<path d="M4 8.500A2.500 2.500 0 0 1 6.500 6h1.200l1.500-2h5.600l1.500 2h1.200A2.500 2.500 0 0 1 20 8.500v9a2.500 2.500 0 0 1-2.500 2.500h-11A2.500 2.500 0 0 1 4 17.500z"/><circle cx="12" cy="13" r="3.500"/>',
+ down:'<path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 19.500h14"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
+ bar:'<path d="M4 6v12M7 6v12M11 6v12M14 6v12M16.500 6v12M20 6v12"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 7.500h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
+ box:'<path d="M4 7.500L12 4l8 3.500v9L12 20l-8-3.500zM4 7.500l8 3.500 8-3.500M12 11v9"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/>',
+ cards:'<rect x="4" y="7" width="12" height="14" rx="2.500"/><path d="M8.500 7V5.500A2.500 2.500 0 0 1 11 3h6.500A2.500 2.500 0 0 1 20 5.500V15a2.500 2.500 0 0 1-2.500 2.500H16"/>',
+ play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.500l5.500 3.500L10 15.500z"/>',
+ chat:'<path d="M4 6.500A2.500 2.500 0 0 1 6.500 4h11A2.500 2.500 0 0 1 20 6.500v7a2.500 2.500 0 0 1-2.500 2.500H11l-5 4v-4A2.500 2.500 0 0 1 4 13.500z"/>',
+ leaf:'<path d="M12 21V11M12 14c-4 0-6-2-6-6 4 0 6 2 6 6zM12 11c0-4 2-6 6-6 0 4-2 6-6 6z"/>',
+ tool:'<path d="M14.500 6.500a4 4 0 0 1 5-1l-2.500 2.500 1.500 2.500 2 .200a4 4 0 0 1-5.500 3.300L8 21l-4-4 7-7a4 4 0 0 1 3.500-3.500z"/>',
+ menu:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ x:'<path d="M15 5l-7 7 7 7"/>', copy:'<rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.500a2 2 0 0 0 2 2h2.500"/>',
+ send:'<path d="M12 3v12M8 7l4-4 4 4M7 11H6a1.500 1.500 0 0 0-1.500 1.500v7A1.500 1.500 0 0 0 6 21h12a1.500 1.500 0 0 0 1.500-1.500v-7A1.500 1.500 0 0 0 18 11h-1"/>'
+};
+const TABS = { c:['ग्राहक','people'], t:['टीम','task'], u:['औज़ार','tool'], m:['मेन्यू','menu'] };
+const $ = i => document.getElementById(i), ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const short = u => u.replace(/^https:\/\//,'').replace(/\/$/,'');
+let tab = 'c', tT;
+const toast = m => { $('toast').textContent = m; $('toast').hidden = false; clearTimeout(tT); tT = setTimeout(() => $('toast').hidden = true, 2200); };
+function draw(){
+  $('ttl').textContent = TABS[tab][0];
+  $('app').innerHTML = tab === 'm'
+    ? `<div class="mgrid">${ITEMS.map(d => `<button class="mt" data-id="${d.id}"><i>${ic(d.ic)}</i><b>${d.name}</b></button>`).join('')}</div>`
+    : `<div class="qg">${ITEMS.filter(d => d.tab === tab).map(d => `<button class="card qc" data-id="${d.id}"><b>${d.name}</b><img src="qr/${d.id}.svg" alt="${d.name} का QR कोड" loading="lazy"><small>${short(d.url)}</small></button>`).join('')}</div>`;
+  $('bn').innerHTML = Object.entries(TABS).map(([k,[n,i]]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}" ${k === tab ? 'aria-current="page"' : ''}><i>${ic(i)}</i><span>${n}</span></button>`).join('');
+}
+function open1(d){
+  $('one').innerHTML = `<div><div class="top"><button class="x" aria-label="वापस">${ic('x')}</button><h2>${d.name}</h2></div>
+    <img src="qr/${d.id}.svg" alt="${d.name} का QR कोड"><a class="u" href="${d.url}" target="_blank" rel="noopener">${short(d.url)}</a>${d.note ? `<p>${d.note}</p>` : ''}
+    <div class="ac"><a class="p" href="qr/${d.id}.jpg" download="${d.name} QR.jpg">${ic('down')}QR फ़ोटो सेव करो</a><button class="s" id="cp">${ic('copy')}लिंक कॉपी</button><button class="s" id="sh">${ic('send')}भेजो</button></div></div>`;
+  $('one').hidden = false; $('one').scrollTop = 0; document.body.style.overflow = 'hidden';
+  $('one').querySelector('.x').onclick = () => history.back();
+  const copy = async () => { try { await navigator.clipboard.writeText(d.url); toast('लिंक कॉपी हो गया'); } catch { toast('लिंक को दबाकर रखो और कॉपी करो'); } };
+  $('cp').onclick = copy;
+  // फ़ोटो पहले से तैयार, ताकि "भेजो" दबाते ही शेयर खुले
+  let file = null; fetch(`qr/${d.id}.jpg`).then(r => r.blob()).then(b => file = new File([b], d.id + '-qr.jpg', { type:'image/jpeg' })).catch(() => {});
+  $('sh').onclick = async () => {
+    const text = `प्राची ज्वेलर्स: ${d.name}\n${d.url}`;
+    if (!navigator.share) return copy();
+    try { await navigator.share(file && navigator.canShare?.({ files:[file] }) ? { files:[file], text } : { text }); } catch (e) { if (e.name !== 'AbortError') copy(); }
+  };
+}
+function route(){
+  const h = location.hash.slice(1), d = ITEMS.find(x => x.id === h);
+  if (d) { if (!$('app').innerHTML) { tab = d.tab; draw(); } open1(d); return; }
+  $('one').hidden = true; document.body.style.overflow = ''; if (!$('app').innerHTML) draw();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'), c = e.target.closest('[data-id]');
+  if (b) { tab = b.dataset.tab; draw(); scrollTo(0, 0); }
+  if (c) location.hash = c.dataset.id;
+});
+$('moon').onclick = () => { const n = document.documentElement.classList.toggle('nt'); try { localStorage.setItem('links-night', n ? '1' : ''); } catch {} };
+if (location.hash.length > 1) { const h = location.hash; history.replaceState(null, '', location.pathname); route(); location.hash = h; } else route();
+addEventListener('hashchange', route);
+}
+</script></body></html>

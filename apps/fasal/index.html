@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>फसल भाव कैलकुलेटर</title>
+<style>
+:root{--bg:#f6f4ec;--card:#fff;--tx:#1d2b1a;--mut:#6b7566;--bd:#dfe3d6;--ac:#2e7d32;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121712;--card:#1b231a;--tx:#eef3e8;--mut:#9aa595;--bd:#2c372a;--ac:#4caf50;--acx:#0b150b}}
+:root[data-theme="dark"]{--bg:#121712;--card:#1b231a;--tx:#eef3e8;--mut:#9aa595;--bd:#2c372a;--ac:#4caf50;--acx:#0b150b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;padding:12px}
+h1{font-size:20px;margin:6px 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.nm{font-weight:700;font-size:17px;display:flex;justify-content:space-between}
+.amt{color:var(--ac)}
+label{font-size:12px;color:var(--mut);display:block}
+input{width:100%;font-size:17px;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.tot{position:static;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--bd);box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:999px;padding:6px 6px 6px 16px;margin-top:10px}
+.tot b{font-size:17px}
+button{width:100%;margin-top:8px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:10px;background:var(--ac);color:var(--acx)}
+a.btn{display:inline-block;text-align:center;text-decoration:none;white-space:nowrap;margin:0;padding:8px 16px;font-size:14px;font-weight:600;border-radius:999px;background:var(--ac);color:var(--acx)}
+button.g{width:auto;margin:6px 0 12px;background:transparent;color:var(--mut);border:1px solid var(--bd);font-size:13px;font-weight:400;padding:6px 12px}
+</style>
+</head>
+<body>
+<h1>🌾 फसल भाव कैलकुलेटर</h1>
+<div class="card"><label>व्हाट्सएप नंबर (जिसे भेजना है)</label><input id="ph" type="tel" inputmode="numeric" value=""></div>
+<div class="card"><label>पार्टी का नाम (ज़रूरी नहीं)</label><input id="pn" type="text"></div>
+<div id="list"></div>
+<button class="g" id="clr">सब साफ़ करें</button>
+<div class="tot">
+<div>कुल: <b id="gt" class="amt">₹0</b></div>
+<a id="send" class="btn" href="#" target="_blank" rel="noopener">WhatsApp भेजें</a>
+</div>
+<script>
+var crops=["चना","मसूर","बटला","गेहूँ","उड़द","मूंग","सोयाबीन","मूंगफली","धान","अरहर","मक्का","ज्वार","तिली","राई सरसों","बटरी"];
+var list=document.getElementById("list");
+crops.forEach(function(c,i){
+var d=document.createElement("div");d.className="card";
+d.innerHTML='<div class="nm"><span>'+c+'</span><span class="amt" id="t'+i+'">₹0</span></div><div class="row"><div><label>किलो</label><input type="number" inputmode="decimal" id="k'+i+'" placeholder="0"></div><div><label>भाव (₹/किलो)</label><input type="number" inputmode="decimal" id="r'+i+'" placeholder="0"></div></div>';
+list.appendChild(d);
+});
+function fmt(n){return "₹"+(Math.round(n*100)/100).toLocaleString("en-IN")}
+function calc(){
+var g=0;
+crops.forEach(function(c,i){
+var k=parseFloat(document.getElementById("k"+i).value)||0;
+var r=parseFloat(document.getElementById("r"+i).value)||0;
+var t=k*r;g+=t;
+document.getElementById("t"+i).textContent=fmt(t);
+});
+document.getElementById("gt").textContent=fmt(g);
+return g;
+}
+list.addEventListener("input",calc);
+document.getElementById("clr").onclick=function(){
+document.querySelectorAll("#list input").forEach(function(x){x.value=""});calc();
+};
+function build(){
+var g=calc(),lines=[];
+crops.forEach(function(c,i){
+var k=parseFloat(document.getElementById("k"+i).value)||0;
+var r=parseFloat(document.getElementById("r"+i).value)||0;
+if(k>0&&r>0){lines.push(c+": "+k+" किलो × ₹"+r+" = "+fmt(k*r))}
+});
+if(!lines.length){return "#"}
+var pn=document.getElementById("pn").value.trim();
+var msg="*फसल का हिसाब*\n"+(pn?"पार्टी: "+pn+"\n":"")+"\n"+lines.join("\n")+"\n\n*कुल रकम: "+fmt(g)+"*";
+var ph=document.getElementById("ph").value.replace(/\D/g,"");
+if(ph.length===10)ph="91"+ph;
+return "https://wa.me/"+ph+"?text="+encodeURIComponent(msg);
+}
+var sb=document.getElementById("send");
+sb.addEventListener("click",function(e){var u=build();if(u==="#"){e.preventDefault();alert("पहले किलो और भाव डालें");return}sb.href=u;});
+</script>
+</body>
+</html>

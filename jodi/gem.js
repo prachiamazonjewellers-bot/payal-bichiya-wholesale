@@ -27,6 +27,7 @@ export function gemMic(onPiece) {
     if (!take) { pre.push(a); while (pre.length * sec > .35) pre.shift(); return; } buf.push(a); if (loud) { voiced += sec; quiet = 0; } else quiet += sec;
     if (voiced >= .35 && quiet >= .75 || buf.length * sec > 22) cutNow(); else if (voiced < .18 && buf.length * sec > 1.5) buf = buf.slice(-Math.ceil(.4 / sec));
   }
+  for (const n of ["touchend", "click"]) document.addEventListener(n, () => { if (ctx && ctx.state !== "running") ctx.resume().catch(() => { }); }, { passive: true });
   const open = () => { if (stream) { ctx.resume(); return Promise.resolve(); } return opening = opening || navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(s => { stream = s; ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); node = ctx.createScriptProcessor(2048, 1, 1); node.onaudioprocess = on; ctx.createMediaStreamSource(s).connect(node); node.connect(ctx.destination); s.getAudioTracks()[0].onended = kill; }).finally(() => { opening = null; }); };
   function kill() { take = false; buf = []; pre = []; if (node) node.disconnect(); if (stream) stream.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => { }); stream = ctx = node = null; }
   return { open, kill, ready: () => !!stream, start: () => { buf = pre; pre = []; voiced = quiet = 0; take = true; if (ctx) ctx.resume(); }, stop: () => { if (!take) return; setTimeout(() => { take = false; if (ctx) cutNow(); }, 180); } };

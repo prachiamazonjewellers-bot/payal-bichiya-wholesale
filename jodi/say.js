@@ -1,11 +1,13 @@
-/* बोलकर माला: माइक खुला रहता है, और हर सुने हुए शब्द पर माला उसी पल दोबारा बनती है */
-import { runAll, blank, norm } from "./voice.js";
+/* बोलकर माला. आवाज़: Claude में उसका अपना डिक्टेशन, बाहर Chrome की आवाज़ पहचान, या कीबोर्ड.
+   समझ: पक्के शब्द नियम से उसी पल; जहाँ नियम को पक्का न हो वहाँ (Claude के अंदर) Claude से. */
+import { runAll, blank, norm, ended } from "./voice.js";
 export function setup(q) {
-  const { $, el, btn, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT, off, sizeTo, openBig, save, still, okPat } = q;
-  const KEY = "prachi-say", TOP = 15, SR = window.SpeechRecognition || window.webkitSpeechRecognition, droid = /Android/i.test(navigator.userAgent), c = $("vc"), v = newView();
-  let base = blank(), cur = base, old = [], live = [], cut = 0, words = 0, fxn = 0, saved = null, on = false, rec = null, follow = true, lock = null, lastN = 0, wait = 300, typed = false, fails = 0;
+  const { $, el, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT, off, sizeTo, openBig, save, still, okPat } = q;
+  const KEY = "prachi-say", TOP = 15, SR = window.SpeechRecognition || window.webkitSpeechRecognition, droid = /Android/i.test(navigator.userAgent), c = $("vc"), v = newView(); v.fit = .96;
+  let start0 = blank(), base = start0, cur = base, ph = [], old = [], live = [], cut = 0, words = 0, saved = null, on = false, rec = null, follow = true, lock = null, lastN = 0, typed = false, fails = 0, full = "", hold = 0, dict = null, ai = null, aiNo = "", asking = false, ctl = null, D = "";
+  const split = t => t.trim().split(/\s+/).filter(Boolean), core = ({ h, ...z }) => z;
   const penOf = s => { const b = BOT().find(x => x.id === s.pen) || q.curPen(); return s.ps ? { ...b, s: s.ps } : b; };
-  const unit = (s) => { const P = pathOf(geo(penOf(s)).gap, s.sz); return [P, P.L / (s.sz / 2)]; };
+  const unit = s => { const P = pathOf(geo(penOf(s)).gap, s.sz); return [P, P.L / (s.sz / 2)]; };
   const place = s => { const [P, u] = unit(s), o = []; let a = 1; for (const z of s.seq) { const l = z.t === "c" ? z.in * u : len(z); if (z.t === "b") o.push({ k: z.k, c: z.c, mm: z.mm, s: P.L - a - l / 2 }); a += l; } return { P, o, a }; };
   const X = {
     own: () => kinds().map(k => [k, kindOf(k).n]), mm: defMm, fix: (k, m) => k !== "xt" && noMm(k) ? defMm(k) : m,
@@ -15,24 +17,71 @@ export function setup(q) {
     pend: (id, z) => { const L = BOT(), i = L.findIndex(x => x.id === (id || q.curPen().id)); if (z.no) return L.find(x => +(x.c.match(/\d+/) || [])[0] === z.no); if (z.words) return L.find(x => z.words.some(w => norm(x.n).split(/[\s,]+/).includes(w))); for (let k = 1; k <= L.length; k++) { const x = L[(i + k) % L.length]; if (!off(x)) return x; } return null; }
   };
   const pat = s => { const p = place(s); return { col: s.col, lines: s.lines, bead: "round", grp: 1, sets: 0, run: 0, xt: "none", items: p.o.map(z => ({ k: z.k, c: z.c, mm: z.mm, f: Math.max(0, Math.min(1, z.s / p.P.L)) })) }; };
-  let dq = 0; const draw = () => { cancelAnimationFrame(dq); dq = requestAnimationFrame(async () => { if ($("say").hidden) return; sizeTo(cur.sz); const p = place(cur), n = p.o.length; await scene(c, v, pat(cur), penOf(cur), n && hot ? new Set([0]) : null); }); };
-  let hot = 0, ht = 0; const focus = () => { const p = place(cur), i = p.o.length - 1; if (!follow || still && v.z === 1) return; const a = p.P.at(i < 0 ? p.P.L - 12 : p.o[i].s); if (v.k) zoomTo(v, 2.1, a[0] * .45, a[1] + 6); };
+
+  /* ── चित्र ── */
+  let dq = 0, hot = 0, ht = 0; const draw = () => { cancelAnimationFrame(dq); dq = requestAnimationFrame(async () => { if ($("say").hidden) return; sizeTo(cur.sz); await scene(c, v, pat(cur), penOf(cur), hot && cur.seq.length ? new Set([0]) : null); }); };
+  const lastAt = d => { const p = place(cur), i = p.o.length - 1; return p.P.at(i < 0 ? p.P.L - d : p.o[i].s); };
+  const focus = () => { if (!follow || !v.k) return; const a = lastAt(12); zoomTo(v, 1.45, a[0] * .3, a[1] - 14); };
   function paint() {
     const n = cur.seq.length; if (n !== lastN) { hot = 1; clearTimeout(ht); ht = setTimeout(() => { hot = 0; draw(); }, 1400); lastN = n; focus(); }
-    const L = $("vl"); L.textContent = ""; const all = [...old, ...live].filter(z => z[0]).slice(-12).reverse(); for (const [t, e] of all) L.append(el("li", e ? "no" : "", t)); $("vtip").hidden = all.length > 0;
-    const r = recipe(pat(cur), cur.sz), [, u] = unit(cur), left = Math.max(0, (unit(cur)[0].L - TOP - place(cur).a) / u); $("vi").textContent = [cur.sz + " इंच", r.chid, r.moti, r.cry, "एक तरफ " + (Math.round(left * 2) / 2) + " इंच जगह बाकी"].filter(Boolean).join(" · ");
-    $("vu").disabled = !cur.h.length; $("vs").disabled = !place(cur).o.length; draw();
+    const all = [...old, ...ph.flatMap(z => z.log || []), ...live].filter(z => z[0]), z = all[all.length - 1], L = $("vl"); L.textContent = ""; for (const [t, e] of all.slice(-14).reverse()) L.append(el("li", e ? "no" : "", t));
+    const w8 = ph.some(p => p.wait); $("vd").textContent = w8 ? "Claude समझ रहा है…" : z ? (z[1] ? "" : "✓ ") + z[0] : aiNo || (ai ? "जैसे मन करे वैसे बोलो, Claude समझेगा" : "जैसे: S राउंड 4 mm लगा, काला टायर लगा"); $("vd").className = w8 ? "ai" : z && z[1] ? "no" : "";
+    const r = recipe(pat(cur), cur.sz), [P, u] = unit(cur), left = Math.max(0, (P.L - TOP - place(cur).a) / u); $("vi").textContent = [cur.sz + " इंच", r.chid, r.moti, r.cry, "एक तरफ " + (Math.round(left * 2) / 2) + " इंच जगह बाकी"].filter(Boolean).join(" · ");
+    $("vu").disabled = !cur.h.length; $("vs").disabled = $("v3").disabled = !place(cur).o.length; draw();
   }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...cur, h: cur.h.slice(-15), saved })); } catch (e) { } };
-  /* text = इस बार का पूरा सुना हुआ, fin = जितना पक्का हो चुका */
+
+  /* ── वाक्य ── ph = [{t, log, wait?, after?}]; base = start0 पर सारे वाक्य चलने के बाद की हालत.
+     बोलते समय नियम से तुरंत लगता है; Claude का जवाब आने पर वही वाक्य सुधरता है और बाद वाले उसके ऊपर दोबारा चलते हैं */
+  const step = (s, p) => { if (p.after) return p.after; const r = runAll(s, p.t, X); if (!p.fixed) p.log = r.bad.length && !p.wait ? [...r.log, ["समझ नहीं आया: " + r.bad.slice(-3).join(", "), 1]] : r.log; return r.s; };
+  function replay() { while (ph.length && !ph[0].wait) { const p = ph.shift(); start0 = step(start0, p); old = [...old, ...p.log].slice(-14); } let s = start0; for (const p of ph) s = step(s, p); base = s; }
+  const said = t => { $("vh").textContent = split(t).slice(-11).join(" "); };
   function hear(text, fin) {
-    const w = text.trim().split(/\s+/).filter(Boolean); words = w.length; const t = w.slice(cut).join(" "); $("vh").textContent = t.split(" ").slice(-14).join(" ") || (on ? "बोलिए, सुन रहा हूँ…" : ""); $("vh").classList.toggle("dim", !t);
-    const r = runAll(base, t, X, text !== fin); cur = r.s; live = r.log.slice(); if (r.bad.length) live.push(["समझ नहीं आया: " + r.bad.slice(-3).join(", "), 1]); paint(); keep();
-    const f = runAll(base, fin.trim().split(/\s+/).slice(cut).join(" "), X).fx; while (fxn < f.length) act(f[fxn++]);
+    const w = split(text), t = w.slice(cut).join(" "); full = text; words = split(fin).length; clearTimeout(hold); if (!t) { cur = base; live = []; paint(); return; }
+    const r = runAll(base, t, X, true); cur = r.s; live = r.log; said(t); paint();
+    hold = setTimeout(settle, words >= w.length ? (ended(t) ? 350 : 1100) : 3500);
   }
-  function commit() { base = cur; old = [...old, ...live].slice(-12); live = []; cut = words; fxn = 0; keep(); }
+  function settle() {
+    clearTimeout(hold); const w = split(full), t = w.slice(cut).join(" "); cut = Math.max(cut, w.length); live = []; if (!t) { cur = base; return; }
+    const r = runAll(base, t, X), p = { t, log: r.log }; if (!r.sure && ai) p.wait = 1; ph.push(p); replay(); cur = base; said(t); if (!p.wait) note(p); paint(); keep(); if (!p.wait) r.fx.forEach(act); ask();
+  }
+  const fresh = () => { cut = words = 0; full = D = ""; }, hist = [], note = p => { hist.push([p.t, p.log.map(z => z[0]).join(", ")]); if (hist.length > 6) hist.shift(); };
+  async function ask() {
+    if (asking || !ai) return; const p = ph[0]; if (!p || !p.wait) return; asking = true; paint(); const C = ctl = new AbortController(), tm = setTimeout(() => C.abort(), 25000); let fx = [];
+    try { const g = fromAI(await ai.json(prompt(start0, p.t), { modelTier: "default", cache: false, signal: C.signal }), start0); if (p.wait) { p.after = g.s; p.log = [[g.note, g.err]]; fx = g.fx; } }
+    catch (e) {
+      const k = e && e.code; if (p.wait) { const r = runAll(start0, p.t, X); p.fixed = 1; p.log = [...r.log, [k === "rate_limited" ? "Claude की limit अभी भरी है, थोड़ी देर में फिर बोलो" : k === "not_granted" ? "Claude की इजाज़त नहीं मिली, अभी सिर्फ़ पक्के शब्द चलेंगे" : "Claude तक बात नहीं पहुँची, फिर बोलो", 1]]; }
+      if (k === "not_granted") { ai = null; aiNo = "Claude की इजाज़त बंद है, सिर्फ़ पक्के शब्द चलेंगे"; for (const z of ph) z.wait = 0; }
+    }
+    clearTimeout(tm); asking = false; if (p.wait) { p.wait = 0; note(p); } replay(); const rest = split(full).slice(cut).join(" "); cur = rest ? runAll(base, rest, X, true).s : base; keep(); paint(); fx.forEach(act); ask();
+  }
+  const T = z => z.t === "c" ? "c:" + z.in : z.k === "xt" ? "xt." + z.c + ":" + z.mm : z.k + ":" + z.mm, brief = s => JSON.stringify({ sz: s.sz, lines: s.lines, col: s.col, pen: penOf(s).c, seq: s.seq.map(T) });
+  const prompt = (s, t) => `तुम मंगलसूत्र की माला बनाने वाली मशीन का दिमाग हो। दुकानदार हिंदी में बोलता है और मशीन ने उसकी आवाज़ लिखी है, इसलिए शब्द गलत सुने हो सकते हैं (जैसे "चिड़" की जगह चिड़िया, चिर, पालिया; "टायर" की जगह टायल, तैयार; "ओवल" की जगह ओवर; "पारा" की जगह प्यारा; "बिंदी" की जगह भिंडी; "मोती" की जगह मूर्ति)। आवाज़ और संदर्भ से उसकी असली बात समझो और माला की नई पूरी हालत दो।
+
+माला: seq एक तरफ की सूची है। पहला दाना पेंडल से सटा हुआ, फिर ऊपर गले की तरफ। दूसरी तरफ अपने आप वैसी ही बनती है। "लगा", "उसके पास", "उसके बाद", "उसके ऊपर" = सूची के अंत में जोड़ो। "नीचे लगा": माला खाली हो तो पहला दाना; भरी हो और वह साफ़ कहे कि पेंडल के पास या सबसे नीचे, तो सूची की शुरुआत में।
+seq के टुकड़े: "किस्म:mm" मोती। "xt.black:4", "xt.red:4", "xt.silver:4" काला, लाल, सिल्वर टायर (कटिंग वाला क्रिस्टल)। "c:इंच" बीच में उतनी चिड़; नाप न बोले तो c:1.5। सूची के बाद बची जगह अपने आप चिड़ से भरती है।
+मोती की किस्में: ${kinds().map(k => k + " = " + kindOf(k).n + (noMm(k) ? " (एक ही साइज, " + defMm(k) + ")" : " (आम " + defMm(k) + " mm" + (Array.isArray(kindOf(k).sizes) ? ", मिलते हैं " + kindOf(k).sizes.join("/") : "") + ")")).join("; ")}। "एस कट" = round। mm न बोले तो: वही किस्म माला में लगी हो तो उसका mm, नहीं तो आम mm।
+गुच्छा = चिड़ से अलग हुए लगातार मोती। sz: 18, 24 या 30 इंच। lines: चिड़ की लाइन, 1 से 6। col: चिड़ का रंग, black या red।
+पेंडल: ${BOT().map(b => b.c + " " + b.n).join("; ")}
+
+अभी की हालत: ${brief(s)}
+एक कदम पहले की हालत (वापस लेने के लिए): ${s.h.length ? brief(s.h[s.h.length - 1]) : "नहीं है"}
+पहले की बातें: ${hist.map(h => JSON.stringify(h[0]) + " → " + h[1]).join(" | ") || "नहीं"}
+अब उसने कहा: ${JSON.stringify(t)}
+
+सिर्फ़ JSON दो, इस शक्ल में: {"sz":24,"lines":3,"col":"black","pen":"P-12","penScale":1,"seq":["round:4","xt.black:4"],"act":"","note":"क्या किया, छोटे हिंदी वाक्य में","ask":false}
+penScale: पेंडल बड़ा या छोटा करना हो तो 1.15 या 0.87, नहीं तो 1। act: "save", "list", "3d", "all" (पूरी माला दिखाओ), "stop" (सुनना बंद) या ""। जो नहीं कहा वह मत बदलो। माला की बात न हो या बिल्कुल समझ न आए तो हालत वैसी ही रखो, note में एक छोटा सवाल लिखो और ask को true करो।`;
+  function fromAI(o, s) {
+    if (!o || !Array.isArray(o.seq)) throw new Error("bad"); const seq = o.seq.slice(0, 120).map(z => { const m = String(z).match(/^([\w-]+?)(?:\.(black|red|silver))?:(\d+(?:\.\d+)?)$/); if (!m || m[1] !== "c" && m[1] !== "xt" && !kinds().includes(m[1])) throw new Error("bad"); return m[1] === "c" ? { t: "c", in: Math.max(.2, Math.min(14, +m[3])) } : { t: "b", k: m[1], c: m[1] === "xt" ? m[2] || "black" : "", mm: X.fix(m[1], Math.max(2, Math.min(14, +m[3]))) }; });
+    const text = String(o.note || "हो गया").slice(0, 110); if (o.ask === true) return { s, note: text, err: 1, fx: [] };
+    const b = BOT().find(x => x.c === o.pen), g = { ...s, sz: [18, 24, 30].includes(o.sz) ? o.sz : s.sz, lines: Math.max(1, Math.min(6, Math.round(o.lines) || s.lines)), col: o.col === "red" ? "red" : o.col === "black" ? "black" : s.col, seq }; if (b && b.id !== penOf(s).id) { g.pen = b.id; g.ps = null; }
+    if (o.penScale > .3 && o.penScale < 3 && o.penScale !== 1) g.ps = Math.max(.35, Math.min(2.2, penOf(g).s * o.penScale)); if (!X.fits(seq, g)) return { s, note: "माला भर गई, इतनी जगह नहीं है", err: 1, fx: [] };
+    const fx = ["save", "list", "3d", "stop"].includes(o.act) ? [{ act: o.act }] : o.act === "all" ? [{ act: "zoom", z: "all" }] : []; if (JSON.stringify(core(g)) === JSON.stringify(core(s))) return { s, note: text, fx }; g.h = [...s.h.slice(-60), core(s)]; return { s: g, note: text, fx };
+  }
+
+  /* ── काम ── */
   function act(f) {
-    if (f.act === "stop") { stop(); toast("सुनना बंद"); } else if (f.act === "zoom") { if (f.z === "all") { follow = false; zoomTo(v, 1, 0, 0); } else { follow = f.z === "in"; const p = place(cur), i = p.o.length - 1, a = p.P.at(i < 0 ? p.P.L - 12 : p.o[i].s); zoomTo(v, v.z * (f.z === "in" ? 1.6 : .6), a[0] * .45, a[1]); } draw(); }
+    if (f.act === "stop") { stop(); toast("सुनना बंद"); } else if (f.act === "zoom") { if (f.z === "all") { follow = false; zoomTo(v, 1, 0, 0); } else { follow = f.z === "in"; const a = lastAt(12); zoomTo(v, v.z * (follow ? 1.6 : .6), a[0] * .45, a[1]); } draw(); }
     else if (f.act === "save") store(); else if (f.act === "list") { if (store()) { close(); save(); } } else if (f.act === "3d") { if (store()) { stop(); openBig(); } }
   }
   function store() {
@@ -40,12 +89,25 @@ export function setup(q) {
     if (saved && S.mala[saved]) put("mala", saved, { ...S.mala[saved], p }); else saved = addMala(p, "बोलकर बनाई"); const b = penOf(cur); if (cur.ps) put("name", b.id, { ...(S.name[b.id] || {}), s: cur.ps });
     sizeTo(cur.sz); q.free(); rebuild(saved); goTo(b.id); keep(); toast(S.mala[saved].c + " सेव हो गई"); return true;
   }
-  const wasClear = () => { if (saved && !cur.seq.length) saved = null; };
-  /* माइक */
-  function ui() { $("vm").classList.toggle("live", on); $("vm").setAttribute("aria-pressed", on); $("vmt").textContent = on ? "सुन रहा हूँ, रोकने के लिए दबाओ" : "दबाओ और बोलते जाओ"; if (!on) $("vh").textContent = ""; else hear("", ""); }
-  function blocked(m) { on = false; ui(); $("vw").hidden = false; $("vw").textContent = m; }
+  /* बटन दबाना = वही बात पक्के शब्दों में. Claude का इंतज़ार चल रहा हो तो वह रुक जाता है */
+  function hand(t) { settle(); if (ph.length) { for (const p of ph) p.wait = 0; if (ctl) ctl.abort(); } const p = { t, log: [] }; ph.push(p); replay(); cur = base; note(p); paint(); keep(); }
+
+  /* ── माइक ── */
+  const NOMIC = "यहाँ सीधा माइक नहीं चलता। नीचे के डिब्बे में कीबोर्ड का माइक दबाकर बोलो, माला वैसे ही बनेगी।";
+  const awake = () => { try { navigator.wakeLock.request("screen").then(l => { if (on) lock = l; else l.release(); }, () => { }); } catch (e) { } }, asleep = () => { if (lock) { lock.release().catch(() => { }); lock = null; } };
+  function ui() { $("vm").classList.toggle("live", on); $("vm").setAttribute("aria-pressed", on); $("vmt").textContent = on ? "सुन रहा हूँ" : "बोलो"; if (on && !$("vh").textContent) $("vh").textContent = "बोलिए…"; if (!on) $("vh").textContent = ""; }
+  function blocked(m) { on = false; asleep(); ui(); $("vw").hidden = false; $("vw").textContent = m; if (/कीबोर्ड/.test(m)) $("vf").hidden = false; }
   function start() {
-    if (!SR) return blocked("यहाँ माइक वाला बटन नहीं चलता। नीचे के डिब्बे में कीबोर्ड का माइक दबाकर बोलो, माला वैसे ही बनेगी।"); $("vw").hidden = true; on = true; fails = 0; commit(); cut = words = 0; ui(); listen(); try { navigator.wakeLock.request("screen").then(l => { lock = l; }, () => { }); } catch (e) { }
+    $("vw").hidden = true; fails = 0;
+    if (dict) {
+      const p = dict.start({ language: "hi" }); settle(); fresh(); on = true; ui();
+      p.then(awake, e => { const k = e && e.code; if (k === "stopped") return; if (k === "unavailable") { dict = null; return blocked(SR ? "माइक एक बार और दबाओ।" : NOMIC); } blocked(k === "not_granted" ? "माइक की इजाज़त नहीं मिली। Chrome में माइक चालू करो, या कीबोर्ड के माइक से बोलो।" : k === "dismissed" ? "माइक फिर दबाओ और Allow करो।" : "माइक शुरू नहीं हुआ, फिर दबाओ।"); }); return;
+    }
+    if (!SR) return blocked(NOMIC); on = true; settle(); fresh(); ui(); listen(); awake();
+  }
+  function useDict(d) {
+    dict = d; d.onPartial(({ text }) => { if (!typed && text) hear(D + " " + text, D); }); d.onFinal(({ text }) => { if (!typed) { D += " " + text; hear(D, D); } });
+    d.onState(({ state, reason }) => { if (state !== "idle" || !on) return; on = false; settle(); asleep(); ui(); if (reason !== "stopped" && reason !== "viewer_stopped" && reason !== "hidden" && reason !== "not_granted" && reason !== "dismissed" && reason !== "unavailable") blocked("सुनना रुक गया, माइक फिर दबाओ।"); });
   }
   function listen() {
     if (!on) return; const r = rec = new SR(); r.lang = "hi-IN"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; const t0 = Date.now(); let got = false;
@@ -53,21 +115,22 @@ export function setup(q) {
       if (rec !== r) return; got = true; const seg = []; for (let i = 0; i < e.results.length; i++) { const a = e.results[i], t = a[0].transcript.trim(), f = a.isFinal; if (!t) continue; const p = seg[seg.length - 1]; if (droid && p && t.startsWith(p.t) && (t.length > p.t.length || !p.c)) seg[seg.length - 1] = { t, f, c: a[0].confidence }; else seg.push({ t, f, c: a[0].confidence }); }
       let n = 0; while (n < seg.length && seg[n].f) n++; hear(seg.map(z => z.t).join(" "), seg.slice(0, n).map(z => z.t).join(" "));
     };
-    r.onerror = e => { if (rec !== r) return; if (e.error === "not-allowed" || e.error === "service-not-allowed") blocked("माइक की इजाज़त नहीं मिली। Chrome में ताले के निशान पर दबाकर माइक चालू करो, या नीचे के डिब्बे में कीबोर्ड के माइक से बोलो।"); else if (e.error === "audio-capture") blocked("माइक नहीं मिला।"); else if (e.error === "network") fails++; };
-    r.onend = () => { if (rec !== r) return; commit(); cut = words = 0; if (!on) return; if (Date.now() - t0 < 700 && !got) fails++; else if (got) fails = 0; if (fails > 4) return blocked("आवाज़ नहीं पहुँच रही। इंटरनेट देखकर माइक फिर दबाओ।"); setTimeout(() => { if (on && rec === r) listen(); }, wait); };
+    r.onerror = e => { if (rec !== r) return; if (e.error === "not-allowed" || e.error === "service-not-allowed") blocked("माइक की इजाज़त नहीं मिली। Chrome में माइक चालू करो, या कीबोर्ड के माइक से बोलो।"); else if (e.error === "audio-capture") blocked("माइक नहीं मिला।"); else if (e.error === "network") fails++; };
+    r.onend = () => { if (rec !== r) return; settle(); fresh(); if (!on) return; if (Date.now() - t0 < 700 && !got) fails++; else if (got) fails = 0; if (fails > 4) return blocked("आवाज़ नहीं पहुँच रही। इंटरनेट देखकर माइक फिर दबाओ।"); setTimeout(() => { if (on && rec === r) listen(); }, 300); };
     try { r.start(); } catch (e) { blocked("माइक शुरू नहीं हुआ, फिर दबाओ।"); }
   }
-  function stop() { const r = rec; rec = null; on = false; commit(); cut = words = 0; if (r) try { r.abort(); } catch (e) { } if (lock) { lock.release().catch(() => { }); lock = null; } ui(); }
-  /* हाथ से दबाया बटन भी बोली जैसा ही काम करता है */
-  const hand = t => { commit(); const r = runAll(base, t, X); cur = r.s; live = r.log; commit(); paint(); r.fx.forEach(act); };
-  $("vm").onclick = () => on ? stop() : start(); $("vu").onclick = () => hand("वापस लो"); $("vp").onclick = () => hand("अगला पेंडल लगाओ"); $("vn").onclick = () => { hand("नई माला बनाओ"); wasClear(); }; $("vs").onclick = store; $("v3").onclick = () => act({ act: "3d" });
-  const box = $("vt"); box.oninput = () => { if (on) stop(); if (!typed) { commit(); cut = words = 0; typed = true; } hear(box.value, ""); }; const done = () => { if (!typed) return; const t = box.value; hear(t, t); typed = false; commit(); cut = words = 0; box.value = ""; $("vh").textContent = ""; }; $("vf").onsubmit = e => { e.preventDefault(); done(); }; box.onblur = done;
-  function close() { if (typed) done(); if (on || rec) stop(); $("say").hidden = true; }
+  function stop() { const r = rec; rec = null; on = false; if (dict && dict.active()) dict.stop().then(settle, () => { }); else { settle(); fresh(); } if (r) try { r.abort(); } catch (e) { } asleep(); ui(); }
+
+  /* ── बटन ── */
+  $("vm").onclick = () => on ? stop() : start(); $("vu").onclick = () => hand("वापस लो"); $("vp").onclick = () => hand("अगला पेंडल लगाओ"); $("vn").onclick = () => { hand("नई माला बनाओ"); saved = null; keep(); }; $("vs").onclick = store; $("v3").onclick = () => act({ act: "3d" });
+  $("vk").onclick = () => { $("vf").hidden = !$("vf").hidden; if (!$("vf").hidden) $("vt").focus(); }; $("vq").onclick = $("vqx").onclick = () => { $("vb").hidden = !$("vb").hidden; };
+  const F = $("vfs"), root = document.documentElement; if (window.claude || !root.requestFullscreen) F.hidden = true; F.onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen().catch(() => { F.hidden = true; });
+  const box = $("vt"); box.oninput = () => { if (!typed) { if (on) stop(); settle(); fresh(); typed = true; } hear(box.value, ""); clearTimeout(hold); }; const done = () => { if (!typed) return; settle(); fresh(); typed = false; box.value = ""; }; $("vf").onsubmit = e => { e.preventDefault(); done(); }; box.onblur = done;
+  function close() { done(); if (on || rec) stop(); if (document.fullscreenElement) document.exitFullscreen(); $("say").hidden = true; }
   $("vx").onclick = close; document.addEventListener("visibilitychange", () => { if (document.hidden && on) stop(); });
-  gestures(c, () => v, () => { follow = false; draw(); }); $("vv").append(zoomBar(() => v, () => { follow = false; draw(); }, () => { const p = place(cur), i = p.o.length - 1; const a = p.P.at(i < 0 ? p.P.L - 26 : p.o[i].s); return [a[0], a[1]]; }));
-  new ResizeObserver(draw).observe($("vv"));
+  gestures(c, () => v, () => { follow = false; draw(); }); $("vv").append(zoomBar(() => v, () => { follow = false; draw(); }, () => { const a = lastAt(26); return [a[0], a[1]]; })); new ResizeObserver(draw).observe($("vv"));
   return { open() {
-    try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.seq) && !cur.seq.length) { saved = o.saved || null; delete o.saved; base = cur = { ...blank(), ...o }; } } catch (e) { }
-    if (!cur.pen) base = cur = { ...cur, pen: q.curPen().id }; if (!cur.seq.length && !cur.h.length) base = cur = { ...cur, sz: q.size() }; lastN = cur.seq.length; follow = true; $("say").hidden = false; $("vw").hidden = true; ui(); paint();
-  }, close, redraw: () => { if (!$("say").hidden) paint(); } };
+    try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.seq) && !cur.seq.length) { saved = o.saved || null; delete o.saved; start0 = base = cur = { ...blank(), ...o }; } } catch (e) { }
+    if (!cur.pen) start0 = base = cur = { ...cur, pen: q.curPen().id }; if (!cur.seq.length && !cur.h.length) start0 = base = cur = { ...cur, sz: q.size() }; lastN = cur.seq.length; follow = true; $("say").hidden = false; $("vw").hidden = $("vb").hidden = true; ui(); paint();
+  }, close, useDict, useAI: z => { ai = z; if (!$("say").hidden) paint(); }, redraw: () => { if (!$("say").hidden) paint(); } };
 }

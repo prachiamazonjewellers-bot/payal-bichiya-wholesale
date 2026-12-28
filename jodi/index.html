@@ -158,25 +158,27 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 <div class="dlg" id="edit" hidden role="dialog" aria-label="डिज़ाइन बदलो"><div class="dh"><h2 id="et"></h2><span style="display:flex;gap:8px;flex:none"><button class="b" id="eu">वापस लो</button><button class="b" id="ex">बंद करो</button></span></div><div id="ew"><canvas id="ec" aria-label="मोती को पकड़कर ऊपर या नीचे सरकाओ"></canvas></div><p id="ei"></p><div id="eb" class="gl"></div><div class="df"><button class="b" id="er" hidden>पहले जैसी</button><button class="b" id="en">नई बनाकर रखो</button><button class="b p" id="es">इसी में सेव करो</button></div></div>
 <div class="dlg" id="gal" hidden role="dialog" aria-label="सब मोती 3D में"><div class="dh"><h2>आपके मोती, 3D में</h2><button class="b" id="galx">बंद करो</button></div><div id="galb"></div></div>
 <style>
-#big{z-index:42}#say{grid-template-rows:auto minmax(0,1fr) auto auto auto}
-#vv{position:relative;overflow:hidden;margin:0 10px;border-radius:26px;background:#fff;touch-action:none}#vc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-#vh{position:absolute;left:10px;right:10px;top:10px;border-radius:20px;padding:8px 14px;font-size:18px;line-height:1.45;font-weight:600;text-align:center;pointer-events:none;background:#f1f4faeb}#vh:empty{display:none}#vh.dim{color:var(--soft);font-weight:400;font-size:16px}
-#vi{font-size:14px;color:var(--soft);text-align:center;padding:8px 16px 4px;line-height:1.45}
-#vb{margin:0 10px;border-radius:28px;padding:10px 12px;display:grid;gap:8px}
-#vl{list-style:none;padding:0;height:71px;overflow:auto;display:grid;align-content:start;gap:1px;font-size:15px}#say #vv .zb{top:auto;bottom:10px;transform:none}#vv .zb button{min-height:44px}#vl:empty{display:none}#vl li:first-child{font-weight:700;font-size:17px}#vl li:not(:first-child){color:var(--soft)}#vl .no{color:#b3261e}
-#vtip{font-size:15px;line-height:1.6;color:var(--soft)}#vtip b{color:var(--ink);display:block}
-#vw{font-size:15px;color:#b3261e;line-height:1.5}
-#vm{min-height:62px;border-radius:31px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(#3d8ff7,var(--blue));box-shadow:inset 0 1px 0 #ffffff80,0 6px 16px #0062d638}#vm svg{width:28px;height:28px}
-#vm.live{background:linear-gradient(#e2584d,#b3261e);animation:vp 1.5s ease-in-out infinite}@media(max-height:700px){#vv .zb button:nth-child(3),#vv .zb button:nth-child(4){display:none}#vl{height:46px}#vi{max-height:3.1em;overflow:auto}}@keyframes vp{50%{box-shadow:inset 0 1px 0 #ffffff80,0 0 0 9px #b3261e2e}}
-#vf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#say .df{flex-wrap:nowrap;gap:6px;padding-top:8px}#say .df .b{padding:0 11px;font-size:15px;flex:1 1 auto}
-@media(min-width:1000px){#say{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) 420px}#say .dh,#say .df{grid-column:1/-1}#vv{grid-row:2/3}#vi{grid-column:1;grid-row:3}#vb{grid-column:2;grid-row:2/4;align-content:end;margin-right:20px}#vl{height:auto;max-height:50vh}}
+#big{z-index:42}#say{grid-template-rows:minmax(0,1fr) auto;background:#fff}
+#vv{position:relative;overflow:hidden;background:#fff;touch-action:none}#vc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#vtop{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;pointer-events:none;z-index:3}#vtop .b{pointer-events:auto;padding:0 14px;font-size:15px}#vtop span{flex:1}
+#say #vv .zb{top:auto;bottom:10px;right:8px;transform:none}#say .zb button{width:46px}#say .zb button:nth-child(3),#say .zb button:nth-child(4){display:none}
+#vbar{padding:6px 10px calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:6px;border-radius:26px 26px 0 0;z-index:4}
+#vh{font-size:18px;line-height:1.4;font-weight:600;text-align:center}#vh:empty{display:none}
+#vd{font-size:15px;line-height:1.4;text-align:center;color:var(--soft)}#vd.no{color:#b3261e}#vd.ai{color:var(--blue);font-weight:600}
+#vw{font-size:15px;color:#b3261e;line-height:1.5;text-align:center}
+#vgo{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:6px}#vgo .i{width:52px;min-height:58px;border-radius:22px;display:grid;justify-items:center;align-content:center;font-size:13px;line-height:1.25;padding:0;color:var(--blue)}#vgo .i svg{width:22px;height:22px}
+#vm{min-height:58px;border-radius:29px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(#3d8ff7,var(--blue));box-shadow:inset 0 1px 0 #ffffff80,0 6px 16px #0062d638;white-space:nowrap}
+#vm.live{background:linear-gradient(#e2584d,#b3261e);animation:vp 1.5s ease-in-out infinite}@keyframes vp{50%{box-shadow:inset 0 1px 0 #ffffff80,0 0 0 7px #b3261e2e}}
+#vf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#vb{position:absolute;left:10px;right:10px;bottom:10px;max-height:80%;overflow:auto;border-radius:28px;padding:16px;display:grid;gap:10px;background:#f6f8fcf5;z-index:5;touch-action:pan-y}#vb h3{font-size:18px}
+#vl{list-style:none;padding:0;font-size:15px;line-height:1.7}#vl .no{color:#b3261e}#vi{font-size:15px;line-height:1.6;color:var(--soft)}
 </style>
-<div class="dlg" id="say" hidden role="dialog" aria-label="बोलकर माला बनाओ"><div class="dh"><h2>बोलकर माला बनाओ</h2><button class="b" id="vx">बंद करो</button></div>
-<div id="vv"><canvas id="vc" aria-label="बनती हुई माला"></canvas><p id="vh" aria-live="off"></p></div><p id="vi"></p>
-<div id="vb" class="gl"><p id="vtip"><b>ऐसे बोलो:</b>18 इंच की माला लगा · S राउंड 4 mm लगा · काला टायर लगा · 3 इंच चिड़ लगा · ये गुच्छा दो बार और लगा · पीछे वाला हटा</p><ul id="vl" aria-live="polite"></ul><p id="vw" hidden></p>
-<button id="vm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span id="vmt"></span></button>
-<form id="vf"><input class="in" id="vt" placeholder="या यहाँ लिखो" aria-label="लिखकर बताओ" autocomplete="off" enterkeyhint="done"><button class="b">लगाओ</button></form></div>
-<div class="df"><button class="b" id="vu">वापस लो</button><button class="b" id="vn">नई</button><button class="b" id="vp">पेंडल बदलो</button><button class="b" id="v3">3D</button><button class="b p" id="vs">सेव करो</button></div></div>
+<div class="dlg" id="say" hidden role="dialog" aria-label="बोलकर माला बनाओ">
+<div id="vv"><canvas id="vc" aria-label="बनती हुई माला"></canvas><div id="vtop"><button class="b" id="vx" aria-label="बंद करो">✕</button><button class="b" id="vfs" aria-label="पूरी स्क्रीन"><svg viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><span></span><button class="b" id="vn">नई</button><button class="b" id="v3">3D</button><button class="b p" id="vs">सेव</button></div>
+<div id="vb" class="gl" hidden><h3>इस माला में</h3><p id="vi"></p><h3>जो-जो किया</h3><ul id="vl"></ul><h3>ऐसे बोल सकते हो</h3><p class="sub" style="margin:0">18 इंच की माला लगा · S राउंड 4 mm लगा · काला टायर लगा · 3 इंच चिड़ लगा · ये गुच्छा दो बार और लगा · पीछे वाला हटा · वापस लो</p><button class="b" id="vqx">बंद करो</button></div></div>
+<div id="vbar" class="gl"><p id="vw" hidden></p><p id="vh"></p><p id="vd" aria-live="polite"></p>
+<form id="vf" hidden><input class="in" id="vt" placeholder="लिखो या कीबोर्ड माइक से बोलो" aria-label="लिखकर बताओ" autocomplete="off" enterkeyhint="done"><button class="b">लगाओ</button></form>
+<div id="vgo"><button class="b i" id="vk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>लिखो</button><button class="b i" id="vu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4.500 9.500 9 5M5 9.500h9a5 5 0 0 1 0 10h-3"/></svg>वापस</button><button id="vm" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span id="vmt"></span></button><button class="b i" id="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 4 10 4 10 0M12 6v3M12 9l5 5-5 7-5-7 5-5Z"/></svg>पेंडल</button><button class="b i" id="vq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>सूची</button></div></div></div>
 <div id="card" hidden role="dialog"><div></div></div>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>

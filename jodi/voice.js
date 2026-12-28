@@ -15,13 +15,17 @@ const MOTI = [
 ], CHID = "काली चिड़|चिड़|चिड़ी|चिड़की|चिड़कि|चीड़|चिढ़|चिर|छिड़|चिट|चिड़ा|पोत|पालिया|chid|chidh", TYRE = "टायर|टाइर|टायरा|टायल|टियर|टाइल|क्रिस्टल|क्रिस्टल मोती|tyre|tire|crystal", PEND = "पेंडल|पेंडेंट|पैंडल|पेंडिल|पेंडुलम|पैंडेंट|पेन्डल|pendal|pendant|pendulum", MALA = "माला|मंगलसूत्र|mala";
 const KNOWN = x => [INCH, MMU, LINE, TIMES, PCS, ADD, DO, DEL, AUX, UNDO, SAVE, CLEAR, AGAIN, GRP, COPY, NEXT, BIG, SMALL, STOP, ZIN, NAYI, FILL, ...Object.values(COLR)].some(q => q.has(x)) || NUM.has(x);
 const lev1 = (a, b) => { if (a === b) return true; const m = a.length, n = b.length; if (Math.min(m, n) < 4 || Math.abs(m - n) > 1) return false; let i = 0; while (i < m && i < n && a[i] === b[i]) i++; return a.slice(i + (m >= n ? 1 : 0)) === b.slice(i + (n >= m ? 1 : 0)); };
+/* एक जैसी आवाज़ वाले अक्षर एक मानो: इ/ई, उ/ऊ, ट/ठ/त, ड/ढ/द, श/स, ऑ/ओ, अनुस्वार */
+const fold = w => w.replace(/[\u0901\u0902\u0903\u094d]/g, "").replace(/[ीि]/g, "ि").replace(/[ूु]/g, "ु").replace(/[ौोॉॊ]/g, "ो").replace(/[ैेॅॆ]/g, "े").replace(/ई/g, "इ").replace(/ऊ/g, "उ").replace(/[औऑ]/g, "ओ").replace(/[ठतथ]/g, "ट").replace(/[ढदध]/g, "ड").replace(/[शष]/g, "स").replace(/[णङञ]/g, "न").replace(/[भव]/g, "ब").replace(/ख/g, "क").replace(/घ/g, "ग").replace(/छ/g, "च").replace(/फ/g, "प");
+const like = (a, b) => lev1(a, b) || a.length > 3 && b.length > 3 && fold(a) === fold(b);
+const HARD = set("बीच पीछे आगे पहले पहला तक साइड तरफ अगल सिर्फ हर सभी दोनों बाकी नहीं मत गलत उल्टा बदल बदलो जितना");
 function dictionary(own) { const L = []; const add = (t, s) => { for (const x of s.split("|")) { const w = norm(x).split(/\s+/).filter(Boolean); if (w.length) L.push([t, w]); } }; for (const [k, s] of MOTI) add({ e: "bead", k }, s); for (const [k, n] of own || []) if (n && !/^\d+$/.test(n)) add({ e: "bead", k }, n.replace(/\d+\s*[×x]\s*\d+/g, "").trim() || "\u0000"); add({ e: "chid" }, CHID); add({ e: "tyre" }, TYRE); add({ e: "pend" }, PEND); add({ e: "mala" }, MALA); return L.sort((a, b) => b[1].length - a[1].length || b[1].join("").length - a[1].join("").length); }
 
 export function parse(text, own) {
-  const w = norm(text).replace(/एम\s*\.?\s*एम\.?/g, " mm ").replace(/m\s*\.\s*m\.?/g, " mm ").replace(/(\d+)\s*(?:×|x|\*|बाय|बाई|by|गुणा)\s*(\d+)/g, " पाइप612 ").replace(/(^|\s)6\s*12(?=\s|$)/g, " पाइप612 ").replace(/["″]/g, " इंच ").replace(/(\d)(?=[^\d.\s])/g, "$1 ").replace(/([^\d.\s])(?=\d)/g, "$1 ").replace(/पाइप 612/g, "पाइप612").replace(/थ्री\s*डी|3\s*d(?![a-z])|3\s*डी/g, " 3dview ").replace(/[,;।|!?()]+/g, " , ").replace(/\.(?!\d)/g, " ").split(/\s+/).filter(Boolean), D = dictionary(own), out = [], bad = [];
+  const w = norm(text).replace(/एम\s*\.?\s*एम\.?/g, " mm ").replace(/m\s*\.\s*m\.?/g, " mm ").replace(/(\d+)\s*(?:×|x|\*|बाय|बाई|by|गुणा)\s*(\d+)/g, " पाइप612 ").replace(/(^|\s)6\s*12(?=\s|$)/g, " पाइप612 ").replace(/["″]/g, " इंच ").replace(/(\d)(?=[^\d.\s])/g, "$1 ").replace(/([^\d.\s])(?=\d)/g, "$1 ").replace(/पाइप 612/g, "पाइप612").replace(/थ्री\s*डी|3\s*d(?![a-z])|3\s*डी/g, " 3dview ").replace(/[,;।|!?()]+/g, " , ").replace(/\.(?!\d)/g, " ").split(/\s+/).filter(Boolean), D = dictionary(own), out = [], bad = []; let sure = true;
   let c = {}, i = 0;
   const has = () => c.e || c.inch || c.mm || c.lines || c.n || c.col || c.grp || c.again || c.next || c.act || c.scale, flush = () => { if (has()) { const { t, ...q } = c; out.push(q); } c = {}; };
-  const numAt = j => { const v = /^\d+(\.\d+)?$/.test(w[j] || "") ? +w[j] : NUM.get(w[j]); return v; }, entAt = j => { for (const fuzzy of [0, 1]) for (const [t, a] of D) if (a.every((x, z) => w[j + z] === x || fuzzy && w[j + z] && !KNOWN(w[j + z]) && lev1(w[j + z], x))) return [t, a.length]; return null; };
+  const numAt = j => { const v = /^\d+(\.\d+)?$/.test(w[j] || "") ? +w[j] : NUM.get(w[j]); return v; }, entAt = j => { for (const fuzzy of [0, 1]) for (const [t, a] of D) if (a.every((x, z) => w[j + z] === x || fuzzy && w[j + z] && !KNOWN(w[j + z]) && like(w[j + z], x))) return [t, a.length, fuzzy]; return null; };
   const colAt = j => { for (const k in COLR) if (COLR[k].has(w[j])) return k; return null; };
   const entSoon = j => { for (let z = 0; z < 7 && j < w.length; z++, j++) { if (entAt(j) || w[j] === "पाइप612") return true; if (!FILL.has(w[j]) && !colAt(j) && numAt(j) === undefined && !MMU.has(w[j]) && !INCH.has(w[j]) && !LINE.has(w[j])) return false; } return false; };
   const near = j => entAt(j) || colAt(j) && entAt(j + 1), KA = /^(का|की|के|वाला|वाली|वाले)$/;
@@ -42,12 +46,13 @@ export function parse(text, own) {
       }
       if (c.e && fresh) flush(); if (c.e === "pend") c.no = n; else c.n = n; i++; continue;
     }
-    const ent = entAt(i); if (ent) { const [t, l] = ent; if (c.e === "bead" && t.e === "bead" && c.k === "sjali" && t.k === "piperg") { c.k = "piperg"; i += l; continue; }
+    if (HARD.has(x)) sure = false;
+    const ent = entAt(i); if (ent) { const [t, l] = ent; if (ent[2]) sure = false; if (c.e === "bead" && t.e === "bead" && c.k === "sjali" && t.k === "piperg") { c.k = "piperg"; i += l; continue; }
       if (/^की$|^के$/.test(w[i + l] || "") && w[i + l + 1] === norm("जगह")) { flush(); c.from = t.e === "bead" ? t.k : t.e; i += l + 2; continue; }
       if (c.e || c.act) flush(); Object.assign(c, t); i += l; if (t.e === "chid" && l === 2) c.col = "black"; continue; }
     const col = colAt(i); if (col) { if (c.e && (c.col || entSoon(i + 1))) flush(); c.col = col; i++; continue; }
     const skip = () => { i++; while (AUX.has(w[i]) && !(INCH.has(w[i + 1]) || MMU.has(w[i + 1]) || LINE.has(w[i + 1]) || TIMES.has(w[i + 1])) && !(entSoon(i + 1) && !ADD.has(w[i - 1]) && !DEL.has(w[i - 1]) && !DO.has(w[i - 1]))) i++; };
-    if (DEL.has(x)) { c.act = "del"; if (c.no === undefined && c.n && !c.e) c.cnt = c.n; skip(); flush(); continue; }
+    if (DEL.has(x)) { if (w[i - 1] === norm("वाला") && w[i - 2] === norm("पीछे")) sure = !bad.length; c.act = "del"; if (c.no === undefined && c.n && !c.e) c.cnt = c.n; skip(); flush(); continue; }
     if (UNDO.has(x)) { flush(); out.push({ act: "undo" }); i++; while (/^(लो|ले|जा|जाओ|करो|कर)$/.test(w[i] || "") || AUX.has(w[i])) i++; continue; }
     if (SAVE.has(x)) { flush(); out.push({ act: "save" }); i++; while (DO.has(w[i]) || AUX.has(w[i])) i++; continue; }
     if (x === norm("लिस्ट")) { flush(); out.push({ act: "list" }); i++; while (FILL.has(w[i]) || ADD.has(w[i]) || AUX.has(w[i])) i++; continue; }
@@ -63,7 +68,7 @@ export function parse(text, own) {
     if (ADD.has(x) || DO.has(x) || x === norm("बदल") || x === norm("बदलो")) { if (x.startsWith(norm("बदल"))) c.chg = 1; if (DO.has(x)) c.do = 1; if (!has() && ADD.has(x)) { i++; while (AUX.has(w[i])) i++; continue; } skip(); flush(); continue; }
     if (!FILL.has(x) && !AUX.has(x) && x.length > 1) { if (c.e === "pend" || w.slice(i + 1, i + 3).some((_, z) => { const t = entAt(i + 1 + z); return t && t[0].e === "pend"; })) c.words = [...(c.words || []), x]; else bad.push(x); } i++;
   }
-  flush(); return { cmds: out, bad };
+  flush(); return { cmds: out, bad, sure: sure && !bad.length };
 }
 
 /* हालत: {sz, col, lines, pen, ps, seq:[{t:'b',k,c,mm} | {t:'c',in}], h:[पुरानी]}; seq पेंडल से ऊपर की तरफ */
@@ -102,5 +107,6 @@ export function run(s, c, X) {
   if (c.mm && last && last.t === "b") { if (last.mm === c.mm) return ok(s, ""); const seq = [...s.seq.slice(0, -1), { ...last, mm: X.fix(last.k, c.mm) }]; return X.fits(seq, s) ? ok(next({ seq }), "पिछला मोती " + c.mm + " mm किया") : no("इतनी जगह नहीं है"); }
   if (c.col === "red" || c.col === "black") return ok(next({ col: c.col }), CN[c.col] + " चिड़"); return ok(s, "");
 }
-export function runAll(s, text, X, live) { const { cmds, bad } = parse(text, X.own()), log = [], fx = []; const z = cmds[cmds.length - 1]; const lw = norm(text).trim().split(/\s+/).pop();
-  if (live) { if (z && !z.e && !z.act && !(ADD.has(lw) || DO.has(lw) || AUX.has(lw))) cmds.pop(); else if (z && z.n && z.e && (/^\d+$/.test(lw) || NUM.has(lw))) delete z.n; if (bad[bad.length - 1] === lw) bad.pop(); } for (const c of cmds) { const r = run(s, c, X); s = r.s; if (r.t) log.push([r.t, r.err]); if (r.fx) fx.push(r.fx); } return { s, log, fx, bad }; }
+export function runAll(s, text, X, live) { const q0 = parse(text, X.own()), { cmds, bad } = q0; let sure = q0.sure && cmds.length > 0; const log = [], fx = []; const z = cmds[cmds.length - 1]; const lw = norm(text).trim().split(/\s+/).pop();
+  if (live) { if (z && !z.e && !z.act && !(ADD.has(lw) || DO.has(lw) || AUX.has(lw))) cmds.pop(); else if (z && z.n && z.e && (/^\d+$/.test(lw) || NUM.has(lw))) delete z.n; if (bad[bad.length - 1] === lw) bad.pop(); } for (const c of cmds) { const r = run(s, c, X); s = r.s; if (r.t) log.push([r.t, r.err]); if (r.err || !r.t) sure = false; if (r.fx) fx.push(r.fx); } return { s, log, fx, bad, sure }; }
+export const ended = t => { const x = norm(t).replace(/[।.,!?|]+/g, " ").trim().split(/\s+/).pop(); return ADD.has(x) || DO.has(x) || DEL.has(x) || x === "दो" || x === "दे" || x === "लो"; };

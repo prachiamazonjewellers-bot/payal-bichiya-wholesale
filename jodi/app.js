@@ -26,6 +26,8 @@ async function flush() {
 async function connect() {
   if (!window.claude || !window.claude.use) return;
   window.claude.use("downloads").then(d => { dl = d; $("zd").hidden = !d; }).catch(() => { });
+  window.claude.use("dictation").then(d => { if (d) SAY.useDict(d); }).catch(() => { });
+  window.claude.use("sample").then(d => { if (d) SAY.useAI(d); }).catch(() => { });
   window.claude.use("assets").then(a => { assets = a; }).catch(() => { });
   try { db = await window.claude.use("db"); } catch (e) { } if (!db) return;
   for (const c of COLS) db.collection(c).onSnapshot(sn => {
@@ -302,7 +304,7 @@ function itemCard(x) {
 const newView = () => ({ z: 1, x: 0, y: 0 });
 async function scene(c, v, p, pen, mark) {
   const r = c.parentElement.getBoundingClientRect(), w = Math.round(r.width * DPR), h = Math.round(r.height * DPR), im = await load(pen).ready; if (!w || !h) return; const g2 = geo(pen); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-  v.k = Math.min(h * .94 / (H + g2.h - g2.ay), w * .8 / W); v.oy = (h - (H + g2.h - g2.ay) * v.k) / 2 - h / 2; v.w = w; v.h = h; v.g = g2; const lx = w * v.z * .5, ly = h * v.z * .5; v.x = clamp(v.x, -lx, lx); v.y = clamp(v.y, -ly, ly);
+  v.k = Math.min(h * .94 / (H + g2.h - g2.ay), w * (v.fit || .8) / W); v.oy = (h - (H + g2.h - g2.ay) * v.k) / 2 - h / 2; v.w = w; v.h = h; v.g = g2; const lx = w * v.z * .5, ly = h * v.z * .5; v.x = clamp(v.x, -lx, lx); v.y = clamp(v.y, -ly, ly);
   const x = c.getContext("2d"), K = v.k * v.z; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.translate(w / 2 + v.x, h / 2 + v.y + v.oy * v.z); x.scale(K, K); x.imageSmoothingQuality = "high"; if (im) x.drawImage(im, -g2.ax, H - g2.ay, g2.w, g2.h); drawMala(x, p, g2.gap, K, SZ, mark);
 }
 const toScene = (c, v, e) => { const r = c.getBoundingClientRect(), K = v.k * v.z; return [((e.clientX - r.left) * DPR - v.w / 2 - v.x) / K, ((e.clientY - r.top) * DPR - v.h / 2 - v.y - v.oy * v.z) / K]; };

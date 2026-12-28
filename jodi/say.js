@@ -3,11 +3,11 @@
 import { runAll, blank, norm, ended } from "./voice.js";
 export function setup(q) {
   const { $, el, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT, off, sizeTo, openBig, save, still, okPat } = q;
-  const KEY = "prachi-say", TOP = 15, SR = window.SpeechRecognition || window.webkitSpeechRecognition, droid = /Android/i.test(navigator.userAgent), c = $("vc"), v = newView(); v.fit = .96;
+  const KEY = "prachi-say", TOP = 15, SR = window.SpeechRecognition || window.webkitSpeechRecognition, droid = /Android/i.test(navigator.userAgent), c = $("vc"), v = newView(); v.pad = 50; v.meter = t => hand(t + " इंच की माला");
   let start0 = blank(), base = start0, cur = base, ph = [], old = [], live = [], cut = 0, words = 0, saved = null, on = false, rec = null, follow = true, lock = null, lastN = 0, typed = false, fails = 0, full = "", hold = 0, dict = null, ai = null, aiNo = "", asking = false, ctl = null, D = "";
   const split = t => t.trim().split(/\s+/).filter(Boolean), core = ({ h, ...z }) => z;
   const penOf = s => { const b = BOT().find(x => x.id === s.pen) || q.curPen(); return s.ps ? { ...b, s: s.ps } : b; };
-  const unit = s => { const P = pathOf(geo(penOf(s)).gap, s.sz); return [P, P.L / (s.sz / 2)]; };
+  const unit = s => { const P = pathOf(geo(penOf(s)).gap, s.sz, true); return [P, P.L / (s.sz / 2)]; };
   const place = s => { const [P, u] = unit(s), o = []; let a = 1; for (const z of s.seq) { const l = z.t === "c" ? z.in * u : len(z); if (z.t === "b") o.push({ k: z.k, c: z.c, mm: z.mm, s: P.L - a - l / 2 }); a += l; } return { P, o, a }; };
   const X = {
     own: () => kinds().map(k => [k, kindOf(k).n]), mm: defMm, fix: (k, m) => k !== "xt" && noMm(k) ? defMm(k) : m,
@@ -21,7 +21,7 @@ export function setup(q) {
   /* ── चित्र ── */
   let dq = 0, hot = 0, ht = 0; const draw = () => { cancelAnimationFrame(dq); dq = requestAnimationFrame(async () => { if ($("say").hidden) return; sizeTo(cur.sz); await scene(c, v, pat(cur), penOf(cur), hot && cur.seq.length ? new Set([0]) : null); }); };
   const lastAt = d => { const p = place(cur), i = p.o.length - 1; return p.P.at(i < 0 ? p.P.L - d : p.o[i].s); };
-  const focus = () => { if (!follow || !v.k) return; const a = lastAt(12); zoomTo(v, 1.45, a[0] * .3, a[1] - 14); };
+  const focus = () => { if (!follow || !v.k) return; const a = lastAt(12); zoomTo(v, 1.7, 0, a[1] - 10); };
   function paint() {
     const n = cur.seq.length; if (n !== lastN) { hot = 1; clearTimeout(ht); ht = setTimeout(() => { hot = 0; draw(); }, 1400); lastN = n; focus(); }
     const all = [...old, ...ph.flatMap(z => z.log || []), ...live].filter(z => z[0]), z = all[all.length - 1], L = $("vl"); L.textContent = ""; for (const [t, e] of all.slice(-14).reverse()) L.append(el("li", e ? "no" : "", t));
@@ -61,7 +61,7 @@ export function setup(q) {
 माला: seq एक तरफ की सूची है। पहला दाना पेंडल से सटा हुआ, फिर ऊपर गले की तरफ। दूसरी तरफ अपने आप वैसी ही बनती है। "लगा", "उसके पास", "उसके बाद", "उसके ऊपर" = सूची के अंत में जोड़ो। "नीचे लगा": माला खाली हो तो पहला दाना; भरी हो और वह साफ़ कहे कि पेंडल के पास या सबसे नीचे, तो सूची की शुरुआत में।
 seq के टुकड़े: "किस्म:mm" मोती। "xt.black:4", "xt.red:4", "xt.silver:4" काला, लाल, सिल्वर टायर (कटिंग वाला क्रिस्टल)। "c:इंच" बीच में उतनी चिड़; नाप न बोले तो c:1.5। सूची के बाद बची जगह अपने आप चिड़ से भरती है।
 मोती की किस्में: ${kinds().map(k => k + " = " + kindOf(k).n + (noMm(k) ? " (एक ही साइज, " + defMm(k) + ")" : " (आम " + defMm(k) + " mm" + (Array.isArray(kindOf(k).sizes) ? ", मिलते हैं " + kindOf(k).sizes.join("/") : "") + ")")).join("; ")}। "एस कट" = round। mm न बोले तो: वही किस्म माला में लगी हो तो उसका mm, नहीं तो आम mm।
-गुच्छा = चिड़ से अलग हुए लगातार मोती। sz: 18, 24 या 30 इंच। lines: चिड़ की लाइन, 1 से 6। col: चिड़ का रंग, black या red।
+गुच्छा = चिड़ से अलग हुए लगातार मोती। sz: 18, 24, 27, 30 या 36 इंच। lines: चिड़ की लाइन, 1 से 6। col: चिड़ का रंग, black या red।
 पेंडल: ${BOT().map(b => b.c + " " + b.n).join("; ")}
 
 अभी की हालत: ${brief(s)}
@@ -74,14 +74,14 @@ penScale: पेंडल बड़ा या छोटा करना हो �
   function fromAI(o, s) {
     if (!o || !Array.isArray(o.seq)) throw new Error("bad"); const seq = o.seq.slice(0, 120).map(z => { const m = String(z).match(/^([\w-]+?)(?:\.(black|red|silver))?:(\d+(?:\.\d+)?)$/); if (!m || m[1] !== "c" && m[1] !== "xt" && !kinds().includes(m[1])) throw new Error("bad"); return m[1] === "c" ? { t: "c", in: Math.max(.2, Math.min(14, +m[3])) } : { t: "b", k: m[1], c: m[1] === "xt" ? m[2] || "black" : "", mm: X.fix(m[1], Math.max(2, Math.min(14, +m[3]))) }; });
     const text = String(o.note || "हो गया").slice(0, 110); if (o.ask === true) return { s, note: text, err: 1, fx: [] };
-    const b = BOT().find(x => x.c === o.pen), g = { ...s, sz: [18, 24, 30].includes(o.sz) ? o.sz : s.sz, lines: Math.max(1, Math.min(6, Math.round(o.lines) || s.lines)), col: o.col === "red" ? "red" : o.col === "black" ? "black" : s.col, seq }; if (b && b.id !== penOf(s).id) { g.pen = b.id; g.ps = null; }
+    const b = BOT().find(x => x.c === o.pen), g = { ...s, sz: [18, 24, 27, 30, 36].includes(o.sz) ? o.sz : s.sz, lines: Math.max(1, Math.min(6, Math.round(o.lines) || s.lines)), col: o.col === "red" ? "red" : o.col === "black" ? "black" : s.col, seq }; if (b && b.id !== penOf(s).id) { g.pen = b.id; g.ps = null; }
     if (o.penScale > .3 && o.penScale < 3 && o.penScale !== 1) g.ps = Math.max(.35, Math.min(2.2, penOf(g).s * o.penScale)); if (!X.fits(seq, g)) return { s, note: "माला भर गई, इतनी जगह नहीं है", err: 1, fx: [] };
     const fx = ["save", "list", "3d", "stop"].includes(o.act) ? [{ act: o.act }] : o.act === "all" ? [{ act: "zoom", z: "all" }] : []; if (JSON.stringify(core(g)) === JSON.stringify(core(s))) return { s, note: text, fx }; g.h = [...s.h.slice(-60), core(s)]; return { s: g, note: text, fx };
   }
 
   /* ── काम ── */
   function act(f) {
-    if (f.act === "stop") { stop(); toast("सुनना बंद"); } else if (f.act === "zoom") { if (f.z === "all") { follow = false; zoomTo(v, 1, 0, 0); } else { follow = f.z === "in"; const a = lastAt(12); zoomTo(v, v.z * (follow ? 1.6 : .6), a[0] * .45, a[1]); } draw(); }
+    if (f.act === "stop") { stop(); toast("सुनना बंद"); } else if (f.act === "zoom") { if (f.z === "all") { follow = false; zoomTo(v, 1, 0, 0); } else { follow = f.z === "in"; const a = lastAt(12); zoomTo(v, v.z * (follow ? 1.6 : .6), 0, a[1]); } draw(); }
     else if (f.act === "save") store(); else if (f.act === "list") { if (store()) { close(); save(); } } else if (f.act === "3d") { if (store()) { stop(); openBig(); } }
   }
   function store() {
@@ -128,7 +128,7 @@ penScale: पेंडल बड़ा या छोटा करना हो �
   const box = $("vt"); box.oninput = () => { if (!typed) { if (on) stop(); settle(); fresh(); typed = true; } hear(box.value, ""); clearTimeout(hold); }; const done = () => { if (!typed) return; settle(); fresh(); typed = false; box.value = ""; }; $("vf").onsubmit = e => { e.preventDefault(); done(); }; box.onblur = done;
   function close() { done(); if (on || rec) stop(); if (document.fullscreenElement) document.exitFullscreen(); $("say").hidden = true; }
   $("vx").onclick = close; document.addEventListener("visibilitychange", () => { if (document.hidden && on) stop(); });
-  gestures(c, () => v, () => { follow = false; draw(); }); $("vv").append(zoomBar(() => v, () => { follow = false; draw(); }, () => { const a = lastAt(26); return [a[0], a[1]]; })); new ResizeObserver(draw).observe($("vv"));
+  gestures(c, () => v, () => { follow = false; draw(); }); $("vv").append(zoomBar(() => v, () => { follow = false; draw(); }, () => { const a = lastAt(26); return [0, a[1]]; })); new ResizeObserver(draw).observe($("vv"));
   return { open() {
     try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.seq) && !cur.seq.length) { saved = o.saved || null; delete o.saved; start0 = base = cur = { ...blank(), ...o }; } } catch (e) { }
     if (!cur.pen) start0 = base = cur = { ...cur, pen: q.curPen().id }; if (!cur.seq.length && !cur.h.length) start0 = base = cur = { ...cur, sz: q.size() }; lastN = cur.seq.length; follow = true; $("say").hidden = false; $("vw").hidden = $("vb").hidden = true; ui(); paint();

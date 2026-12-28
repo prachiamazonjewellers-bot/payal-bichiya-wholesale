@@ -1,4 +1,4 @@
-import { KIND, drawMala, pathOf, beads, len, icon, ready, setOwn, kindOf, kinds, defMm, hOf, wOf, SIZES, MM, COL, XT } from "./mala.js";
+import { KIND, drawMala, pathOf, beads, len, icon, ready, setOwn, kindOf, kinds, defMm, hOf, wOf, SIZES, IN, MM, COL, XT } from "./mala.js";
 import { MALA, PENDAL } from "./data.js";
 import { setup } from "./say.js";
 const $ = i => document.getElementById(i), mod = (a, n) => ((a % n) + n) % n, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -169,7 +169,7 @@ function show() {
   if (!spinning && open && open !== "make") render();
 }
 const mark = () => document.querySelectorAll("[data-z]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.z === SZ));
-function size(z) { setSz(z); mark(); layout(); show(); if (!$("big").hidden && !V.spec.solo) openBig(); }
+function size(z) { if (E && !$("edit").hidden) return eSize(z); setSz(z); mark(); layout(); show(); if (!$("big").hidden && !V.spec.solo) openBig(); }
 $("sz").onclick = $("zsz").onclick = e => { const b = e.target.closest("button"); if (b && !spinning) size(+b.dataset.z); }; mark();
 $("hT").onclick = () => { A.hold = !A.hold; show(); }; $("hB").onclick = () => { B.hold = !B.hold; show(); };
 const tog = x => { put("off", x.id, S.off[x.id] ? null : { on: 1 }); show(); };
@@ -221,7 +221,7 @@ async function zLoop() { if (Z.on) return; Z.on = true; let t = performance.now(
 const zv = $("zc"); zv.onpointerdown = e => { Z.drag = true; Z.x = e.clientX; Z.b = Z.a; zv.setPointerCapture(e.pointerId); zLoop(); }; zv.onpointermove = e => { if (Z.drag) Z.a = clamp(Z.b + (e.clientX - Z.x) / 160, -1, 1); }; zv.onpointerup = zv.onpointercancel = () => { Z.drag = false; Z.v = 0; zLoop(); };
 $("zoom").onclick = openBig; $("ze").onclick = () => { $("big").hidden = true; openEdit(cur(A)); }; $("bE").onclick = () => { if (!spinning) openEdit(cur(A)); }; $("bC").onclick = () => openAdd(); $("zx").onclick = () => { $("big").hidden = true; if (V.spec.back) openGal(); if (V.api) V.api.stop(); };
 /* website पर डाउनलोड सीधे, Claude में उसके अपने रास्ते से */
-const keepFile = async f => { if (dl) return dl.save(f); const a = el("a"); a.href = URL.createObjectURL(f.data); a.download = f.filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
+const keepFile = async f => { if (dl) return dl.save(f); if (window.PrachiApp) { const u = await new Promise((k, no) => { const q = new FileReader(); q.onload = () => k(q.result); q.onerror = no; q.readAsDataURL(f.data); }); window.PrachiApp.savePhoto(f.filename, u.split(",")[1]); toast("फ़ोटो गैलरी में सेव हो गई"); return; } const a = el("a"); a.href = URL.createObjectURL(f.data); a.download = f.filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
 if (!window.claude) $("zd").hidden = false;
 $("zd").onclick = async () => {
   if (V.tab === "3d") { const bl = await V.api.photo(); try { await keepFile({ filename: "mangalsutra-3d.jpg", data: bl }); } catch (e) { toast("फ़ोटो सेव नहीं हुई"); } return; }
@@ -304,8 +304,19 @@ function itemCard(x) {
 const newView = () => ({ z: 1, x: 0, y: 0 });
 async function scene(c, v, p, pen, mark) {
   const r = c.parentElement.getBoundingClientRect(), w = Math.round(r.width * DPR), h = Math.round(r.height * DPR), im = await load(pen).ready; if (!w || !h) return; const g2 = geo(pen); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-  v.k = Math.min(h * .94 / (H + g2.h - g2.ay), w * (v.fit || .8) / W); v.oy = (h - (H + g2.h - g2.ay) * v.k) / 2 - h / 2; v.w = w; v.h = h; v.g = g2; const lx = w * v.z * .5, ly = h * v.z * .5; v.x = clamp(v.x, -lx, lx); v.y = clamp(v.y, -ly, ly);
-  const x = c.getContext("2d"), K = v.k * v.z; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.translate(w / 2 + v.x, h / 2 + v.y + v.oy * v.z); x.scale(K, K); x.imageSmoothingQuality = "high"; if (im) x.drawImage(im, -g2.ax, H - g2.ay, g2.w, g2.h); drawMala(x, p, g2.gap, K, SZ, mark);
+  /* हर साइज एक ही पैमाने पर: मीटर में 36 तक सब दिखें, इसलिए 18 सच में छोटी और 36 सच में लंबी दिखती है */
+  const HS = pathOf(g2.gap, SZ, true).H, top = HS - 36 * IN - 26, tot = 36 * IN + 26 + g2.h - g2.ay; v.hh = HS;
+  const pd = (v.pad || 6) * DPR, ha = h - pd - 8 * DPR; v.k = Math.min(ha / tot, w * .8 / Math.max(60, g2.w)); v.oy = pd + (ha - tot * v.k) / 2 - h / 2 - top * v.k; v.w = w; v.h = h; v.g = g2; const lx = w * v.z * .5, ly = h * v.z; v.x = clamp(v.x, -lx, lx); v.y = clamp(v.y, -ly, ly);
+  const x = c.getContext("2d"), K = v.k * v.z; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); meter(c, x, v, K, w, h, HS); x.translate(w / 2 + v.x, h / 2 + v.y + v.oy * v.z); x.scale(K, K); x.imageSmoothingQuality = "high"; if (im) x.drawImage(im, -g2.ax, HS - g2.ay, g2.w, g2.h); drawMala(x, p, g2.gap, K, SZ, mark, true);
+}
+/* साइड का मीटर: पेंडल के सिरे से ऊपर. निशान पर दबाओ तो माला उस साइज की */
+function meter(c, x, v, K, w, h, HS) {
+  const box = c.parentElement, D = DPR, y = s => h / 2 + v.y + v.oy * v.z + (HS - 4 - s * IN) * K, X = 10 * D; let m = box.querySelector(".mt");
+  if (!m) { m = el("div", "mt"); for (const s of SIZES) { const b = btn(s + "″", 0, () => (v.meter || size)(s)); b.dataset.s = s; b.setAttribute("aria-label", s + " इंच"); m.append(b); } box.append(m); }
+  x.fillStyle = "#dfe4ee"; x.fillRect(X, y(36), 3 * D, y(0) - y(36)); x.fillStyle = "#0062d6"; x.fillRect(X, y(SZ), 3 * D, y(0) - y(SZ)); x.fillStyle = "#8d93a5";
+  for (let s = 0; s <= 36; s++) { const big = SIZES.includes(s), mid = s % 6 === 0; x.fillRect(X + 3 * D, y(s) - D / 2, (big ? 13 : mid ? 10 : 5) * D, D); }
+  const cx = w / 2 + v.x; x.strokeStyle = "#0062d6"; x.lineWidth = D; x.setLineDash([4 * D, 4 * D]); x.beginPath(); x.moveTo(X + 56 * D, y(SZ)); x.lineTo(cx - 22 * K, y(SZ)); x.stroke(); x.setLineDash([]);
+  for (const b of m.children) { const s = +b.dataset.s; const bh = clamp(3 * IN * K / D, 20, 34); b.style.height = bh + "px"; b.style.fontSize = bh < 28 ? "13px" : ""; b.style.transform = "translateY(" + (y(s) / D - bh / 2) + "px)"; b.setAttribute("aria-pressed", s === SZ); }
 }
 const toScene = (c, v, e) => { const r = c.getBoundingClientRect(), K = v.k * v.z; return [((e.clientX - r.left) * DPR - v.w / 2 - v.x) / K, ((e.clientY - r.top) * DPR - v.h / 2 - v.y - v.oy * v.z) / K]; };
 function zoomTo(v, z, X, Y) { v.z = clamp(z, 1, 9); if (v.z === 1) { v.x = v.y = 0; return; } const K = v.k * v.z; v.x = -X * K; v.y = -Y * K - v.oy * v.z; }
@@ -321,14 +332,14 @@ function gestures(c, view, draw, h = {}) {
 }
 function zoomBar(view, draw, spot) {
   const w = el("div", "zb gl"), go = (z, s) => { const v = view(); zoomTo(v, z, s[0], s[1]); draw(); }, here = () => { const v = view(), K = v.k * v.z; return [-v.x / K, (-v.y - v.oy * v.z) / K]; };
-  const b = (t, l, f) => { const q = btn(t, 0, f); q.setAttribute("aria-label", l); w.append(q); }; b("+", "पास लाओ", () => { const v = view(); go(v.z * 1.6, v.z < 1.1 ? spot() : here()); }); b("−", "दूर करो", () => go(view().z / 1.6, here())); b("मोती", "मोती पास से", () => go(3.6, spot())); b("पेंडल", "पेंडल पास से", () => { const v = view(), g2 = v.g; go(Math.min(v.h * .8 / (g2.h * v.k), v.w * .7 / (g2.w * v.k)), [0, H - g2.ay + g2.h / 2]); }); b("पूरा", "पूरी माला", () => go(1, [0, 0])); return w;
+  const b = (t, l, f) => { const q = btn(t, 0, f); q.setAttribute("aria-label", l); w.append(q); }; b("+", "पास लाओ", () => { const v = view(); go(v.z * 1.6, v.z < 1.1 ? spot() : here()); }); b("−", "दूर करो", () => go(view().z / 1.6, here())); b("मोती", "मोती पास से", () => go(3.6, spot())); b("पेंडल", "पेंडल पास से", () => { const v = view(), g2 = v.g; go(Math.min(v.h * .8 / (g2.h * v.k), v.w * .7 / (g2.w * v.k)), [0, v.hh - g2.ay + g2.h / 2]); }); b("पूरा", "पूरी माला", () => go(1, [0, 0])); return w;
 }
 
 /* ── नई माला ── */
 function addMala(p, n) { const id = uid("m"), c = Math.max(0, ...TOP.map(x => +(x.c.match(/^M-(\d+)$/) || [])[1] || 0)) + 1; put("mala", id, { c: "M-" + String(c).padStart(2, "0"), n, p, ts: Date.now() }); return id; }
 let mkV = newView(), mk = { col: "black", lines: 3, bead: "round", grp: 2, sets: 4, run: 0, xt: "black", mm: 0 }, mkN = "";
 function rMake() {
-  const f = el("div"); f.id = "mk"; const top = el("div", "mtop"), c = el("canvas"), info = el("p", "sub"); c.id = "mkc"; info.style.margin = 0; const box = el("div", "view"); box.append(c, zoomBar(() => mkV, () => dr(), () => { const P = pathOf(geo(cur(B)).gap, SZ), a = P.at(P.L - 26); return [a[0], a[1]]; })); top.append(el("h2", 0, "नई माला बनाओ"), box, info); pan.append(top); gestures(c, () => mkV, () => dr());
+  const f = el("div"); f.id = "mk"; const top = el("div", "mtop"), c = el("canvas"), info = el("p", "sub"); c.id = "mkc"; info.style.margin = 0; const box = el("div", "view"); box.append(c, zoomBar(() => mkV, () => dr(), () => { const P = pathOf(geo(cur(B)).gap, SZ, true), a = P.at(P.L - 26); return [0, a[1]]; })); top.append(el("h2", 0, "नई माला बनाओ"), box, info); pan.append(top); gestures(c, () => mkV, () => dr());
   let dq = 0; const dr = () => { cancelAnimationFrame(dq); dq = requestAnimationFrame(() => { scene(c, mkV, mk, cur(B)); const q = recipe(mk); info.textContent = [q.chid, q.moti, q.cry].filter(Boolean).join(" · "); }); };
   const row = (t, k, o) => { const w = el("div", "f"), s = el("div", "seg"); w.append(el("span", 0, t), s); for (const [v, n] of o) { const b = btn(n, 0, () => { mk = { ...mk, [k]: v }; s.querySelectorAll("button").forEach(z => z.setAttribute("aria-pressed", z === b)); dr(); }); b.setAttribute("aria-pressed", mk[k] === v); s.append(b); } f.append(w); };
   const nums = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => [a + i, String(a + i)]);
@@ -341,7 +352,7 @@ function rMake() {
 /* ── डिज़ाइन बदलो: मोती पकड़कर ऊपर-नीचे ── */
 const ec = $("ec"), TOPS = 15;
 function openEdit(x) {
-  const gap = geo(cur(B)).gap, P = pathOf(gap, SZ); E = { x, P, gap, col: x.p.col, lines: x.p.lines, bead: x.p.bead, xt: x.p.xt, it: beads(x.p, P.L), sel: new Set(), grp: false, un: [], s: cur(B).s, mm: 0, v: newView() };
+  const gap = geo(cur(B)).gap, P = pathOf(gap, SZ, true); E = { x, P, gap, col: x.p.col, lines: x.p.lines, bead: x.p.bead, xt: x.p.xt, it: beads(x.p, P.L), sel: new Set(), grp: false, un: [], s: cur(B).s, mm: 0, v: newView() };
   $("edit").hidden = false; $("et").textContent = x.c + (x.n ? " · " + x.n : ""); E.sel = new Set([E.it.length - 1].filter(i => i >= 0)); $("er").hidden = !x.ed; $("eb").scrollTop = 0; eTools(); eDraw();
 }
 const snap = () => JSON.stringify({ it: E.it, col: E.col, lines: E.lines, s: E.s }), keep = () => { E.un.push(snap()); if (E.un.length > 40) E.un.shift(); };
@@ -358,10 +369,11 @@ function settle(base, sel, c) {
 }
 function apply(n) { if (!n) { toast("माला भर गई, और जगह नहीं है"); return false; } E.sel = new Set(n.map((q, i) => q._ ? i : -1).filter(i => i >= 0)); E.it = n.map(({ _, ...q }) => q); return true; }
 const mids = () => { const a = [...E.sel].sort((p, q) => p - q).map(i => E.it[i]); return a.length ? (a[0].s - len(a[0]) / 2 + a[a.length - 1].s + len(a[a.length - 1]) / 2) / 2 : 0; };
+function eSize(v) { const o = E.P.L; { const t = E; E = null; size(v); E = t; } E.P = pathOf(E.gap, SZ, true); E.it = beads({ items: E.it.map(q => ({ ...q, f: q.s / o })) }, E.P.L); E.sel = new Set(); E.un = []; eTools(); eDraw(); }
 let eQ = 0; const eDraw = () => { cancelAnimationFrame(eQ); eQ = requestAnimationFrame(() => {
   if (!E || $("edit").hidden) return; const b = { ...cur(B), s: E.s }, g2 = geo(b);
-  if (Math.abs(g2.gap - E.gap) > .01) { const f = pathOf(g2.gap, SZ); E.it.forEach(q => { q.s *= f.L / E.P.L; }); E.P = f; E.gap = g2.gap; }
-  scene(ec, E.v, patOf(), b, E.sel); const q = recipe(patOf()); $("ei").textContent = [q.chid, q.moti, q.cry].filter(Boolean).join(" · "); $("eu").disabled = !E.un.length; const n = E.sel.size; document.querySelectorAll("#eb [data-n]").forEach(z => { z.disabled = !n; });
+  if (Math.abs(g2.gap - E.gap) > .01) { const f = pathOf(g2.gap, SZ, true); E.it.forEach(q => { q.s *= f.L / E.P.L; }); E.P = f; E.gap = g2.gap; }
+  if (!E.v.k) scene(ec, E.v, patOf(), b, E.sel).then(() => { if (E && E.v.k) { zoomTo(E.v, 2.4, 0, E.P.at(E.P.L - 34)[1]); eDraw(); } }); else scene(ec, E.v, patOf(), b, E.sel); const q = recipe(patOf()); $("ei").textContent = [q.chid, q.moti, q.cry].filter(Boolean).join(" · "); $("eu").disabled = !E.un.length; const n = E.sel.size; document.querySelectorAll("#eb [data-n]").forEach(z => { z.disabled = !n; });
 }); };
 let ed = null; const eHit = e => { const [X, Y] = toScene(ec, E.v, e); let best = -1, q = 24 * DPR / (E.v.k * E.v.z); E.it.forEach((b, i) => { const a = E.P.at(b.s), d = Math.hypot(Math.abs(X) - a[0], Y - a[1]); if (d < Math.max(q, len(b) * .6) && (best < 0 || d < eHit.d)) { eHit.d = d; best = i; } }); return [best, X, Y]; };
 gestures(ec, () => E && E.v, eDraw, {
@@ -402,10 +414,10 @@ function eTools() {
   const kd = motiRow(KINDS(), (k, c) => mode === "add" || !E.sel.size ? eAdd(k, c) : eSwap(k, c)); kd.append(btn("+ मोती की फ़ोटो", "plus", () => openAdd("moti")));
   const cp = el("div", "mv cp"); for (const [n, f, need] of [["मोती कॉपी", () => eCopy(false), 1], ["पूरा गुच्छा कॉपी", () => eCopy(true), 1], ["पेस्ट", () => ePaste("पेस्ट हुआ, पकड़कर सरकाओ"), 0]]) { const b = btn(n, "b", f); if (need) b.dataset.n = 1; else b.disabled = !clip; cp.append(b); }
   const rg = el("input"); rg.type = "range"; rg.id = "ps"; rg.min = .35; rg.max = 2.2; rg.step = .05; rg.value = E.s; rg.onpointerdown = keep; rg.oninput = () => { E.s = +rg.value; eDraw(); };
-  t.append(seg([[false, "एक मोती"], [true, "पूरा गुच्छा"]], E.grp, v => { E.grp = v; if (E.sel.size) E.sel = v ? cluster([...E.sel][0]) : new Set([[...E.sel][0]]); eDraw(); }), mv, cp, seg([["add", "नया मोती जोड़ो"], ["swap", "चुना मोती बदलो"]], mode, v => { mode = v; }), kd, field("मोती का साइज (mm)", seg([[0, "आम"], ...MM.map(n => [n, String(n)])], E.mm, v => { E.mm = v; if (E.sel.size) eSet(q => ({ ...q, mm: v || defMm(q.k) })); })), field("माला की लंबाई", seg(SIZES.map(n => [n, n + " इंच"]), SZ, v => { const o = E.P.L; size(v); E.P = pathOf(E.gap, SZ); E.it = beads({ items: E.it.map(q => ({ ...q, f: q.s / o })) }, E.P.L); E.sel = new Set(); E.un = []; eDraw(); })),
+  t.append(seg([[false, "एक मोती"], [true, "पूरा गुच्छा"]], E.grp, v => { E.grp = v; if (E.sel.size) E.sel = v ? cluster([...E.sel][0]) : new Set([[...E.sel][0]]); eDraw(); }), mv, cp, seg([["add", "नया मोती जोड़ो"], ["swap", "चुना मोती बदलो"]], mode, v => { mode = v; }), kd, field("मोती का साइज (mm)", seg([[0, "आम"], ...MM.map(n => [n, String(n)])], E.mm, v => { E.mm = v; if (E.sel.size) eSet(q => ({ ...q, mm: v || defMm(q.k) })); })), field("माला की लंबाई", seg(SIZES.map(n => [n, n + " इंच"]), SZ, eSize)),
     field("चिड़ की लाइन", seg([1, 2, 3, 4, 5].map(n => [n, String(n)]), E.lines, v => { keep(); E.lines = v; eDraw(); })), field("चिड़ का रंग", seg([["black", "काली"], ["red", "लाल"]], E.col, v => { keep(); E.col = v; eDraw(); })), field("पेंडल का साइज", rg));
 }
-$("eu").onclick = () => { const o = E.un.pop(); if (!o) return; const v = JSON.parse(o); Object.assign(E, { it: v.it, col: v.col, lines: v.lines, s: v.s }); E.P = pathOf(E.gap, SZ); E.sel = new Set(); eTools(); eDraw(); };
+$("eu").onclick = () => { const o = E.un.pop(); if (!o) return; const v = JSON.parse(o); Object.assign(E, { it: v.it, col: v.col, lines: v.lines, s: v.s }); E.P = pathOf(E.gap, SZ, true); E.sel = new Set(); eTools(); eDraw(); };
 $("ex").onclick = () => { if (E.un.length && !$("ex")._a) { $("ex")._a = 1; $("ex").textContent = "बिना सेव बंद?"; setTimeout(() => { $("ex")._a = 0; $("ex").textContent = "बंद करो"; }, 3000); return; } $("edit").hidden = true; E = null; };
 function eDone(id, m) { const b = cur(B); if (Math.abs(E.s - b.s) > .001) put("name", b.id, { ...(S.name[b.id] || {}), s: E.s }); $("edit").hidden = true; E = null; $("ex")._a = 0; $("ex").textContent = "बंद करो"; rebuild(id); if (!wide.matches) panel(""); toast(m); }
 $("en").onclick = () => { const p = patOf(), n = E.x.fresh ? E.x.n || "मेरी माला" : (E.x.n + " (नई)").slice(0, 50); mkN = ""; A.hold = false; eDone(addMala(p, n), "नई माला बनकर ऊपर आ गई"); };
@@ -489,6 +501,15 @@ function step2() {
 /* ── बोलकर बनाओ ── */
 const SAY = setup({ $, el, btn, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT: () => BOT, off, okPat, still, save, openBig: () => { V.tab = "3d"; openBig(); }, curPen: () => cur(B), size: () => SZ, sizeTo: z => { if (z !== SZ) size(z); }, free: () => { A.hold = B.hold = false; } });
 $("bV").onclick = () => { if (!spinning) SAY.open(); };
+
+/* ── APK: फ़ोन का अपना माइक, और पीछे वाला बटन ── */
+if (window.PrachiApp) {
+  let pa = () => { }, fi = () => { }, st = () => { }, on = false, wait = null;
+  window.prachiVoice = (k, t) => { if (k === "partial") pa({ text: t }); else if (k === "final") fi({ text: t }); else if (k === "on") { on = true; if (wait) wait[0](); wait = null; st({ state: "listening" }); } else { on = false; if (wait) wait[1]({ code: t }); wait = null; st({ state: "idle", reason: t }); } };
+  SAY.useDict({ start: () => new Promise((a, b) => { wait = [a, b]; on = true; window.PrachiApp.listen(JSON.stringify([...kinds().map(k => kindOf(k).n), "काला टायर", "लाल टायर", "चिड़", "गुच्छा", "पेंडल", "माला", "इंच", "mm"])); }), stop: async () => { on = false; window.PrachiApp.quiet(); await new Promise(z => setTimeout(z, 250)); }, active: () => on, onPartial: f => { pa = f; }, onFinal: f => { fi = f; }, onState: f => { st = f; } });
+  $("vfs").hidden = true;
+}
+window.appBack = () => { for (const [i, x] of [["card"], ["big", "zx"], ["gal", "galx"], ["add", "ax"], ["edit", "ex"], ["say", "vx"]]) if (!$(i).hidden) { if (x) $(x).click(); else $(i).hidden = true; return true; } if (open && !wide.matches) { panel(""); return true; } return false; };
 
 /* ── शुरू ── */
 rebuild(); if (wide.matches) panel("list"); wide.addEventListener("change", () => panel(wide.matches ? "list" : ""));

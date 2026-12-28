@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex"><title>मंगलसूत्र जोड़ी मशीन</title>
-<meta name="claude:search" content="A Hindi tool for a jewellery wholesaler: spin through black-bead chains and gold pendants to pair them into a mangalsutra design. Real bead photos in 3 to 10 mm, lengths of 18, 24 and 30 inches, and a 3D view to turn and zoom. Drag single beads up and down to edit a chain, add pendants from the phone camera, hold a side, mark items out of stock, save pairs to an order list and see a map of every pair. Plain light page with iPhone-style liquid glass controls. Also: mix and match, slot machine, jewellery designer.">
+<meta name="claude:search" content="A Hindi tool for a jewellery wholesaler: spin through black-bead chains and gold pendants to pair them into a mangalsutra design. Real bead photos in 3 to 10 mm, lengths of 18, 24, 27, 30 and 36 inches, and a 3D view to turn and zoom. Drag single beads up and down to edit a chain, add pendants from the phone camera, hold a side, mark items out of stock, save pairs to an order list and see a map of every pair. Plain light page with iPhone-style liquid glass controls. Also: mix and match, slot machine, jewellery designer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--bg:#f1f3f8;--ink:#111114;--soft:#55565f;--line:#c9d0df;--blue:#0062d6;--gold:#b8862b;--glass:linear-gradient(145deg,#fffffff0,#ffffff9e);--edge:inset 0 1px 0 #fff,inset 0 -1px 1px #ffffffb0,inset 0 0 0 1px #ffffffc0;--lift:0 8px 24px #283c641f,0 1px 3px #283c6414}
@@ -60,7 +60,7 @@ main{position:relative;overflow:hidden;display:grid;grid-template:minmax(0,1fr) 
   <section id="stage" aria-label="ऊपर माला, नीचे पेंडल">
     <div id="rail"></div>
     <div id="count"><b id="num">0</b><span>जोड़ियाँ</span></div>
-    <div id="sz" class="gl" role="group" aria-label="माला की लंबाई"><button data-z="18">18″</button><button data-z="24">24″</button><button data-z="30">30″</button></div>
+    <div id="sz" class="gl" role="group" aria-label="माला की लंबाई"><button data-z="18">18″</button><button data-z="24">24″</button><button data-z="27">27″</button><button data-z="30">30″</button><button data-z="36">36″</button></div>
     <button class="fab gl" id="bE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 1-4L16.5 4.5a1.8 1.8 0 0 1 2.6 0l.4.4a1.8 1.8 0 0 1 0 2.6L9 18l-4 1ZM14.5 6.5l3 3"/></svg>डिज़ाइन</button><button class="fab gl" id="bC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.6"/></svg>पेंडल</button>
     <button class="fab gl" id="bV"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>बोलो</button>
     <div id="hint">माला या पेंडल को उंगली से सरकाओ</div>
@@ -152,12 +152,13 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 @media(min-width:1000px){#edit{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) 420px}#edit .dh,#edit .df{grid-column:1/-1}#eb{max-height:none;margin-right:20px;grid-column:2;grid-row:2/4}#ei{grid-column:1;grid-row:3}}
 </style>
 <div class="dlg" id="big" hidden role="dialog" aria-label="बड़ा करके देखो"><div class="dh"><h2 id="zt"></h2><button class="b" id="zx">बंद करो</button></div><div id="zv"><canvas id="z3"></canvas><canvas id="zc" hidden></canvas><p id="zmsg" hidden></p>
-<div id="ztop"><div class="seg" id="ztab"><button data-t="3d">3D</button><button data-t="on">पहना हुआ</button></div><div class="seg" id="zsz"><button data-z="18">18″</button><button data-z="24">24″</button><button data-z="30">30″</button></div></div>
+<div id="ztop"><div class="seg" id="ztab"><button data-t="3d">3D</button><button data-t="on">पहना हुआ</button></div><div class="seg" id="zsz"><button data-z="18">18″</button><button data-z="24">24″</button><button data-z="27">27″</button><button data-z="30">30″</button><button data-z="36">36″</button></div></div>
 <div id="zk"><button class="b" data-v="all" data-m>पूरा</button><button class="b" data-v="pen" data-m>पेंडल</button><button class="b" data-v="moti" data-m>मोती</button><button class="b" data-v="back">पीछे</button><button class="b" data-v="in" aria-label="पास लाओ">+</button><button class="b" data-v="out" aria-label="दूर करो">−</button></div></div><div class="df"><button class="b" id="ze">डिज़ाइन बदलो</button><button class="b" id="zd" hidden>फ़ोटो सेव करो</button><button class="b p" id="zs">लिस्ट में डालो</button></div></div>
 <div class="dlg" id="add" hidden role="dialog" aria-label="पेंडल जोड़ो"><div class="dh"><h2 id="ah">नया पेंडल जोड़ो</h2><button class="b" id="ax">बंद करो</button></div><div id="addb"></div><div class="df" id="af"></div></div>
 <div class="dlg" id="edit" hidden role="dialog" aria-label="डिज़ाइन बदलो"><div class="dh"><h2 id="et"></h2><span style="display:flex;gap:8px;flex:none"><button class="b" id="eu">वापस लो</button><button class="b" id="ex">बंद करो</button></span></div><div id="ew"><canvas id="ec" aria-label="मोती को पकड़कर ऊपर या नीचे सरकाओ"></canvas></div><p id="ei"></p><div id="eb" class="gl"></div><div class="df"><button class="b" id="er" hidden>पहले जैसी</button><button class="b" id="en">नई बनाकर रखो</button><button class="b p" id="es">इसी में सेव करो</button></div></div>
 <div class="dlg" id="gal" hidden role="dialog" aria-label="सब मोती 3D में"><div class="dh"><h2>आपके मोती, 3D में</h2><button class="b" id="galx">बंद करो</button></div><div id="galb"></div></div>
 <style>
+.mt{position:absolute;left:24px;top:0;z-index:2}.mt button{position:absolute;left:0;top:0;height:34px;min-width:44px;padding:0 8px;font-size:15px;font-weight:600;border-radius:17px;color:var(--soft);background:#ffffffd0;will-change:transform}.mt button[aria-pressed=true]{background:linear-gradient(#3d8ff7,var(--blue));color:#fff}
 #big{z-index:42}#say{grid-template-rows:minmax(0,1fr) auto;background:#fff}
 #vv{position:relative;overflow:hidden;background:#fff;touch-action:none}#vc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #vtop{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:6px;pointer-events:none;z-index:3}#vtop .b{pointer-events:auto;padding:0 14px;font-size:15px}#vtop span{flex:1}

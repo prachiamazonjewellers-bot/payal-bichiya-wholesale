@@ -2,9 +2,9 @@
    पैटर्न p = {col, lines, bead, grp, sets, run, xt}
    col: black|red · lines: चिड़ की लाइन 1-5 · bead: round|oval|cut|pipe
    grp: एक जगह कितने मोती · sets: एक तरफ कितनी जगह · run: पेंडल के पास लगातार मोती · xt: black|red|silver|none */
-/* लंबाई के हिसाब से माला का आकार (18, 24, 30 इंच) */
-export const SIZES = [18, 24, 30];
-export const hOf = z => 262 * ({ 18: .78, 30: 1.23 }[z] || 1), wOf = z => 190 * ({ 18: .92, 30: 1.08 }[z] || 1);
+/* लंबाई के हिसाब से माला का आकार (18, 24, 27, 30, 36 इंच) */
+export const SIZES = [18, 24, 27, 30, 36];
+export const hOf = z => 262 * ({ 18: .78, 27: 1.15, 30: 1.3, 36: 1.6 }[z] || 1), wOf = z => 190 * ({ 18: .92, 27: 1.04, 30: 1.08, 36: 1.14 }[z] || 1);
 /* मोती की किस्में: फ़ोटो आपके डिज़ाइनों से कटी हैं. ar = लंबाई/चौड़ाई, mm = आम साइज */
 export const KIND = {
   round: { n: "S राउंड", ar: 1, mm: 5, sizes: [3, 4, 5, 6], photo: 1 }, oval: { n: "S ओवल", ar: 1.65, mm: 4, sizes: [3, 4], photo: 1 }, bindi: { n: "बिंदी पारा", ar: .98, mm: 5, sizes: [3, 4, 5], photo: 1 }, dana: { n: "डॉट सी पारा", ar: 1.02, mm: 5, photo: 1 }, fcut: { n: "वी कट पारा", ar: 1.2, mm: 5, sizes: [3, 4, 5, 6], photo: 1 },
@@ -45,16 +45,26 @@ function sprite(kind, col, k, mm) {
 
 /* एक तरफ की लकीर, ऊपर पेच से नीचे पेंडल तक. at(s) = उस दूरी पर जगह और दिशा */
 const PC = new Map();
-export function pathOf(gap, z = 24) { const k = gap.toFixed(2) + z; if (!PC.has(k)) { if (PC.size > 80) PC.clear(); PC.set(k, mkPath(gap, hOf(z), wOf(z))); } return PC.get(k); }
+/* st = सीधी माला: पेच खुला, दोनों लड़ियाँ पास-पास सीधी. इसमें लंबाई नाप के बराबर अनुपात में है (IN इकाई = कुल एक इंच) */
+export const IN = 13.5;
+export function pathOf(gap, z = 24, st) { const k = gap.toFixed(2) + z + (st ? "s" : ""); if (!PC.has(k)) { if (PC.size > 80) PC.clear(); PC.set(k, st ? mkStraight(gap, z) : mkPath(gap, hOf(z), wOf(z))); } return PC.get(k); }
+function mkStraight(gap, z) {
+  const T = 14, a = Math.max(gap / 2, 3.2), H = z * IN + 6, y1 = H - (gap ? 3 : 5), y0 = y1 - z * IN, pts = []; let L = 0, px, py;
+  for (let i = 0; i <= 260; i++) { const y = y0 + (y1 - y0) * i / 260, t = Math.min(1, (y1 - y) / (a > T ? 95 : 42)), e = t * t * (3 - 2 * t), x = a + (T - a) * e; if (i) L += Math.hypot(x - px, y - py); pts.push([L, x, y]); px = x; py = y; }
+  return { H, st: 1, ...along(pts, L) };
+}
 function mkPath(gap, H, W) {
   const end = [Math.max(gap / 2, 3.2), H - (gap ? 3 : 5)], P = [[4, 7], [W * .63, -10], [W * .55, H * .6], end], pts = []; let L = 0, px, py;
   for (let i = 0; i <= 260; i++) {
     const t = i / 260, u = 1 - t, b = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t], X = b.reduce((s, v, j) => s + v * P[j][0], 0), Y = b.reduce((s, v, j) => s + v * P[j][1], 0);
     if (i) L += Math.hypot(X - px, Y - py); pts.push([L, X, Y]); px = X; py = Y;
   }
+  return { H, ...along(pts, L) };
+}
+function along(pts, L) {
   const at = s => { let a = 0, b = 260; s = Math.max(0, Math.min(L, s)); while (b - a > 1) { const m = (a + b) >> 1; if (pts[m][0] <= s) a = m; else b = m; } const A = pts[a], B = pts[b], f = (s - A[0]) / (B[0] - A[0] || 1), dx = B[1] - A[1], dy = B[2] - A[2], d = Math.hypot(dx, dy) || 1; return [A[1] + dx * f, A[2] + dy * f, dx / d, dy / d]; };
   const nearest = (x, y) => { let q = 1e9, r = 0; for (const p of pts) { const d = Math.hypot(p[1] - x, p[2] - y); if (d < q) { q = d; r = p[0]; } } return [r, q]; };
-  return { L, H, at, nearest };
+  return { L, at, nearest };
 }
 export const len = q => dim(q.k, q.mm)[1] * .96;
 /* पैटर्न के मोती: [{k, c, s}] ऊपर से नीचे. p.items हो (हाथ से सजाई माला) तो वही, f = 0..1 */
@@ -84,8 +94,8 @@ export function segments(items, L) {
 }
 
 /* ctx पहले से इस तरह सेट हो कि (0,0) = माला का ऊपरी बीच, 1 इकाई = 1 css px. k = असली पिक्सेल प्रति इकाई */
-export function drawMala(x, p, gap, k, z = 24, mark) {
-  const { L, at } = pathOf(gap, z), items = beads(p, L), segs = segments(items, L);
+export function drawMala(x, p, gap, k, z = 24, mark, st) {
+  const { L, at } = pathOf(gap, z, st), items = beads(p, L), segs = segments(items, L);
   const put = (kind, col, X, Y, ang, mm) => {
     const sp = sprite(kind, col, k, mm), w = sp.width / k, h = sp.height / k;
     for (const m of [1, -1]) { x.save(); x.translate(m * X, Y); if (ang != null) x.rotate(m * ang); x.drawImage(sp, -w / 2, -h / 2, w, h); x.restore(); }
@@ -100,7 +110,11 @@ export function drawMala(x, p, gap, k, z = 24, mark) {
   });
   items.forEach((b, i) => { const q = at(b.s); put(b.k, b.c, q[0], q[1], b.k === "xt" ? null : Math.atan2(q[3], q[2]) - Math.PI / 2, b.mm);
     if (mark && mark.has(i)) for (const m of [1, -1]) { x.beginPath(); x.arc(m * q[0], q[1], len(b) / 2 + 3, 0, 7); x.lineWidth = 1.8; x.strokeStyle = m > 0 ? "#0062d6" : "rgba(0,98,214,.45)"; x.stroke(); } });
-  // पेच
+  // पेच: सीधी माला में खुला, हर लड़ी के सिरे पर उसका आधा
+  if (st) { const [X, Y] = at(0); for (const m of [1, -1]) {
+    const g = x.createLinearGradient(m * X - 5, 0, m * X + 5, 0); g.addColorStop(0, "#8a5a12"); g.addColorStop(.3, "#fff3c0"); g.addColorStop(.6, "#d9a236"); g.addColorStop(1, "#7d4f0c"); x.fillStyle = g; x.beginPath(); x.roundRect(m * X - 4.6, Y - 9, 9.2, 12, 1.8); x.fill(); x.strokeStyle = "rgba(100,60,5,.55)"; x.lineWidth = .7; for (const v of [-6.500, -4.500, .5]) { x.beginPath(); x.moveTo(m * X - 4.4, Y + v); x.lineTo(m * X + 4.4, Y + v); x.stroke(); }
+    x.strokeStyle = "#c08a22"; x.lineWidth = 1.7; x.beginPath(); if (m > 0) x.arc(X, Y - 12, 3.2, 0, 7); else { x.moveTo(-X, Y - 9); x.lineTo(-X, Y - 16); x.arc(-X + 2.6, Y - 16, 2.6, Math.PI, Math.PI * 2.2); } x.stroke();
+  } return; }
   const g = x.createLinearGradient(0, 1, 0, 11); g.addColorStop(0, "#f9e08a"); g.addColorStop(.35, "#fff6cf"); g.addColorStop(.7, "#c88d20"); g.addColorStop(1, "#7d4f0c");
   x.fillStyle = g; x.beginPath(); x.roundRect(-13, 2, 26, 8.4, 1.8); x.fill(); x.strokeStyle = "rgba(100,60,5,.55)"; x.lineWidth = .7; for (const v of [-9, -7, -1, 1, 7, 9]) { x.beginPath(); x.moveTo(v, 2.4); x.lineTo(v, 10); x.stroke(); }
 }

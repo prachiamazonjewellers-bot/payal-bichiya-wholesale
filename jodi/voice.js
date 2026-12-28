@@ -2,7 +2,7 @@
    दोनों शुद्ध हैं: बोलते-बोलते हर बार शुरू की हालत से दोबारा चलता है, इसलिए सुनना सुधरे तो माला भी सुधर जाती है. */
 export const norm = s => String(s).normalize("NFD").replace(/\u093c/g, "").normalize("NFC").replace(/ँ/g, "ं").replace(/[०-९]/g, d => "०१२३४५६७८९".indexOf(d)).toLowerCase();
 const HN = "एक,दो,तीन,चार,पांच,छह,सात,आठ,नौ,दस,ग्यारह,बारह,तेरह,चौदह,पंद्रह,सोलह,सत्रह,अठारह,उन्नीस,बीस,इक्कीस,बाईस,तेईस,चौबीस,पच्चीस,छब्बीस,सत्ताईस,अट्ठाईस,उनतीस,तीस".split(","), NUM = new Map(HN.map((w, i) => [norm(w), i + 1]));
-for (const [n, w] of Object.entries({ .5: "आधा आधी aadha half", 1.5: "डेढ़ dedh", 2.5: "ढाई अढाई dhai", 1.25: "सवा", 1: "ek one", 2: "do two", 3: "teen tin three", 4: "char chaar four", 5: "paanch panch five", 6: "छः छे छ chhe che six", 8: "aath eight", 18: "अट्ठारह अठरा atharah eighteen", 24: "chaubis twentyfour", 30: "tees thirty" })) for (const x of w.split(" ")) NUM.set(norm(x), +n);
+for (const [n, w] of Object.entries({ .5: "आधा आधी aadha half", 1.5: "डेढ़ dedh", 2.5: "ढाई अढाई dhai", 1.25: "सवा", 1: "ek one", 2: "do two", 3: "teen tin three", 4: "char chaar four", 5: "paanch panch five", 6: "छः छे छ chhe che six", 8: "aath eight", 18: "अट्ठारह अठरा atharah eighteen", 24: "chaubis twentyfour", 30: "tees thirty", 27: "सत्ताइस sattais", 36: "छत्तीस छतीस chhattis" })) for (const x of w.split(" ")) NUM.set(norm(x), +n);
 const set = s => new Set(s.split(" ").map(norm));
 const INCH = set("इंच इंची इन्च इंज inch inches इंचेस"), MMU = set("mm एमएम मिमी एमम मम मिलीमीटर millimeter एम.एम"), LINE = set("लाइन लाईन लाइने लाइनें लाइनों लड़ लड़ी लड़ियां line lines"), TIMES = set("बार दफा times"), PCS = set("पीस नग दाना दाने piece pieces");
 const ADD = set("लगा लगाओ लगाना लगाई लगाया लगाए लगाते लगादो लगाव डाल डाली डालो डालना छोड़ छोड़ो जोड़ जोड़ो रख रखो बना बनाओ add laga lagao daal dalo"), DO = set("कर करो करना करदो kar karo"), DEL = set("हटा हटाओ हटादो निकाल निकालो मिटा मिटाओ काट काटो delete remove hata hatao"), AUX = set("दो दे दीजिए देना दीजिये दिया do de"), COLR = { black: set("काला काली काले kala kali black"), red: set("लाल lal red"), silver: set("सिल्वर सफेद चांदी silver white") };
@@ -72,6 +72,7 @@ export function parse(text, own) {
 }
 
 /* हालत: {sz, col, lines, pen, ps, seq:[{t:'b',k,c,mm} | {t:'c',in}], h:[पुरानी]}; seq पेंडल से ऊपर की तरफ */
+const SZS = [18, 24, 27, 30, 36];
 export const blank = (o = {}) => ({ sz: 24, col: "black", lines: 3, pen: null, ps: null, seq: [], h: [], ...o });
 export const GAP = 1.5, CU = .75 * 25.4;                    // बिना नाप की चिड़ (इंच), चित्र में एक इंच
 export function run(s, c, X) {
@@ -91,7 +92,7 @@ export function run(s, c, X) {
   if (c.e === "pend" || (c.next || c.scale) && !c.e) {
     if (c.scale && !c.next) return ok(next({ ps: Math.max(.35, Math.min(2.2, (s.ps || X.ps(s.pen)) * c.scale)) }), "पेंडल " + (c.scale > 1 ? "बड़ा" : "छोटा") + " किया"); const p = X.pend(s.pen, c); return p ? ok(next({ pen: p.id, ps: null }), "पेंडल " + p.c + " " + p.n) : no("ये पेंडल नहीं मिला");
   }
-  if (c.inch && !c.e && [18, 24, 30].includes(c.inch) || c.e === "mala" && c.inch) { if (![18, 24, 30].includes(c.inch)) return no("माला 18, 24 या 30 इंच की होती है"); if (!X.fits(s.seq, { ...s, sz: c.inch })) return no(c.inch + " इंच में इतने मोती नहीं आएँगे"); return ok(next({ sz: c.inch, lines: c.lines || s.lines, col: c.col && c.col !== "silver" ? c.col : s.col }), c.inch + " इंच की माला"); }
+  if (c.inch && !c.e && SZS.includes(c.inch) || c.e === "mala" && c.inch) { if (!SZS.includes(c.inch)) return no("माला 18, 24, 27, 30 या 36 इंच की होती है"); if (!X.fits(s.seq, { ...s, sz: c.inch })) return no(c.inch + " इंच में इतने मोती नहीं आएँगे"); return ok(next({ sz: c.inch, lines: c.lines || s.lines, col: c.col && c.col !== "silver" ? c.col : s.col }), c.inch + " इंच की माला"); }
   if (c.e === "mala") { if (!c.lines && !c.col) return ok(s, ""); return ok(next({ lines: Math.max(1, Math.min(6, c.lines || s.lines)), col: c.col === "red" ? "red" : c.col ? "black" : s.col }), [c.lines && c.lines + " लाइन", c.col && CN[c.col]].filter(Boolean).join(", ") + " माला"); }
   if (c.grp || c.again) {
     const q = s.seq; let e = q.length; while (e && q[e - 1].t === "c") e--; if (!e) return no("पहले एक गुच्छा लगाओ"); let a = e; while (a && q[a - 1].t === "b") a--; const n = Math.max(1, Math.min(12, Math.round(c.n || 1)));

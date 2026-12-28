@@ -504,9 +504,9 @@ $("bV").onclick = () => { if (!spinning) SAY.open(); };
 
 /* ── APK: फ़ोन का अपना माइक, और पीछे वाला बटन ── */
 if (window.PrachiApp) {
-  let pa = () => { }, fi = () => { }, st = () => { }, on = false, wait = null;
-  window.prachiVoice = (k, t) => { if (k === "partial") pa({ text: t }); else if (k === "final") fi({ text: t }); else if (k === "finals") fi({ text: SAY.best(JSON.parse(t)) }); else if (k === "gap") SAY.gap(true); else if (k === "ready") SAY.gap(false); else if (k === "on") { on = true; if (wait) wait[0](); wait = null; st({ state: "listening" }); } else { on = false; if (wait) wait[1]({ code: t }); wait = null; st({ state: "idle", reason: t }); } };
-  SAY.useDict({ start: () => new Promise((a, b) => { wait = [a, b]; on = true; window.PrachiApp.listen(JSON.stringify([...kinds().map(k => kindOf(k).n), "काला टायर", "लाल टायर", "चिड़", "गुच्छा", "पेंडल", "माला", "इंच", "mm"])); }), stop: async () => { on = false; window.PrachiApp.quiet(); await new Promise(z => setTimeout(z, 250)); }, active: () => on, onPartial: f => { pa = f; }, onFinal: f => { fi = f; }, onState: f => { st = f; } });
+  let pa = () => { }, fi = () => { }, st = () => { }, on = false, wait = null, gone = () => { };
+  window.prachiVoice = (k, t) => { if (k === "partial") pa({ text: t }); else if (k === "final") fi({ text: t }); else if (k === "finals") fi({ text: SAY.best(JSON.parse(t)) }); else if (k === "gap") SAY.gap(true); else if (k === "ready") SAY.gap(false); else if (k === "on") { on = true; if (wait) wait[0](); wait = null; st({ state: "listening" }); } else { on = false; gone(); gone = () => { }; if (wait) wait[1]({ code: t }); wait = null; st({ state: "idle", reason: t }); } };
+  SAY.useDict({ start: () => new Promise((a, b) => { wait = [a, b]; on = true; window.PrachiApp.listen(JSON.stringify([...kinds().map(k => kindOf(k).n), "काला टायर", "लाल टायर", "चिड़", "गुच्छा", "पेंडल", "माला", "इंच", "mm"])); }), stop: async () => { on = false; await new Promise(z => { const t = setTimeout(z, 2200); gone = () => { clearTimeout(t); setTimeout(z, 0); }; window.PrachiApp.quiet(); }); }, active: () => on, onPartial: f => { pa = f; }, onFinal: f => { fi = f; }, onState: f => { st = f; } });
   $("vfs").hidden = true;
 }
 window.appBack = () => { for (const [i, x] of [["card"], ["big", "zx"], ["gal", "galx"], ["add", "ax"], ["edit", "ex"], ["teach", "tx"], ["say", "vx"]]) if (!$(i).hidden) { if (x) $(x).click(); else $(i).hidden = true; return true; } if (open && !wide.matches) { panel(""); return true; } return false; };

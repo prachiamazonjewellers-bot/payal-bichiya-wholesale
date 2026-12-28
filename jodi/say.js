@@ -36,7 +36,7 @@ export function setup(q) {
   function paint() {
     const n = cur.seq.length; if (n !== lastN) { hot = 1; clearTimeout(ht); ht = setTimeout(() => { hot = 0; draw(); }, 1400); lastN = n; focus(); }
     const all = [...old, ...ph.flatMap(z => z.log || []), ...live].filter(z => z[0]), z = all[all.length - 1], L = $("vl"); L.textContent = ""; for (const [t, e] of all.slice(-14).reverse()) L.append(el("li", e ? "no" : "", t));
-    const w8 = ph.some(p => p.wait); $("vd").textContent = w8 ? "Claude समझ रहा है…" : z ? (z[1] ? "" : "✓ ") + z[0] : aiNo || (ai ? "जैसे मन करे वैसे बोलो, Claude समझेगा" : "जैसे: S राउंड 4 mm लगा, काला टायर लगा"); $("vd").className = w8 ? "ai" : z && z[1] ? "no" : "";
+    const w8 = ph.some(p => p.wait); $("vd").textContent = w8 ? "Claude समझ रहा है…" : z ? (z[1] ? "" : "✓ ") + z[0] : aiNo || (ai ? "माइक दबाकर रखो और बोलो, Claude समझेगा" : "माइक दबाकर रखो और बोलो: S राउंड 4 mm लगा"); $("vd").className = w8 ? "ai" : z && z[1] ? "no" : "";
     const r = recipe(pat(cur), cur.sz), [P, u] = unit(cur), left = Math.max(0, (P.L - TOP - place(cur).a) / u); $("vraw").textContent = raw.slice(-8).reverse().map(z => "\u201c" + z + "\u201d").join("  ·  ") || "अभी कुछ नहीं"; $("vi").textContent = [cur.sz + " इंच", r.chid, r.moti, r.cry, "एक तरफ " + (Math.round(left * 2) / 2) + " इंच जगह बाकी"].filter(Boolean).join(" · ");
     $("vu").disabled = !cur.h.length; $("vbad").hidden = !last1 || w8 || !!split(full).slice(cut).length; $("vs").disabled = $("v3").disabled = !place(cur).o.length; draw();
   }
@@ -109,16 +109,18 @@ penScale: पेंडल बड़ा या छोटा करना हो �
   /* ── माइक ── */
   const NOMIC = "यहाँ सीधा माइक नहीं चलता। नीचे के डिब्बे में कीबोर्ड का माइक दबाकर बोलो, माला वैसे ही बनेगी।";
   const awake = () => { try { navigator.wakeLock.request("screen").then(l => { if (on) lock = l; else l.release(); }, () => { }); } catch (e) { } }, asleep = () => { if (lock) { lock.release().catch(() => { }); lock = null; } };
-  function ui() { $("vm").classList.toggle("live", on); $("vm").setAttribute("aria-pressed", on); $("vmt").textContent = on ? "सुन रहा हूँ" : "बोलो"; if (on && !$("vh").textContent) $("vh").textContent = "बोलिए…"; if (!on) $("vh").textContent = ""; }
+  function ui() { $("vm").classList.toggle("live", on); $("vm").setAttribute("aria-pressed", on); $("vmt").textContent = on ? (held ? "बोलते रहो…" : "सुन रहा हूँ") : "दबाकर बोलो"; if (on && !$("vh").textContent) $("vh").textContent = "बोलिए…"; if (!on) $("vh").textContent = ""; }
   function blocked(m) { on = false; asleep(); ui(); $("vw").hidden = false; $("vw").textContent = m; if (/कीबोर्ड/.test(m)) $("vf").hidden = false; }
-  function start() {
-    $("vw").hidden = true; fails = 0;
-    if (dict) {
+  let held = false, viaSR = false, endT = 0;
+  function start(noDict) {
+    $("vw").hidden = true; fails = 0; clearTimeout(endT); viaSR = !!noDict; if (rec) { const z = rec; rec = null; try { z.abort(); } catch (e) { } }
+    if (dict && !noDict) {
       const p = dict.start({ language: "hi" }); settle(); fresh(); on = true; ui();
-      p.then(awake, e => { const k = e && e.code; if (k === "stopped") return; if (k === "unavailable") { dict = null; return blocked(SR ? "माइक एक बार और दबाओ।" : NOMIC); } blocked(k === "not_granted" ? "माइक की इजाज़त नहीं मिली। Chrome में माइक चालू करो, या कीबोर्ड के माइक से बोलो।" : k === "dismissed" ? "माइक फिर दबाओ और Allow करो।" : "माइक शुरू नहीं हुआ, फिर दबाओ।"); }); return;
+      p.then(awake, e => { const k = e && e.code; if (k === "stopped") return; if (k === "no_gesture" && SR) { noTouch = true; if (held) return start(true); return blocked("माइक फिर दबाओ।"); } if (k === "unavailable") { dict = null; return blocked(SR ? "माइक एक बार और दबाओ।" : NOMIC); } blocked(k === "not_granted" ? "माइक की इजाज़त नहीं मिली। Chrome में माइक चालू करो, या कीबोर्ड के माइक से बोलो।" : k === "dismissed" ? "माइक फिर दबाओ और Allow करो।" : "माइक शुरू नहीं हुआ, फिर दबाओ।"); }); return;
     }
     if (!SR) return blocked(NOMIC); on = true; settle(); fresh(); ui(); listen(); awake();
   }
+  let noTouch = false;
   function useDict(d) {
     dict = d; d.onPartial(({ text }) => { if (!typed && text) hear(D + " " + text, D); }); d.onFinal(({ text }) => { if (!typed) { D += " " + text; hear(D, D); } });
     d.onState(({ state, reason }) => { if (state !== "idle" || !on) return; on = false; settle(); asleep(); ui(); if (reason !== "stopped" && reason !== "viewer_stopped" && reason !== "hidden" && reason !== "not_granted" && reason !== "dismissed" && reason !== "unavailable") blocked("सुनना रुक गया, माइक फिर दबाओ।"); });
@@ -130,10 +132,10 @@ penScale: पेंडल बड़ा या छोटा करना हो �
       let n = 0; while (n < seg.length && seg[n].f) n++; hear(seg.map(z => z.t).join(" "), seg.slice(0, n).map(z => z.t).join(" "));
     };
     r.onerror = e => { if (rec !== r) return; if (e.error === "not-allowed" || e.error === "service-not-allowed") blocked("माइक की इजाज़त नहीं मिली। Chrome में माइक चालू करो, या कीबोर्ड के माइक से बोलो।"); else if (e.error === "audio-capture") blocked("माइक नहीं मिला।"); else if (e.error === "network") fails++; };
-    r.onend = () => { if (rec !== r) return; settle(); fresh(); if (!on) return; if (Date.now() - t0 < 700 && !got) fails++; else if (got) fails = 0; if (fails > 4) return blocked("आवाज़ नहीं पहुँच रही। इंटरनेट देखकर माइक फिर दबाओ।"); setTimeout(() => { if (on && rec === r) listen(); }, 300); };
+    r.onend = () => { if (rec !== r) return; settle(); fresh(); if (!on) { rec = null; return; } if (Date.now() - t0 < 700 && !got) fails++; else if (got) fails = 0; if (fails > 4) return blocked("आवाज़ नहीं पहुँच रही। इंटरनेट देखकर माइक फिर दबाओ।"); setTimeout(() => { if (on && rec === r) listen(); }, 300); };
     try { r.start(); } catch (e) { blocked("माइक शुरू नहीं हुआ, फिर दबाओ।"); }
   }
-  function stop() { if (teach) { clearTimeout(hold); cut = 1e6; } const r = rec; rec = null; on = false; if (dict && dict.active()) dict.stop().then(settle, () => { }); else { settle(); fresh(); } if (r) try { r.abort(); } catch (e) { } asleep(); ui(); }
+  function stop() { if (teach) { clearTimeout(hold); cut = 1e6; } const r = rec; rec = null; on = false; if (dict && dict.active()) dict.stop().then(() => { if (!on) settle(); }, () => { }); else if (r) { rec = r; try { r.stop(); } catch (e) { } clearTimeout(endT); endT = setTimeout(() => { if (rec !== r || on) return; rec = null; settle(); fresh(); try { r.abort(); } catch (e) { } }, 1800); } else { settle(); fresh(); } asleep(); ui(); }
 
   /* ── गलत सुना? ── असली नाम चुनो: अभी की बात सुधरती है और आगे के लिए याद भी रहता है */
   const tile = (T, f) => { const b = el("button", "tt"); b.type = "button"; if (T.k) { const cv = el("canvas"); cv.width = cv.height = 96; const s = q.icon(T.k, T.c, T.k === "xt" ? 54 : 84); cv.getContext("2d").drawImage(s, 48 - s.width / 2, 48 - s.height / 2); b.append(cv); } else b.append(el("i", 0, { chid: "┅", guccha: "∴", laga: "+", hata: "−", undo: "↶" }[T.id] || "?")); b.append(el("b", 0, T.n)); b.onclick = f; return b; };
@@ -159,7 +161,12 @@ penScale: पेंडल बड़ा या छोटा करना हो �
   $("vcopy").onclick = () => { const t = "माइक ने ये सुना:\n" + raw.map((z, i) => (i + 1) + ". " + z).join("\n"); navigator.clipboard.writeText(t).then(() => toast("कॉपी हो गया"), () => toast("कॉपी नहीं हुआ")); };
 
   /* ── बटन ── */
-  $("vm").onclick = () => on ? stop() : start(); $("vu").onclick = () => hand("वापस लो"); $("vp").onclick = () => hand("अगला पेंडल लगाओ"); $("vn").onclick = () => { hand("नई माला बनाओ"); saved = null; keep(); }; $("vs").onclick = store; $("v3").onclick = () => act({ act: "3d" });
+  /* दबाकर रखो = जब तक दबा है तब तक सुनो. बस एक टैप = सुनता रहे, दोबारा टैप पर बंद.
+     Chrome में उंगली के दबने भर से Claude का माइक शुरू नहीं हो सकता, तब दबाने पर Chrome की अपनी पहचान चलती है */
+  const M = $("vm"); let t0 = 0, off1 = false;
+  M.addEventListener("pointerdown", e => { if (e.button) return; e.preventDefault(); if (on) { off1 = true; stop(); return; } off1 = false; held = true; t0 = Date.now(); try { M.setPointerCapture(e.pointerId); } catch (_) { } try { navigator.vibrate(18); } catch (_) { } start(noTouch || !window.PrachiApp && dict && SR && e.pointerType !== "mouse"); });
+  const lift = cancel => { if (!held) return; held = false; if (!on) return; if (!cancel && Date.now() - t0 < 300) { if (viaSR && dict) start(); else ui(); return; } stop(); };
+  M.addEventListener("pointerup", () => lift()); M.addEventListener("pointercancel", () => lift(true)); M.addEventListener("contextmenu", e => e.preventDefault()); M.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); on ? stop() : start(); } }); $("vu").onclick = () => hand("वापस लो"); $("vp").onclick = () => hand("अगला पेंडल लगाओ"); $("vn").onclick = () => { hand("नई माला बनाओ"); saved = null; keep(); }; $("vs").onclick = store; $("v3").onclick = () => act({ act: "3d" });
   $("vk").onclick = () => { $("vf").hidden = !$("vf").hidden; if (!$("vf").hidden) $("vt").focus(); }; $("vq").onclick = $("vqx").onclick = () => { $("vb").hidden = !$("vb").hidden; };
   const F = $("vfs"), root = document.documentElement; if (window.claude || !root.requestFullscreen) F.hidden = true; F.onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen().catch(() => { F.hidden = true; });
   const box = $("vt"); box.oninput = () => { if (!typed) { if (on) stop(); settle(); fresh(); typed = true; } hear(box.value, ""); clearTimeout(hold); }; const done = () => { if (!typed) return; settle(); fresh(); typed = false; box.value = ""; }; $("vf").onsubmit = e => { e.preventDefault(); done(); }; box.onblur = done;
@@ -169,5 +176,5 @@ penScale: पेंडल बड़ा या छोटा करना हो �
   return { open() {
     try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.seq) && !cur.seq.length) { saved = o.saved || null; delete o.saved; start0 = base = cur = { ...blank(), ...o }; } } catch (e) { }
     if (!cur.pen) start0 = base = cur = { ...cur, pen: q.curPen().id }; if (!cur.seq.length && !cur.h.length) start0 = base = cur = { ...cur, sz: q.size() }; lastN = cur.seq.length; follow = true; $("say").hidden = false; $("vw").hidden = $("vb").hidden = true; ui(); paint();
-  }, close, useDict, best, gap: z => { if (on) $("vmt").textContent = z ? "रुको…" : "सुन रहा हूँ"; }, useAI: z => { ai = z; if (!$("say").hidden) paint(); }, redraw: () => { if (!$("say").hidden) paint(); } };
+  }, close, useDict, best, gap: z => { if (on) $("vmt").textContent = z ? "रुको…" : held ? "बोलते रहो…" : "सुन रहा हूँ"; }, useAI: z => { ai = z; if (!$("say").hidden) paint(); }, redraw: () => { if (!$("say").hidden) paint(); } };
 }

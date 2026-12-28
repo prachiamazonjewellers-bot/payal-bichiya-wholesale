@@ -1,6 +1,6 @@
 /* बोलकर माला. आवाज़: Claude में उसका अपना डिक्टेशन, बाहर Chrome की आवाज़ पहचान, या कीबोर्ड.
    समझ: पक्के शब्द नियम से उसी पल; जहाँ नियम को पक्का न हो वहाँ (Claude के अंदर) Claude से. */
-import { runAll, blank, norm, ended } from "./voice.js";
+import { runAll as run0, blank, norm, ended, score, known, plain } from "./voice.js";
 export function setup(q) {
   const { $, el, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT, off, sizeTo, openBig, save, still, okPat } = q;
   const KEY = "prachi-say", TOP = 15, SR = window.SpeechRecognition || window.webkitSpeechRecognition, droid = /Android/i.test(navigator.userAgent), c = $("vc"), v = newView(); v.pad = 50; v.meter = t => hand(t + " इंच की माला");
@@ -16,6 +16,17 @@ export function setup(q) {
     name: z => z.e === "tyre" || z.k === "xt" ? ({ red: "लाल", silver: "सिल्वर" }[z.c || z.col] || "काला") + " टायर" + (z.mm ? " " + z.mm + " mm" : "") : z.e === "chid" ? "चिड़" : kindOf(z.k).n + (z.mm && !noMm(z.k) ? " " + z.mm + " mm" : ""),
     pend: (id, z) => { const L = BOT(), i = L.findIndex(x => x.id === (id || q.curPen().id)); if (z.no) return L.find(x => +(x.c.match(/\d+/) || [])[0] === z.no); if (z.words) return L.find(x => z.words.some(w => norm(x.n).split(/[\s,]+/).includes(w))); for (let k = 1; k <= L.length; k++) { const x = L[(i + k) % L.length]; if (!off(x)) return x; } return null; }
   };
+  /* ── सिखाई हुई बोली ── माइक जो गलत सुनता है → असली शब्द */
+  const TO = { round: "एस राउंड", oval: "एस ओवल", bindi: "बिंदी पारा", dana: "डॉट सी पारा", fcut: "वी कट पारा", cut: "चौरसी", piperg: "मीना पाइप", sjali: "पाइप 6 12", disco: "थाली पारा", cone: "थाली पारा लंबा" };
+  const TARGETS = () => [...kinds().map(k => ({ id: k, k, c: "", n: kindOf(k).n, to: TO[k] || kindOf(k).n })), ...[["black", "काला"], ["red", "लाल"], ["silver", "सिल्वर"]].map(([c, n]) => ({ id: "xt-" + c, k: "xt", c, n: n + " टायर", to: n + " टायर" })), { id: "chid", n: "चिड़", to: "चिड़" }, { id: "guccha", n: "गुच्छा", to: "गुच्छा" }, { id: "laga", n: "लगा दो", to: "लगा दो" }, { id: "hata", n: "पीछे वाला हटा", to: "पीछे वाला हटा दो" }, { id: "undo", n: "वापस लो", to: "वापस लो" }];
+  const U = t => { const L = Object.values(S.teach).filter(z => z && Array.isArray(z.from) && z.from.length && typeof z.to === "string").sort((a, b) => b.from.length - a.from.length); if (!L.length) return t; const w = plain(t), o = []; for (let i = 0; i < w.length;) { const m = L.find(z => z.from.every((x, j) => w[i + j] === x)); if (m) { o.push(m.to); i += m.from.length; } else o.push(w[i++]); } return o.join(" "); };
+  const runAll = (s, t, x, live) => run0(s, U(t), x, live), best = L => { let b = L[0] || "", m = -99; L.slice(0, 5).forEach((t, i) => { const z = score(U(t), X.own()) - i * .15; if (z > m) { m = z; b = t; } }); return b; };
+  function learn(t, T) {
+    let w = plain(t); const h = w.length / 2; if (h >= 1 && h % 1 === 0 && w.slice(0, h).join() === w.slice(h).join()) w = w.slice(0, h); if (!["laga", "hata", "undo"].includes(T.id)) { while (w.length && known(w[w.length - 1]) && !/पारा|मोती/.test(w[w.length - 1])) w.pop(); while (w.length && known(w[0])) w.shift(); }
+    if (!w.length || w.length > 6 || w.every(known)) return "छोटा शब्द सुना, पूरा नाम बोलो"; if (w.join(" ") === plain(T.to).join(" ")) return ""; const dup = Object.entries(S.teach).find(([, z]) => z.from.join(" ") === w.join(" ")); if (dup && dup[1].id !== T.id) return "यही शब्द पहले किसी और नाम पर सिखाया है";
+    const o = TARGETS().find(z => z.id !== T.id && plain(z.to).join(" ") === w.join(" ")); if (o) return "माइक ने \"" + o.n + "\" सुना। थोड़ा धीरे और साफ़ बोलो"; if (!dup) put("teach", q.uid("t"), { id: T.id, from: w, to: T.to, ts: Date.now() }); return "";
+  }
+  const raw = []; let last1 = null, teach = null;
   const pat = s => { const p = place(s); return { col: s.col, lines: s.lines, bead: "round", grp: 1, sets: 0, run: 0, xt: "none", items: p.o.map(z => ({ k: z.k, c: z.c, mm: z.mm, f: Math.max(0, Math.min(1, z.s / p.P.L)) })) }; };
 
   /* ── चित्र ── */
@@ -26,8 +37,8 @@ export function setup(q) {
     const n = cur.seq.length; if (n !== lastN) { hot = 1; clearTimeout(ht); ht = setTimeout(() => { hot = 0; draw(); }, 1400); lastN = n; focus(); }
     const all = [...old, ...ph.flatMap(z => z.log || []), ...live].filter(z => z[0]), z = all[all.length - 1], L = $("vl"); L.textContent = ""; for (const [t, e] of all.slice(-14).reverse()) L.append(el("li", e ? "no" : "", t));
     const w8 = ph.some(p => p.wait); $("vd").textContent = w8 ? "Claude समझ रहा है…" : z ? (z[1] ? "" : "✓ ") + z[0] : aiNo || (ai ? "जैसे मन करे वैसे बोलो, Claude समझेगा" : "जैसे: S राउंड 4 mm लगा, काला टायर लगा"); $("vd").className = w8 ? "ai" : z && z[1] ? "no" : "";
-    const r = recipe(pat(cur), cur.sz), [P, u] = unit(cur), left = Math.max(0, (P.L - TOP - place(cur).a) / u); $("vi").textContent = [cur.sz + " इंच", r.chid, r.moti, r.cry, "एक तरफ " + (Math.round(left * 2) / 2) + " इंच जगह बाकी"].filter(Boolean).join(" · ");
-    $("vu").disabled = !cur.h.length; $("vs").disabled = $("v3").disabled = !place(cur).o.length; draw();
+    const r = recipe(pat(cur), cur.sz), [P, u] = unit(cur), left = Math.max(0, (P.L - TOP - place(cur).a) / u); $("vraw").textContent = raw.slice(-8).reverse().map(z => "\u201c" + z + "\u201d").join("  ·  ") || "अभी कुछ नहीं"; $("vi").textContent = [cur.sz + " इंच", r.chid, r.moti, r.cry, "एक तरफ " + (Math.round(left * 2) / 2) + " इंच जगह बाकी"].filter(Boolean).join(" · ");
+    $("vu").disabled = !cur.h.length; $("vbad").hidden = !last1 || w8 || !!split(full).slice(cut).length; $("vs").disabled = $("v3").disabled = !place(cur).o.length; draw();
   }
   const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...cur, h: cur.h.slice(-15), saved })); } catch (e) { } };
 
@@ -38,11 +49,13 @@ export function setup(q) {
   const said = t => { $("vh").textContent = split(t).slice(-11).join(" "); };
   function hear(text, fin) {
     const w = split(text), t = w.slice(cut).join(" "); full = text; words = split(fin).length; clearTimeout(hold); if (!t) { cur = base; live = []; paint(); return; }
+    if (teach) { $("tnow").textContent = "सुना: " + t; hold = setTimeout(settle, words >= w.length ? 700 : 2500); return; }
     const r = runAll(base, t, X, true); cur = r.s; live = r.log; said(t); paint();
     hold = setTimeout(settle, words >= w.length ? (ended(t) ? 350 : 1100) : 3500);
   }
   function settle() {
     clearTimeout(hold); const w = split(full), t = w.slice(cut).join(" "); cut = Math.max(cut, w.length); live = []; if (!t) { cur = base; return; }
+    if (teach) { heardFor(t); return; } raw.push(t); if (raw.length > 25) raw.shift(); last1 = { t, before: base };
     const r = runAll(base, t, X), p = { t, log: r.log }; if (!r.sure && ai) p.wait = 1; ph.push(p); replay(); cur = base; said(t); if (!p.wait) note(p); paint(); keep(); if (!p.wait) r.fx.forEach(act); ask();
   }
   const fresh = () => { cut = words = 0; full = D = ""; }, hist = [], note = p => { hist.push([p.t, p.log.map(z => z[0]).join(", ")]); if (hist.length > 6) hist.shift(); };
@@ -67,7 +80,7 @@ seq के टुकड़े: "किस्म:mm" मोती। "xt.black:4"
 अभी की हालत: ${brief(s)}
 एक कदम पहले की हालत (वापस लेने के लिए): ${s.h.length ? brief(s.h[s.h.length - 1]) : "नहीं है"}
 पहले की बातें: ${hist.map(h => JSON.stringify(h[0]) + " → " + h[1]).join(" | ") || "नहीं"}
-अब उसने कहा: ${JSON.stringify(t)}
+अब उसने कहा: ${JSON.stringify(U(t))}
 
 सिर्फ़ JSON दो, इस शक्ल में: {"sz":24,"lines":3,"col":"black","pen":"P-12","penScale":1,"seq":["round:4","xt.black:4"],"act":"","note":"क्या किया, छोटे हिंदी वाक्य में","ask":false}
 penScale: पेंडल बड़ा या छोटा करना हो तो 1.15 या 0.87, नहीं तो 1। act: "save", "list", "3d", "all" (पूरी माला दिखाओ), "stop" (सुनना बंद) या ""। जो नहीं कहा वह मत बदलो। माला की बात न हो या बिल्कुल समझ न आए तो हालत वैसी ही रखो, note में एक छोटा सवाल लिखो और ask को true करो।`;
@@ -90,7 +103,8 @@ penScale: पेंडल बड़ा या छोटा करना हो �
     sizeTo(cur.sz); q.free(); rebuild(saved); goTo(b.id); keep(); toast(S.mala[saved].c + " सेव हो गई"); return true;
   }
   /* बटन दबाना = वही बात पक्के शब्दों में. Claude का इंतज़ार चल रहा हो तो वह रुक जाता है */
-  function hand(t) { settle(); if (ph.length) { for (const p of ph) p.wait = 0; if (ctl) ctl.abort(); } const p = { t, log: [] }; ph.push(p); replay(); cur = base; note(p); paint(); keep(); }
+  const drop = () => { if (ph.length) { for (const p of ph) p.wait = 0; if (ctl) ctl.abort(); } };
+  function hand(t) { settle(); drop(); last1 = null; const p = { t, log: [] }; ph.push(p); replay(); cur = base; note(p); paint(); keep(); }
 
   /* ── माइक ── */
   const NOMIC = "यहाँ सीधा माइक नहीं चलता। नीचे के डिब्बे में कीबोर्ड का माइक दबाकर बोलो, माला वैसे ही बनेगी।";
@@ -110,16 +124,39 @@ penScale: पेंडल बड़ा या छोटा करना हो �
     d.onState(({ state, reason }) => { if (state !== "idle" || !on) return; on = false; settle(); asleep(); ui(); if (reason !== "stopped" && reason !== "viewer_stopped" && reason !== "hidden" && reason !== "not_granted" && reason !== "dismissed" && reason !== "unavailable") blocked("सुनना रुक गया, माइक फिर दबाओ।"); });
   }
   function listen() {
-    if (!on) return; const r = rec = new SR(); r.lang = "hi-IN"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; const t0 = Date.now(); let got = false;
+    if (!on) return; const r = rec = new SR(); r.lang = "hi-IN"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 5; const t0 = Date.now(); let got = false;
     r.onresult = e => {
-      if (rec !== r) return; got = true; const seg = []; for (let i = 0; i < e.results.length; i++) { const a = e.results[i], t = a[0].transcript.trim(), f = a.isFinal; if (!t) continue; const p = seg[seg.length - 1]; if (droid && p && t.startsWith(p.t) && (t.length > p.t.length || !p.c)) seg[seg.length - 1] = { t, f, c: a[0].confidence }; else seg.push({ t, f, c: a[0].confidence }); }
+      if (rec !== r) return; got = true; const seg = []; for (let i = 0; i < e.results.length; i++) { const a = e.results[i], f = a.isFinal, t = (f && a.length > 1 ? best(Array.from(a, z => z.transcript.trim()).filter(Boolean)) : a[0].transcript).trim(); if (!t) continue; const p = seg[seg.length - 1]; if (droid && p && t.startsWith(p.t) && (t.length > p.t.length || !p.c)) seg[seg.length - 1] = { t, f, c: a[0].confidence }; else seg.push({ t, f, c: a[0].confidence }); }
       let n = 0; while (n < seg.length && seg[n].f) n++; hear(seg.map(z => z.t).join(" "), seg.slice(0, n).map(z => z.t).join(" "));
     };
     r.onerror = e => { if (rec !== r) return; if (e.error === "not-allowed" || e.error === "service-not-allowed") blocked("माइक की इजाज़त नहीं मिली। Chrome में माइक चालू करो, या कीबोर्ड के माइक से बोलो।"); else if (e.error === "audio-capture") blocked("माइक नहीं मिला।"); else if (e.error === "network") fails++; };
     r.onend = () => { if (rec !== r) return; settle(); fresh(); if (!on) return; if (Date.now() - t0 < 700 && !got) fails++; else if (got) fails = 0; if (fails > 4) return blocked("आवाज़ नहीं पहुँच रही। इंटरनेट देखकर माइक फिर दबाओ।"); setTimeout(() => { if (on && rec === r) listen(); }, 300); };
     try { r.start(); } catch (e) { blocked("माइक शुरू नहीं हुआ, फिर दबाओ।"); }
   }
-  function stop() { const r = rec; rec = null; on = false; if (dict && dict.active()) dict.stop().then(settle, () => { }); else { settle(); fresh(); } if (r) try { r.abort(); } catch (e) { } asleep(); ui(); }
+  function stop() { if (teach) { clearTimeout(hold); cut = 1e6; } const r = rec; rec = null; on = false; if (dict && dict.active()) dict.stop().then(settle, () => { }); else { settle(); fresh(); } if (r) try { r.abort(); } catch (e) { } asleep(); ui(); }
+
+  /* ── गलत सुना? ── असली नाम चुनो: अभी की बात सुधरती है और आगे के लिए याद भी रहता है */
+  const tile = (T, f) => { const b = el("button", "tt"); b.type = "button"; if (T.k) { const cv = el("canvas"); cv.width = cv.height = 96; const s = q.icon(T.k, T.c, T.k === "xt" ? 54 : 84); cv.getContext("2d").drawImage(s, 48 - s.width / 2, 48 - s.height / 2); b.append(cv); } else b.append(el("i", 0, { chid: "┅", guccha: "∴", laga: "+", hata: "−", undo: "↶" }[T.id] || "?")); b.append(el("b", 0, T.n)); b.onclick = f; return b; };
+  function wrong() {
+    if (!last1) return; const { t, before } = last1; if (on) stop(); if (teach) return; const B = $("tb"); $("th").textContent = "असल में क्या बोला था?"; $("tsub").textContent = "माइक ने सुना: \u201c" + t + "\u201d"; $("tnow").textContent = ""; $("tdo").hidden = true; B.textContent = ""; $("teach").hidden = false;
+    for (const T of TARGETS()) B.append(tile(T, () => {
+      const bad = learn(t, T); drop(); let n = runAll(before, t, X); const hit = T.k ? n.s.seq.slice(before.seq.length).some(z => z.k === T.k && (T.k !== "xt" || z.c === T.c)) : n.sure; const say2 = hit ? t : T.to + (T.k || T.id === "chid" ? " लगा" : ""); start0 = before; ph = [{ t: say2, log: [] }]; replay(); cur = base; last1 = null; $("teach").hidden = true; paint(); keep(); toast(bad ? "सुधार दिया" : "सुधार दिया, और याद रख लिया");
+    }));
+  }
+  /* ── मेरी आवाज़ सिखाओ ── */
+  const cnt = id => Object.values(S.teach).filter(z => z.id === id).length; let took = {};
+  function lessons() {
+    if (on) stop(); teach = null; const B = $("tb"); $("teach").hidden = false; $("th").textContent = "मेरी आवाज़ सिखाओ"; $("tsub").textContent = "नाम दबाओ, फिर उसे 3 बार वैसे ही बोलो जैसे दुकान में बोलते हो। माइक गलत सुने तो भी चलेगा, मशीन याद रखेगी।"; $("tnow").textContent = ""; $("tdo").hidden = true; B.textContent = "";
+    for (const T of TARGETS()) { const b = tile(T, () => one(T)), n = cnt(T.id); b.append(el("small", 0, took[T.id] || n ? "✓ सीखा" : "बोलो")); if (took[T.id] || n) b.classList.add("ok"); B.append(b); }
+  }
+  function one(T) {
+    const B = $("tb"); B.textContent = ""; $("th").textContent = T.n; $("tsub").textContent = "\u201c" + T.n + "\u201d 3 बार बोलो, हर बार थोड़ा रुककर।"; $("tdo").hidden = false; const box = el("div", "tl"); B.append(box); teach = { T, box, n: 0 }; words1(); $("tnow").textContent = "";
+    if (!on) start(); if (!on) { $("tnow").textContent = $("vw").textContent; }
+  }
+  function words1() { const { T, box } = teach; box.textContent = ""; const L = Object.entries(S.teach).filter(([, z]) => z.id === T.id); box.append(el("p", "sub", L.length ? "माइक इन्हें भी यही समझेगा:" : "")); for (const [id, z] of L) { const b = el("button", "b", z.from.join(" ") + "  ✕"); b.type = "button"; b.onclick = () => { put("teach", id, null); words1(); }; box.append(b); } }
+  function heardFor(t) { const e = learn(t, teach.T); if (e) { $("tnow").textContent = e; return; } teach.n++; took[teach.T.id] = 1; $("tnow").textContent = "✓ " + teach.n + " बार हो गया (सुना: " + t + ")"; words1(); if (teach.n >= 3) { const n = teach.T.n; stop(); teach = null; toast(n + " सीख लिया"); lessons(); } }
+  $("vbad").onclick = wrong; $("vteach").onclick = () => { $("vb").hidden = true; lessons(); }; $("tdo").onclick = lessons; $("tx").onclick = () => { if (teach) { if (on) stop(); lessons(); return; } $("teach").hidden = true; paint(); };
+  $("vcopy").onclick = () => { const t = "माइक ने ये सुना:\n" + raw.map((z, i) => (i + 1) + ". " + z).join("\n"); navigator.clipboard.writeText(t).then(() => toast("कॉपी हो गया"), () => toast("कॉपी नहीं हुआ")); };
 
   /* ── बटन ── */
   $("vm").onclick = () => on ? stop() : start(); $("vu").onclick = () => hand("वापस लो"); $("vp").onclick = () => hand("अगला पेंडल लगाओ"); $("vn").onclick = () => { hand("नई माला बनाओ"); saved = null; keep(); }; $("vs").onclick = store; $("v3").onclick = () => act({ act: "3d" });
@@ -132,5 +169,5 @@ penScale: पेंडल बड़ा या छोटा करना हो �
   return { open() {
     try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.seq) && !cur.seq.length) { saved = o.saved || null; delete o.saved; start0 = base = cur = { ...blank(), ...o }; } } catch (e) { }
     if (!cur.pen) start0 = base = cur = { ...cur, pen: q.curPen().id }; if (!cur.seq.length && !cur.h.length) start0 = base = cur = { ...cur, sz: q.size() }; lastN = cur.seq.length; follow = true; $("say").hidden = false; $("vw").hidden = $("vb").hidden = true; ui(); paint();
-  }, close, useDict, useAI: z => { ai = z; if (!$("say").hidden) paint(); }, redraw: () => { if (!$("say").hidden) paint(); } };
+  }, close, useDict, best, gap: z => { if (on) $("vmt").textContent = z ? "रुको…" : "सुन रहा हूँ"; }, useAI: z => { ai = z; if (!$("say").hidden) paint(); }, redraw: () => { if (!$("say").hidden) paint(); } };
 }

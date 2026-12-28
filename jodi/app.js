@@ -8,7 +8,7 @@ const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches, wide = matchMedia("(min-width:1000px)");
 
 /* ── याद रखना: पहले इसी फ़ोन में, और जहाँ मुमकिन हो वहाँ page के database में ── */
-const KEY = "prachi-jodi-1", COLS = ["list", "off", "name", "mala", "pen", "edit", "moti"];
+const KEY = "prachi-jodi-1", COLS = ["list", "off", "name", "mala", "pen", "edit", "moti", "teach"];
 const S = Object.fromEntries(COLS.map(c => [c, {}])); let ops = [], db = null, assets = null, dl = null;
 try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); for (const c of COLS) if (o[c] && typeof o[c] === "object") S[c] = o[c]; if (Array.isArray(o.ops)) ops = o.ops; } catch (e) { }
 const local = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, ops })); } catch (e) { toast("फ़ोन में जगह कम है, सेव नहीं हुआ"); } };
@@ -499,17 +499,17 @@ function step2() {
 }
 
 /* ── बोलकर बनाओ ── */
-const SAY = setup({ $, el, btn, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT: () => BOT, off, okPat, still, save, openBig: () => { V.tab = "3d"; openBig(); }, curPen: () => cur(B), size: () => SZ, sizeTo: z => { if (z !== SZ) size(z); }, free: () => { A.hold = B.hold = false; } });
+const SAY = setup({ uid, icon, $, el, btn, S, toast, pathOf, len, defMm, noMm, kindOf, kinds, geo, scene, newView, zoomTo, gestures, zoomBar, addMala, put, rebuild, goTo, recipe, BOT: () => BOT, off, okPat, still, save, openBig: () => { V.tab = "3d"; openBig(); }, curPen: () => cur(B), size: () => SZ, sizeTo: z => { if (z !== SZ) size(z); }, free: () => { A.hold = B.hold = false; } });
 $("bV").onclick = () => { if (!spinning) SAY.open(); };
 
 /* ── APK: फ़ोन का अपना माइक, और पीछे वाला बटन ── */
 if (window.PrachiApp) {
   let pa = () => { }, fi = () => { }, st = () => { }, on = false, wait = null;
-  window.prachiVoice = (k, t) => { if (k === "partial") pa({ text: t }); else if (k === "final") fi({ text: t }); else if (k === "on") { on = true; if (wait) wait[0](); wait = null; st({ state: "listening" }); } else { on = false; if (wait) wait[1]({ code: t }); wait = null; st({ state: "idle", reason: t }); } };
+  window.prachiVoice = (k, t) => { if (k === "partial") pa({ text: t }); else if (k === "final") fi({ text: t }); else if (k === "finals") fi({ text: SAY.best(JSON.parse(t)) }); else if (k === "gap") SAY.gap(true); else if (k === "ready") SAY.gap(false); else if (k === "on") { on = true; if (wait) wait[0](); wait = null; st({ state: "listening" }); } else { on = false; if (wait) wait[1]({ code: t }); wait = null; st({ state: "idle", reason: t }); } };
   SAY.useDict({ start: () => new Promise((a, b) => { wait = [a, b]; on = true; window.PrachiApp.listen(JSON.stringify([...kinds().map(k => kindOf(k).n), "काला टायर", "लाल टायर", "चिड़", "गुच्छा", "पेंडल", "माला", "इंच", "mm"])); }), stop: async () => { on = false; window.PrachiApp.quiet(); await new Promise(z => setTimeout(z, 250)); }, active: () => on, onPartial: f => { pa = f; }, onFinal: f => { fi = f; }, onState: f => { st = f; } });
   $("vfs").hidden = true;
 }
-window.appBack = () => { for (const [i, x] of [["card"], ["big", "zx"], ["gal", "galx"], ["add", "ax"], ["edit", "ex"], ["say", "vx"]]) if (!$(i).hidden) { if (x) $(x).click(); else $(i).hidden = true; return true; } if (open && !wide.matches) { panel(""); return true; } return false; };
+window.appBack = () => { for (const [i, x] of [["card"], ["big", "zx"], ["gal", "galx"], ["add", "ax"], ["edit", "ex"], ["teach", "tx"], ["say", "vx"]]) if (!$(i).hidden) { if (x) $(x).click(); else $(i).hidden = true; return true; } if (open && !wide.matches) { panel(""); return true; } return false; };
 
 /* ── शुरू ── */
 rebuild(); if (wide.matches) panel("list"); wide.addEventListener("change", () => panel(wide.matches ? "list" : ""));

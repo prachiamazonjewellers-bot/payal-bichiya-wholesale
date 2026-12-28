@@ -26,7 +26,7 @@ async function flush() {
 async function connect() {
   if (!window.claude || !window.claude.use) return;
   window.claude.use("downloads").then(d => { dl = d; $("zd").hidden = !d; }).catch(() => { });
-  window.claude.use("dictation").then(d => { if (d) SAY.useDict(d); }).catch(() => { });
+  window.claude.use("dictation").then(d => { if (d) SAY.useClaudeMic(d); }).catch(() => { });
   window.claude.use("sample").then(d => { if (d) SAY.useAI(d); }).catch(() => { });
   window.claude.use("assets").then(a => { assets = a; }).catch(() => { });
   try { db = await window.claude.use("db"); } catch (e) { } if (!db) return;

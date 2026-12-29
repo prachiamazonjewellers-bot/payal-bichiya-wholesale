@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>गठाई रेट</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef1fa">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<script src="web.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="theme.css">
+<style>
+#mn{margin-left:auto;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(120,120,128,.16);display:grid;place-items:center}
+html body main{padding-top:calc(92px + env(safe-area-inset-top,0px))}
+.tot{text-align:center}.tot b{display:block;font-size:56px;font-weight:800;line-height:1.1;letter-spacing:-2px}
+.ro{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd)}.ro:last-child{border:0}.ro b{white-space:nowrap}
+.two>*{min-width:0}h3{margin-top:0}section[hidden]{display:none}.seg button{min-height:44px;font-size:14px!important}
+a.p{display:block;text-align:center;text-decoration:none;margin-top:14px;padding:15px;border-radius:999px;background:linear-gradient(180deg,#3d9bff,#007aff);color:#fff;font-weight:700}
+/* छोटा साइज़ */
+html body #ttl{font-size:20px}html body header{padding:8px 14px 8px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#mn{width:36px;height:36px}#mn svg{width:18px;height:18px}
+html body main{padding:calc(62px + env(safe-area-inset-top,0px)) 10px 84px;font-size:13px}
+html body .card{padding:9px 12px;margin-bottom:8px;border-radius:16px}
+.tot b{font-size:32px;letter-spacing:-1px}.mu{font-size:11px}
+html body .seg{margin-bottom:6px;border-radius:11px}html body .seg button{min-height:34px;padding:5px;font-size:12px!important;border-radius:9px}
+.two{gap:8px}label{font-size:11px;margin:5px 0 2px}
+html body input:not([type=checkbox]){padding:5px 10px;border-radius:10px;font-size:16px;height:36px}
+.ro{padding:5px 0;font-size:13px}h3{font-size:14px;margin-bottom:3px}
+a.p{margin-top:8px;padding:10px;font-size:14px}html body #rs{padding:10px!important;font-size:13px}
+html body .two button.s{padding:8px 4px;font-size:12px;min-height:36px}
+html body .mt{padding:12px 8px;gap:6px;border-radius:18px}html body .mt b{font-size:13px}html body .mt i{width:42px;height:42px;border-radius:12px;margin-bottom:0}.mt i svg{width:22px;height:22px}
+html body #bn{max-width:360px;padding:4px;border-radius:24px}html body #bn button{padding:4px 2px;font-size:10px;gap:0;border-radius:20px;min-height:44px}html body #bn i{height:22px}#bn svg{width:20px;height:20px}
+html body #s{height:52px;font-size:26px;font-weight:800;text-align:center;margin-bottom:8px;background:#fff;border-color:#007aff}html body #s::placeholder{font-size:16px;font-weight:400}.tot label{font-size:13px;margin-top:0}.tot b{font-size:40px}.tot b:empty{display:none}#more[hidden]{display:none}
+[hidden]{display:none!important}
+#dk{padding:0 0 6px;gap:6px}#dk .ch{flex:none;padding:6px 12px;font-size:12px;min-height:34px}
+.dz{flex:none;width:92px;padding:5px 4px 7px;border:2px solid transparent;border-radius:16px;background:rgba(255,255,255,.62);font:inherit;text-align:center;box-shadow:var(--hl)}
+.dz.on{border-color:#007aff;background:#fff}.dz img{display:block;width:100%;height:auto;border-radius:11px;background:#fff}
+.dz b,.dz small,.dz em{display:block;line-height:1.35}.dz b{font-size:12px;margin-top:3px}.dz small{font-size:10px;color:var(--mu)}.dz em{font-style:normal;font-weight:800;font-size:14px;color:#0062cc}
+#sel{margin-bottom:8px;text-align:left}#sel b{font-size:15px;letter-spacing:0;line-height:1.35}
+.nmr{display:flex;align-items:center;gap:8px}.nmr>div{flex:1;min-width:0}html body #sed{flex:none;margin:0}.dz img{aspect-ratio:560/760;object-fit:cover}#vws{margin-bottom:8px}
+#pv{position:fixed;inset:0;z-index:80;background:#000}#pvb{position:absolute;inset:0;overflow:hidden;touch-action:none}#pvi{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}#pvm{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font-size:13px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}html body #pvx{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));background:#fff;color:#111;min-height:44px}
+label.fb{flex:1;margin:0;position:relative;display:grid;place-items:center;min-height:42px;padding:6px;border-radius:99px;background:#fff;color:#0062cc;font-size:13px;font-weight:700;cursor:pointer}label.fb input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;padding:0!important}#sb .pf{margin:0 0 8px}
+#vw{position:fixed;inset:0;z-index:70;background:radial-gradient(90% 60% at 50% 25%,#fff,#e4e9f4)}#vs{position:absolute;inset:0 0 168px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}#bgs{flex:1 0 100%;display:flex;justify-content:center;gap:10px}html body #vb #bgs button{flex:none;width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0003}html body #vb #bgs button.on{box-shadow:0 0 0 3px #007aff}#vm,#vt{color:#111}#vt{background:#ffffffe0;border-radius:99px;padding:6px 14px}html body #vb #vm{flex:none;margin:0 auto;padding:3px 12px;border-radius:99px;background:#ffffffd0;color:#333}#cv{width:100%;height:100%;display:block;touch-action:none}
+#vt{position:absolute;left:16px;top:calc(16px + env(safe-area-inset-top,0px));font-size:18px}#vx{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));min-height:44px}
+#vb{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:8px}#vb p{flex:1 0 100%;margin:0;text-align:center;font-size:13px;color:var(--mu)}#vb button{flex:1;min-height:44px}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.dg .dz{width:auto}.hh{margin:16px 2px 6px}html body .wd{width:100%;padding:10px;font-size:13px}
+#sm{display:block}#sed{padding:7px 14px;font-size:12px;min-height:36px}
+#sc{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#eef1fa}#sc1{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}#sc1 h2{flex:1;margin:0;font-size:19px}#sc button.s{min-height:40px;padding:0 14px;font-size:13px}
+#sb{flex:1;overflow:auto;padding:4px 12px 20px;font-size:13px;width:100%;max-width:640px;margin:0 auto}#sb>button.s{width:100%;margin-top:8px}#sb .seg{margin-bottom:8px}#sb p{margin:2px 0 6px}#sb input,#sb textarea{width:100%}#sb textarea{font:inherit;font-size:16px;padding:9px;border-radius:12px;resize:vertical}
+.cms{display:grid;grid-template-columns:1fr 1fr;gap:10px}label.cm{margin:0;position:relative;display:grid;justify-items:center;align-content:center;gap:10px;min-height:150px;border-radius:22px;background:#fff;box-shadow:0 6px 20px #283c641f;font-size:15px;color:#111114;cursor:pointer}.cm span{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#007aff;box-shadow:0 6px 16px #007aff33}.cm svg{width:32px;height:32px}.cm input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;padding:0!important;border:0!important}
+.tips{margin:12px 0;padding:12px 14px 12px 32px;border-radius:16px;background:#ffffffb3;font-size:14px;line-height:1.7}.er{margin:0 0 8px;padding:10px 14px;border-radius:14px;background:#fff3d6;color:#6b4300;font-size:14px}
+.pre{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:18px;background:#fff}.st{text-align:center;font-size:16px;font-weight:700}.ct{text-align:center}
+.gh{display:flex;align-items:center;gap:6px;margin-top:8px}.gh b{margin-right:auto}html body #sb .gh input{width:64px;height:34px;text-align:center}.gb2{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0 8px;border-bottom:1px solid var(--bd)}#gs>button.s{margin-top:10px;width:100%}
+.mb{width:44px;height:44px;padding:3px;border:1px solid var(--bd);border-radius:12px;background:#fff;display:grid;place-items:center}.mb img{width:34px;height:34px;object-fit:contain}.mb.un{border:2px solid #e0a000;background:#fff3d6}.mb.ad{border-style:dashed;font-size:22px;color:#007aff}
+.ty{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;background:radial-gradient(circle at 35% 30%,#8a8a92,#1a1a1d 45%,#000)}.ty.s{background:radial-gradient(circle at 35% 30%,#fff,#a9b4c4 55%,#7d899b)}.ty.q{background:#e0a000;color:#fff;font-weight:800}
+.wr{color:#8a5a00}#sf{display:flex;align-items:center;gap:12px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -4px 18px #283c6420}#fr{flex:1;min-width:0;font-size:16px}html body #fs{width:auto;margin:0;padding:12px 26px}html body #fs:disabled{background:#c3cbdb;color:#3c4354;box-shadow:none}
+#pk1{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;background:#14183073}#pk1>div{width:100%;max-width:640px;margin:0 auto;max-height:88vh;overflow:auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#f4f6fc}#pk1 p{margin:0 0 10px;font-size:15px;font-weight:700}
+.bs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.bd{display:grid;justify-items:center;align-content:start;gap:3px;padding:7px 2px;border:2px solid transparent;border-radius:14px;background:#fff;font:inherit;font-size:11px;line-height:1.25;color:#111114}.bd.on{border-color:#007aff}.bd img,.bd .ty{width:42px;height:42px;object-fit:contain}.pf{display:flex;gap:7px;margin-top:10px}.pf button{flex:1;min-height:44px;font-size:12px!important;padding:6px!important}html body #sb .rd{color:#c62828}
+#ga{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 4px}#ga .ch{padding:4px 10px;font-size:11px;min-height:32px}#lf{margin-top:4px;border-top:1px solid var(--bd)}#lf .ro:last-of-type b{color:#0062cc}
+.stp1{display:flex;gap:6px;align-items:center}html body .stp1 button.s{flex:1;padding:6px 2px;min-height:44px;font-size:13px;font-weight:700}html body .stp1 input:not([type=checkbox]){flex:1.4;min-width:0;width:100%;height:44px;text-align:center;font-size:20px;font-weight:800}
+.sd{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:6px 0;padding:6px 12px;border:1px solid var(--bd);border-radius:12px;background:#fff;color:#111114;font:inherit;font-size:13px}.sd b{flex:1;text-align:left}.sd span{color:#0062cc;font-weight:800;font-size:15px}.sd i{width:46px;height:10px;border-radius:9px;background:radial-gradient(circle at 4px 4px,#555 0,#111 4px,transparent 4.5px) 0 0/9px 10px}.sd.r i{background:radial-gradient(circle at 4px 4px,#ff8d8d 0,#c8101c 4px,transparent 4.5px) 0 0/9px 10px}.sd.y i{background:radial-gradient(circle at 4px 4px,#ffe9a0 0,#e8a800 4px,transparent 4.5px) 0 0/9px 10px}.sd:disabled{opacity:.55}
+.sdi{display:block;width:26px;height:20px;margin:11px 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#777,#111 55%)}.sdi.r{background:radial-gradient(circle at 35% 30%,#ff8d8d,#c8101c 55%)}.sdi.y{background:radial-gradient(circle at 35% 30%,#ffe9a0,#e8a800 55%)}
+#pk1 .seg{margin:8px 0}
+.crs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.crs img{width:calc(50% - 3px);border-radius:12px;display:block}.crs img.bigc{width:100%}
+html body .ck{width:100%;margin:2px 0 12px;min-height:42px;border:1.5px solid #007aff!important;color:#0062cc!important}html body .ck.on{background:#1f8f46!important;border-color:#1f8f46!important;color:#fff!important}
+.sd.m i{background:radial-gradient(circle at 4px 4px,#555 0,#111 4px,transparent 4.5px) 0 0/18px 10px,radial-gradient(circle at 4px 4px,#ffe9a0 0,#e8a800 4px,transparent 4.5px) 9px 0/18px 10px}.sdi.m{background:linear-gradient(90deg,#111 50%,#e8a800 50%)}#pk1 .seg button{font-size:11px!important;padding:5px 1px}
+.cr{display:flex;align-items:center;gap:6px;margin:6px 0}.cr .sd{flex:1;min-width:0;margin:0;padding:5px 10px}.cr .sd b{line-height:1.25}.cr .sd small{display:block;font-size:11px;font-weight:500;color:#66666c}html body #sb .cr input.cn{flex:none;width:58px;height:42px;padding:0;margin:0;text-align:center;font-size:17px;font-weight:800;border-radius:12px}.cr strong{color:var(--tx);width:34px;text-align:center;font-size:16px}html body #sb .cr button.s{flex:none;width:42px;min-height:42px;padding:0;font-size:20px}
+.mb{position:relative;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.mb img,.mb i{pointer-events:none;-webkit-user-drag:none}.mb.hd1{transform:scale(.9);border-color:#007aff}.mb u{position:absolute;right:-4px;top:-6px;min-width:19px;padding:0 4px;border-radius:99px;background:#007aff;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-decoration:none}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}html body .szs button.s{min-height:46px;font-size:14px;font-weight:700;padding:4px}html body .szs button.s.on{background:#007aff;color:#fff}#pk1 input{width:100%;height:42px;font-size:16px}#pk1 label{margin-top:4px}
+.off{display:none}#xk button,#ty button{font-size:11.5px!important;padding:5px 1px!important}
+html body #vb #vn{flex:1 0 100%;margin:0;padding:6px 12px;border-radius:14px;background:#ffffffd9;color:#111;font-size:12.5px;font-weight:600;line-height:1.4;text-align:center}
+html.nt label.fb{background:#ffffff1c;color:#8cc2ff}
+#shs{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;background:#14183073}#shs[hidden]{display:none}#shs>div{width:100%;max-width:640px;margin:0 auto;max-height:90svh;overflow:auto;padding:16px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;background:#f4f6fc}#shs p{margin:0 0 10px;font-size:15px;font-weight:700}#shs p.mu{font-size:12px;font-weight:500}html.nt #shs>div{background:#1b1f2b}.shl{display:grid;gap:8px;margin:10px 0}html body .shl button.s{display:block;width:100%;text-align:left;padding:10px 16px;border-radius:16px;min-height:56px}.shl b{display:block;font-size:14.5px}.shl small{font-size:12px;font-weight:500;opacity:.75}.shp{height:8px;border-radius:9px;background:#8884;overflow:hidden;margin:6px 0 14px}.shp i{display:block;height:100%;width:4%;background:#007aff}.shi{display:block;max-width:100%;max-height:46svh;margin:0 auto 10px;border-radius:14px}#shs>div>button{width:100%;margin-top:8px}
+.mnu{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:12px}html body .mnu button{display:grid;justify-items:center;align-content:center;gap:12px;min-height:148px;padding:16px 8px;border:1px solid #ffffffd9;border-radius:26px;background:#ffffff8c;box-shadow:0 8px 24px #283c641f,inset 0 1px 0 #fff;color:#111114;font:inherit;cursor:pointer}.mnu .wide{grid-column:1/-1;min-height:124px!important}.bsn{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}.bsn img{width:64px;height:64px;border-radius:12px;object-fit:cover}.bsn span{flex:1}#pk1 .cm{margin:0}#pk1 .wd{margin-bottom:8px}.mnu button[hidden],#bhp[hidden]{display:none!important}#bhi{width:100%}.mnu i{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--c) 32%,transparent)}.mnu svg{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.mnu b{font-size:15px;font-weight:700;text-align:center}html.nt body .mnu button{background:#ffffff14;border-color:#ffffff24;box-shadow:none;color:#fff}
+.cb{display:block;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;flex:none}.mb .cb{width:30px;height:30px}.ty.pl{background:#007aff;color:#fff;font-size:24px;font-weight:600}.seg.wrap{flex-wrap:wrap}html body .seg.wrap button{flex:1 0 30%}
+.adp{display:block;height:170px;margin:0 auto 6px;border-radius:14px;object-fit:cover;object-position:50% 88%;width:100%;background:#fff}.adp:not([src]){visibility:hidden}.cls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:6px}html body .cl,html body #pk1 .clo{display:grid;justify-items:center;gap:3px;margin:0;padding:6px 2px;min-height:60px;border:2px solid transparent;border-radius:14px;background:#fff;color:#111;font:inherit;font-size:11px;font-weight:500;position:relative;cursor:pointer}.cl.on,.clo.on{border-color:#007aff!important}.cl i,.clo::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0003}.clo::before{outline:2px dashed #007aff88;outline-offset:1px}html body #pk1 .clo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0}html body #pk1 .mir{display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;margin-bottom:7px;text-align:left;border-radius:16px;min-height:56px}.mir b,.mir small{display:block}.mir b{font-size:14.5px}.mir small{font-size:12px;font-weight:500;opacity:.75}#pk1 .two[hidden]{display:none}
+.gh .cp{color:#0062cc;margin-left:auto}html.nt .gh .cp{color:#6db3ff}.gh.nw{border-radius:10px;animation:nw 2s}@keyframes nw{0%,60%{background:#007aff33}}.cpl{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.cpl .p{grid-column:1/-1}html body .cpl button.s{min-height:44px;font-size:13px}#pk1 .dg{margin:8px 0}#pk1 .dz{width:auto}
+/* मंगलसूत्र ऊपर रुका रहता है, नीचे का हिस्सा स्क्रॉल होता है */
+#hh{position:sticky;top:calc(var(--hh,52px) - 24px);z-index:4;height:42svh;min-height:240px;margin:calc(-24px - var(--hg,0px)) calc(50% - 50vw) 10px}#hs{flex:none;height:42svh;min-height:240px}#hs[hidden]{display:none}
+#hd{position:relative;height:100%;overflow:hidden;border-radius:0 0 22px 22px;box-shadow:0 8px 22px #283c6433}#hc{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#si{position:absolute;inset:24px 0 0;width:100%;height:calc(100% - 24px);object-fit:contain;mix-blend-mode:multiply}#hd.rdy #si{visibility:hidden}
+#hl{position:absolute;left:12px;top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}html body #hd #shb,html body #hd #edb{position:static;pointer-events:auto;min-height:44px;padding:0 16px;border-radius:99px;background:#ffffffe6;color:#0062cc;font-size:13.5px;font-weight:700}#hd #edb[hidden]{display:none}#hr{padding:5px 12px;border-radius:16px;background:#ffffffe6;color:#111;pointer-events:none;text-align:left}#hr b{display:block;font-size:24px;line-height:1.1;font-weight:800}#hr b:empty{display:none}#hr span{font-size:12px;font-weight:600}
+html body #hd button{position:absolute;padding:0;border:0;cursor:pointer;font:inherit}html body #hd #pb{left:12px;bottom:12px;width:86px;height:92px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 2px 10px #0004}#hd #pb[hidden]{display:none}#pb img{width:100%;height:100%;object-fit:cover;display:block}#pb span{position:absolute;left:0;right:0;bottom:0;padding:2px 0;background:#000b;color:#fff;font-size:11px;font-weight:700;text-align:center}
+html body #hd #v3{right:12px;bottom:12px;top:auto;width:auto;height:44px;min-height:44px;aspect-ratio:auto;padding:0 14px;border-radius:99px;background:#007aff;color:#fff;font-size:13px;font-weight:700}
+#hz{position:absolute;right:12px;top:34px;display:flex;flex-direction:column;gap:6px}html body #hd #hz button{position:static;width:46px;height:44px;min-height:44px;border-radius:14px;background:#ffffffe6;color:#111;font-size:22px;font-weight:700;touch-action:manipulation}html body #hd #hz button:nth-child(n+3){font-size:12px}#tnb i{display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 1px;box-shadow:inset 0 0 0 1px #0003}#tnb span{display:block;font-size:9.5px;line-height:1.1}#hd{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-height:560px){#hh,#hs{height:46svh;min-height:150px}}
+/* रात मोड: फ़ोटो का रंग असली रहता है, सिर्फ़ पेज गहरा होता है */
+html:root:root:root.nt{--bg:#0f1118;--cd:#1b1f2b;--s2:rgba(255,255,255,.12);--tx:#f4f5f8;--mu:#b3b6c2;--ac:#6db3ff;--bd:rgba(255,255,255,.16);--hl:inset 0 1px 0 rgba(255,255,255,.12);color-scheme:dark}
+html.nt{background:#0f1118}
+html.nt body::before{background:radial-gradient(60% 45% at 85% 4%,#1d3a6b,transparent 70%),radial-gradient(55% 40% at 4% 40%,#4a2340,transparent 70%),#0f1118}
+html.nt body header,html.nt body #bn{background:#1b1f2be6;border-color:#ffffff24}
+html.nt body #ttl,html.nt body #mn{color:#fff}
+html.nt body .card{background:#ffffff14;border-color:#ffffff24}
+html.nt body :is(input:not([type=checkbox]),#s){color:#fff;background-color:#ffffff1c}html.nt body #s{background:#ffffff14;border-color:#6db3ff}
+html.nt body .seg{background:#ffffff1a}html.nt body .seg button{color:#fff}html.nt body .seg button.on{background:#fff;color:#111}
+html.nt body :is(.ch,button.s){background:#ffffff1f;border-color:#ffffff2e;color:#fff}html.nt body .ch.on{background:#007aff;border-color:#007aff}
+html.nt body #bn button{color:#b3b6c2}html.nt body #bn button.on{background:#ffffff26;color:#6db3ff}
+html.nt .dz{background:#ffffff14;color:#fff}html.nt .dz.on{background:#ffffff26;border-color:#6db3ff}html.nt .dz em{color:#8cc4ff}
+html.nt body #vw button.s{background:#fff;color:#111}html.nt #vt{color:#111}html.nt #vm{color:#55555e}
+html.nt #sc{background:#0f1118}html.nt #sf{background:#1b1f2b}html.nt #pk1>div{background:#1b1f2b}html.nt .tips{background:#ffffff14}html.nt .wr{color:#ffc46b}html.nt body #sb textarea{color:#fff;background:#ffffff1c}html.nt body #sb .rd{color:#ff8a80}
+html.nt #lf .ro:last-of-type b{color:#8cc4ff}
+</style>
+</head>
+<body>
+<header><div id="ttl">गठाई रेट</div><button id="mn" aria-label="दिन या रात मोड"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button></header>
+<main>
+<section id="s-scan" hidden>
+<div class="cms" id="pk"></div>
+<ul class="tips"><li>एक ही माला रखो, सफ़ेद या हल्की जगह पर।</li><li>माला सीधी फैलाओ, नीचे से पेच तक पूरी आए।</li><li>गिनती गलत आए तो हर मोती सुधार सकते हो।</li></ul>
+<button class="s wd" id="mf">बिना फ़ोटो के नई माला बनाओ</button>
+<h3 class="hh">मेरे स्कैन</h3>
+<p class="mu" id="sn0">अभी कोई स्कैन नहीं है। ऊपर से पहली माला की फ़ोटो दो।</p>
+<div class="dg" id="scg"></div>
+</section>
+<section id="s-design" hidden>
+<div class="seg" id="vws"><button data-w="0">3D फ़ोटो</button><button data-w="1">असली फ़ोटो</button></div>
+<div class="kcs" id="dk"></div>
+<div class="dg" id="ds"></div>
+</section>
+<section id="s-calc">
+<div id="hh"><div id="hd"><img id="si" alt=""><canvas id="hc"></canvas><div id="hl"><div id="hr" aria-hidden="true"><b></b><span></span></div><button id="shb">शेयर</button><button id="edb">सुधारो</button></div><button id="pb" aria-label="असली फ़ोटो बड़ी करके देखो"><img id="pi" alt="असली फ़ोटो"><span>असली फ़ोटो</span></button><div id="hz" role="group" aria-label="मंगलसूत्र छोटा बड़ा करो"><button data-z=".77" aria-label="मंगलसूत्र बड़ा करो">+</button><button data-z="1.3" aria-label="मंगलसूत्र छोटा करो">−</button><button data-z="0" aria-label="पहले जैसा">पूरा</button><button id="tnb" aria-label="सोने का रंग बदलो"><i></i><span></span></button></div><button id="v3">3D बड़ा करो</button></div></div>
+<p class="er" id="nt1" hidden></p>
+<div class="card tot"><div id="sel"><div class="nmr"><div><b id="sn"></b><span class="mu" id="sm"></span></div><button class="s" id="sed">फ़ोटो और मोती सुधारो</button></div></div><label for="s">साइज़ डालो (इंच)</label><input id="s" inputmode="decimal" autocomplete="off" placeholder="जैसे 18"><div aria-live="polite"><span id="tl"></span><b id="big"></b><span class="mu" id="net"></span></div></div>
+<div id="more">
+<div class="card">
+<label>माला कैसी है</label>
+<div class="two"><button class="s" id="b3">3D डिज़ाइन चुनो</button><button class="s" data-p="f">पूरी चिड़ वाली</button></div>
+</div>
+<div class="card">
+<h3>चिड़</h3>
+<label>कितनी लाइन, एक तरफ़ की</label>
+<div class="seg" id="ls"><button data-l="1">1</button><button data-l="2">2</button><button data-l="3">3</button><button data-l="4">4</button><button data-l="5">5</button><button data-l="6">6</button></div>
+<label>लड़ी किसकी है</label>
+<div class="seg" id="xk"><button data-x="">चिड़</button><button data-x="hy">हाइड्रो 0</button><button data-x="c1">1 mm</button><button data-x="c2">2 mm</button><button data-x="ch">चालू</button></div>
+<label for="cd">एक तरफ़ की 1 लाइन में दाने</label>
+<div class="stp1"><button class="s" data-j="-10">− 10</button><button class="s" data-j="-1">− 1</button><input id="cd" inputmode="numeric"><button class="s" data-j="1">+ 1</button><button class="s" data-j="10">+ 10</button></div>
+<p class="mu ct" style="margin:4px 0 0">दाने बढ़ाओ या घटाओ, साइज़ और रेट साथ बदलेंगे</p>
+</div>
+<div class="card" id="pmc">
+<h3>पेंडल का साइज़</h3>
+<label for="pm" id="pml">पेंडल की चौड़ाई (mm)</label>
+<div class="stp1"><button class="s" data-w="-5">− 5</button><button class="s" data-w="-1">− 1</button><input id="pm" inputmode="decimal"><button class="s" data-w="1">+ 1</button><button class="s" data-w="5">+ 5</button></div>
+<p class="mu ct" id="pmn" style="margin:4px 0 0"></p>
+</div>
+<div class="card">
+<h3>मोती, दोनों तरफ़ मिलाकर</h3>
+<label>टायर किसका है</label>
+<div class="seg" id="ty"><button data-t="t0">हाइड्रो 0</button><button data-t="t1">1 mm</button><button data-t="t2">2 mm</button><button data-t="t3">3 mm</button></div>
+<label for="n">टायर मोती</label><input id="n" inputmode="numeric">
+<div class="two" id="gm"></div>
+<div id="ga"></div>
+<div id="lf"></div>
+</div>
+<div class="card"><label for="q">कितने पीस बनाने हैं</label><input id="q" inputmode="numeric"></div>
+<div class="card"><h3>चिड़ के दाने, 1 पीस</h3><div id="cg"></div></div>
+<div class="card" ><h3>रेट कैसे बना</h3><div id="br"></div></div>
+<div class="card" id="wc"><h3>काली चिड़ का वज़न</h3><div id="wt"></div></div>
+<a class="p" id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp पर भेजो</a>
+</div>
+</section>
+<section id="s-rate" hidden>
+<button class="s" id="rb" style="margin-bottom:8px">‹ मेन्यू</button>
+<div class="card" id="bhp" hidden><label for="bhi">भाव वाला लिंक यहाँ पेस्ट करो, सारे भाव भर जाएँगे</label><input id="bhi" autocomplete="off"><button class="s" id="bhb" style="width:100%;margin-top:8px">भाव भरो</button><p class="mu" id="bhm" role="status"></p></div>
+<div id="rf"></div>
+<button class="s" id="rs" style="width:100%;padding:14px">पुराने रेट वापस लाओ</button>
+</section>
+<section id="s-menu" hidden>
+<div class="mnu">
+<button data-a="scan" style="--c:#0a84ff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="4"/><path d="M10.500 11a2 2 0 0 1 1.500-1"/></svg></i><b>मोती स्कैन करो</b></button>
+<button data-a="edit" style="--c:#ff7a00"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500C6 18 3.500 12 5 4M12 20.500c2.500-1 4.400-2.800 5.600-5"/><path d="M12.500 13.500v-2.800L18.200 5l2.800 2.800-5.700 5.700Z"/></svg></i><b>डिज़ाइन सुधारो</b></button>
+<button data-a="b" style="--c:#e08a00"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="13" r="6.500"/><path d="M7 11a3.500 3.500 0 0 1 2.500-2M19 3v6M16 6h6"/></svg></i><b>नया मोती</b></button>
+<button data-a="x" style="--c:#111827"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-9 6-13 9-13"/><circle cx="4.500" cy="17.500" r="1.700"/><circle cx="6.500" cy="12.500" r="1.700"/><circle cx="9.200" cy="8.200" r="1.700"/><path d="M18 12v7M14.500 15.500h7"/></svg></i><b>नई चिड़</b></button>
+<button data-a="c" style="--c:#d6336c"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c3.500 4.200 5.500 7 5.500 10a5.500 5.500 0 0 1-11 0c0-3 2-5.800 5.500-10Z"/><path d="M9.500 14a2.500 2.500 0 0 0 2.500 2.500"/></svg></i><b>नया रंग</b></button>
+<button data-a="new" style="--c:#0a8f5b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c-1.500 7 0 12 6 15 6-3 7.500-8 6-15"/><path d="M12 7v6M9 10h6"/><circle cx="12" cy="20" r="1.500"/></svg></i><b>नई माला</b></button>
+<button data-a="mine" style="--c:#6d4bd8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.700" cy="6" r="1.200"/><circle cx="4.700" cy="12" r="1.200"/><circle cx="4.700" cy="18" r="1.200"/></svg></i><b>मेरी जोड़ी चीज़ें</b></button>
+<button data-a="rate" style="--c:#007aff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4"/></svg></i><b>रेट बदलो</b></button>
+<button data-a="keep" style="--c:#0a8f5b"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10.500l4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg></i><b>बैकअप</b></button>
+<button data-a="ai" id="aib" hidden style="--c:#6d4bd8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.800 5.200L19 11l-5.200 1.800L12 18l-1.800-5.200L5 11l5.200-1.800ZM18.500 16v4M16.500 18h4"/></svg></i><b>AI चालू करो</b></button>
+</div>
+</section>
+</main>
+<div id="sc" hidden role="dialog" aria-labelledby="sh"><div id="sc1"><h2 id="sh"></h2><button class="s" id="sx">बंद करो</button></div><div id="hs" hidden></div><div id="sb"></div><div id="sf" hidden><b id="fr" aria-live="polite"></b><button class="p" id="fs">सेव करो</button></div></div>
+<div id="pv" hidden role="dialog" aria-label="असली फ़ोटो"><div id="pvb"><img id="pvi" alt="असली फ़ोटो" draggable="false"></div><p id="pvm">दो उंगली से ज़ूम करो, एक से खिसकाओ</p><button class="s" id="pvx">बंद करो</button></div>
+<div id="shs" hidden role="dialog" aria-label="शेयर करो"></div>
+<div id="pk1" hidden role="dialog" aria-label="मोती चुनो"></div>
+<div id="vw" hidden role="dialog" aria-label="3D में देखो"><div id="vs"><canvas id="cv"></canvas></div><b id="vt"></b><button class="s" id="vx">बंद करो</button><div id="vb"><p id="vn" hidden></p><p id="vm"></p><div id="bgs" role="group" aria-label="पीछे का रंग"></div><button class="s" id="vl">मोती वाला हिस्सा</button><button class="s" id="va">पूरी माला</button></div></div>
+<nav id="bn">
+<button data-go="scan"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></i><span>स्कैन</span></button>
+<button data-go="design"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3c-1.5 7 0 12 6 15 6-3 7.500-8 6-15"/><circle cx="12" cy="19.5" r="1.8"/></svg></i><span>डिज़ाइन</span></button>
+<button data-go="calc"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></i><span>रेट</span></button>
+<button data-go="menu"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><path d="M16.750 13.500v6.500M13.500 16.750h6.500"/></svg></i><span>मेन्यू</span></button>
+</nav>
+<script type="module">
+import { D as DS, K as KN } from "./data.js";
+import { setup, natPw } from "./gscan.js";
+import { CU, NAME, ar, list, wear } from "./stuff.js";
+import { setupAdd } from "./add.js";
+import { setupKeep } from "./keep.js";
+import { setupShare } from "./share.js";
+{
+const $ = i => document.getElementById(i), KEY = 'gathai-rate-3', S = [16, 18, 24, 27, 30, 36];
+// शुरू के रेट. p3 = एक पैकेट में 24 इंच, 3 लाइन, पूरी चिड़ वाले पीस; di = 1 इंच की 1 लाइन में दाने
+const D = { m16: '', m18: '', m24: '', m27: '', m30: '', m36: '', pk: '', pg: '', p3: '', di: 21, l3: 2.5, l2: 1.7, lp: .6, t3: '', t3n: 100, t2: '', t2n: 125, pe: '', tf: '', pl: '', ch: '', chd: '', ml: '', t0: '', t0n: 180, t1: '', t1n: 180, l0: 1, l1: 1 };
+let SC = null; KN.sc = 'मेरे स्कैन'; const ALL = () => [...(SC ? SC.list() : []), ...(SC ? DS.map(SC.view) : DS)], PH = d => d.ph ? window.PHOTO ? PHOTO[d.ph] || '' : '/_blob/' + encodeURIComponent(d.ph) : d.k === 'sc' ? '' : 'ph/' + d.c + '.jpg', TH = d => d.th || 'r/' + d.c + '.webp';
+const KINDS = [['hy', 'हाइड्रो (0 नंबर)'], ['c1', '1 mm मोती'], ['c2', '2 mm मोती'], ['ch', 'चालू चिड़']], TY = { t0: 'हाइड्रो (0 नंबर)', t1: '1 mm', t2: '2 mm', t3: '3 mm' }, TOF = { hy: 't0', c1: 't1', c2: 't2' };
+// लड़ी किसी भी मोती की हो सकती है. dpi = 1 इंच में दाने, p100 = 100 दाने का रुपया
+const kn = k => CU.x[k] ? CU.x[k].n : (KINDS.find(x => x[0] === k) || [0, 'चिड़'])[1];
+const dpi = k => CU.x[k] ? CU.x[k].di : k === 'ch' ? num(st.r.chd) : TOF[k] ? 25.4 / (num(st.r['l' + TOF[k][1]]) || 1) : num(st.r.di), p100 = k => CU.x[k] ? CU.x[k].ct ? CU.x[k].rs / CU.x[k].ct * 100 : 0 : k === 'ch' ? num(st.r.ch) : num(st.r[TOF[k] + 'n']) ? num(st.r[TOF[k]]) / num(st.r[TOF[k] + 'n']) * 100 : 0;
+const G = [
+  ['मज़दूरी, 1 पीस (₹)', [...S.map(s => ['m' + s, s + ' इंच']), ['ml', '3 से ऊपर हर लाइन (₹)']]],
+  ['काली चिड़', [['pk', '1 पैकेट का रेट (₹)'], ['pg', '1 पैकेट का वज़न (ग्राम)'], ['p3', '24 इंच, 3 लाइन के पीस'], ['di', '1 इंच की 1 लाइन में दाने']]],
+  ['टायर और मोती की लड़', ['t0', 't1', 't2', 't3'].flatMap(k => [[k, TY[k] + ' की लड़ (₹)'], [k + 'n', TY[k] + ', लड़ में मोती']])],
+  ['पेच, टूट-फूट और प्लस', [['pe', '1 पेच (₹)'], ['tf', 'टूट-फूट, माल पर (%)'], ['pl', 'ऊपर से प्लस, 1 पीस (₹)']]],
+  ['कौन कितनी जगह लेता है', [['l3', '3 mm टायर (mm)'], ['l2', '2 mm मोती (mm)'], ['l1', '1 mm मोती (mm)'], ['l0', 'हाइड्रो (mm)'], ['lp', 'पेच (इंच)']]],
+  ['दूसरी चिड़ के रेट (पता हो तो भरो)', [['ch', 'चालू चिड़, 100 दाने (₹)'], ['chd', 'चालू चिड़, 1 इंच में दाने']]]
+];
+// 3D डिज़ाइन की लिस्ट से लाइन, टायर, गोल्डन मोती और पेंडल निकालो
+const PPD = d => d.pp || (d.k === 'sc' ? [4, 8] : [6, 12]), TLEN = { t0: 1, t1: 1, t2: 1.7, t3: 2.5 }, TX = (z, k) => z ? z * .83 - TLEN[k || 't3'] : 0; // TX = आम साइज़ से अलग टायर की ज़्यादा जगह
+const LEN = (d, c, z) => CU.b[c] ? Math.round(10 * (z || CU.b[c].mm) * ar(CU.b[c])) / 10 : z ? Math.round(10 * (c === 'p' ? (PPD(d)[1] * z / PPD(d)[0]) : c === 'P' ? z * 21 / 8 : c === 'L' ? z * 1.86 : c === 'o' ? z * 1.5 : z)) / 10 : c === 'p' ? PPD(d)[1] : c === 'P' ? 21 : c === 'C' ? 4 : c === 'L' ? Math.round(1.86 * (d.mm || 4)) : (d.mm && (d.mm !== 8 || c === 'c') ? d.mm : 4) * (c === 'o' ? 1.5 : 1);
+const cfgOf = d => {
+  let t = 0, tx = 0; const n = { 4: 0, 6: 0 }, my = {}; for (const [, g, zs] of d.g || []) for (const [i, c] of [...g].entries()) if ('ts'.includes(c)) { t += 2; tx += 2 * TX(zs && zs[i], d.tk); } else if (CU.b[c]) { const l = LEN(d, c, zs && zs[i]), k = c + l; my[k] = my[k] || [l, 0, c]; my[k][1] += 2; } else { const l = LEN(d, c, zs && zs[i]); n[l] = (n[l] || 0) + 2; }
+  if (d.mid) n[18] = 1;
+  const gm = Object.entries(n).map(([k, v]) => [+k, String(v)])  .sort((a, b) => a[0] - b[0]).concat(Object.values(my).map(([l, v, c]) => [l, String(v), c]));
+  return { tx: Math.round(tx * 10) / 10, ln: d.l, n: String(t), pm: d.pen === 'pendal' ? String(d.pw || 32) : '0', kw: d.pen && d.pen !== 'pendal' ? String(natPw(d)) : '', gm, t: d.tk || 't3', k: d.ring ? 'mk' : d.xk !== undefined ? d.xk : d.chalu ? 'ch' : d.x ? (d.h || '').includes('2 mm') ? 'c2' : 'hy' : '' };
+};
+const TLEN_OK = ['t0', 't1', 't2', 't3'];
+let st = { r: { ...D }, s: 24, t: 't3', ln: 3, n: '18', pm: '32', gm: [[4, '16'], [6, '8']], k: '', dc: 'BM04', q: '12', nt: 0 };
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o) st = { ...st, ...o, r: { ...D, ...o.r } }; else { const p = JSON.parse(localStorage.getItem('gathai-rate-2') || localStorage.getItem('gathai-rate-1')); if (p) { const r = { ...p.r }; for (const s of S) delete r['c' + s]; st = { ...st, ...p, r: { ...D, ...r } }; } } } catch (e) {}
+if ('jg' in st) { const o = st.dc && ALL().find(d => d.c === st.dc); if (o) { const c = cfgOf(o); st.pm = c.pm; st.gm = c.gm; } else { st.pm = String(Math.round((parseFloat(st.jg) || 0) * 25.4)); st.gm = [[4, '0'], [6, '0']]; } delete st.jg; }
+if (!TLEN_OK.includes(st.t)) st.t = 't3';
+if (st.vw !== 1) st.vw = 0;
+if (!Array.isArray(st.gm)) st.gm = [[4, '0'], [6, '0']];
+if ('plus' in st) { if (parseFloat(st.plus) > 0) st.r.pl = st.plus; delete st.plus; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const num = v => { const x = parseFloat(String(v).replace(/[०-९]/g, d => d.charCodeAt(0) - 2406).replace(/,/g, '')); return x > 0 ? x : 0; };
+const rs = (x, d = 2) => '₹' + x.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const noR = () => !(num(st.r.pk) && num(st.r.p3) && num(st.r.m24)); // वेबसाइट पर भाव खाली आते हैं
+const known = c => !noR() && (!c.k || c.k !== 'mk' && p100(c.k) > 0 && dpi(c.k) > 0);
+const cost = (s, c = st) => {
+  const r = k => num(st.r[k]), div = (a, b) => b ? a / b : 0;
+  const p = [[c.ln > 3 && r('ml') ? `मज़दूरी (${c.ln} लाइन)` : 'मज़दूरी', lab(s) + Math.max(0, c.ln - 3) * r('ml')], [`${c.k ? kn(c.k) : 'चिड़'} (${chid(s, c).d.toLocaleString('en-IN')} दाने)`, c.k ? chid(s, c).d * p100(c.k) / 100 : r('pk') * pack(s, c)], [`टायर ${TY[c.t]} (${num(c.n)} मोती)`, div(r(c.t), r(c.t + 'n')) * num(c.n)], ['पेच', r('pe')]];
+  for (const [, n, k] of c.gm) { const q = CU.b[k]; if (q && q.kg && num(n)) p.push([`${q.n} (${num(n)} मोती)`, div(q.rs, q.ct) * num(n)]); }
+  if (r('tf')) p.push([`टूट-फूट ${r('tf')}%`, p.slice(1).reduce((a, x) => a + x[1], 0) * r('tf') / 100]);
+  if (r('pl')) p.push(['ऊपर से प्लस', r('pl')]);
+  const net = p.reduce((a, x) => a + x[1], 0);
+  return { p, net, up: Math.ceil(net - 1e-6) };
+};
+const gm = x => x >= 1000 ? (x / 1000).toFixed(2) + ' किलो' : x.toFixed(x < 100 ? 1 : 0) + ' ग्राम';
+// सूची के बीच का साइज़: आगे-पीछे वाले दो साइज़ से हिसाब
+const at = (s, f) => { let i = 0; while (i < S.length - 2 && s > S[i + 1]) i++; const a = S[i], b = S[i + 1]; return f(a) + (f(b) - f(a)) * (s - a) / (b - a); };
+const lab = s => s < S[0] ? num(st.r['m' + S[0]]) : at(s, k => num(st.r['m' + k]));
+// चिड़ का गणित: साइज़ में से बाकी माल की जगह घटाकर, बची लंबाई x दाने x लाइन
+const chid = (s, c = st) => {
+  const r = k => num(st.r[k]), mm = x => x / 25.4;
+  const use = [[`पेंडल (${num(c.pm)} mm)`, mm(num(c.pm))], ...c.gm.map(([l, n, k]) => [`${CU.b[k] ? CU.b[k].n : l + ' mm मोती'} × ${num(n)}`, mm(l * num(n))]), ['पेच', r('lp')], [`टायर (${num(c.n)})`, mm(num(c.n) * r('l' + c.t[1]))], ['टायर के साइज़ का फ़र्क', mm(c.tx || 0)]].filter(x => x[1]);
+  const inch = Math.max(0, s - use.reduce((a, x) => a + x[1], 0));
+  return { use, inch, d: Math.round(inch * dpi(c.k) * c.ln) };
+};
+const full = () => num(st.r.p3) * 24 * num(st.r.di) * 3; // 1 पैकेट में कुल दाने
+const pack = (s, c = st) => full() ? chid(s, c).d / full() : 0;
+// रेट पेज पर टायर, लड़ी, लाइन या साइज़ बदले तो 3D भी वैसी बने
+// कटोरी एक जगह से लटकती है, माला की लंबाई नहीं घेरती: उसका साइज़ (kw) सिर्फ़ 3D में
+const kat = () => { const d = ALL().find(x => x.c === st.dc); return !!d && !!d.pen && d.pen !== 'pendal'; };
+const pwOf = d => { const v = num(d.pen === 'pendal' ? st.pm : st.kw); return d.pen && v >= 8 ? { pw: Math.min(90, v) } : {}; };
+const nowD = d => wear({ ...d, ...pwOf(d), tk: st.t, ...(st.k === 'mk' ? {} : { xk: st.k }), l: st.ln, z: num(st.s) || d.z }), same = d => { const c = cfgOf(d); return c.t === st.t && c.k === st.k && c.ln === st.ln && (!d.pen || (d.pen === 'pendal' ? num(c.pm) === num(st.pm) : !st.kw || num(c.kw) === num(st.kw))); };
+let lk = 0, h3 = null, hx = 0, ht = 0, hk = '', hw = {};
+// ऊपर रुकी हुई जीती-जागती 3D. slot = hh (रेट पेज) या hs (सुधार पेज)
+const hfit = d => { h3.view(d.ring ? 'all' : 'low', true); if (!d.ring && !(d.g || []).length) for (let i = 0; i < 3; i++) h3.view('out', true); };
+async function hold(slot, d, key, o) {
+  hw = o; o.d = d; const H = $('hd'); if (H.parentElement !== $(slot)) $(slot).append(H); $('hs').hidden = slot !== 'hs';
+  $('pb').hidden = !o.src; if (o.src && $('pi').getAttribute('src') !== o.src) $('pi').src = o.src; if (o.pos && $('si').getAttribute('src') !== o.pos && (!hx || o.same)) $('si').src = o.pos; $('si').hidden = !o.pos;
+  $('edb').hidden = slot !== 'hh' || !st.dc; $('hr').hidden = !o.t; $('hr').children[0].textContent = o.t || ''; $('hr').children[1].textContent = o.u || '';
+  clearTimeout(ht); if (hx) return; ht = setTimeout(async () => {
+    try { if (!h3) { const { create, prep, LOOK } = await import('./g3.js'); LOOK.tone = st.tn || 'k22'; await prep(d); if (!h3) { h3 = create($('hc'), { still: true }); new ResizeObserver(() => h3.size()).observe($('hd')); } if (hw !== o) return; }
+      h3.show(d); if (hk !== '=' + key) { hk = '=' + key; hfit(d); } h3.spin(false); H.classList.add('rdy');
+    } catch (e) { hx = 1; $('hc').hidden = true; }
+  }, 70);
+}
+const share = setupShare({ $, tone: () => st.tn || 'k22', bg: () => BG[st.bg || 0].slice(1), use: () => window.claude && window.claude.use ? window.claude.use('downloads') : null });
+$('shb').onclick = () => { const d = hw.d, c = $('hs').hidden ? st.dc : hw.c; share(d, (c || 'Mala') + ', ' + num(d.z) + ' इंच', hw.src, $('shb')); };
+$('edb').onclick = () => $('sed').click();
+// सोने के चार टोन, दबाते जाओ
+const TN = [['k22', '22 कैरेट', '#e2a92f'], ['micro', 'माइक्रो', '#dd9a5c'], ['antique', 'एंटीक', '#7d5524'], ['matte', 'मैट', '#ecc878']];
+const toneSet = k => { const t = TN.find(x => x[0] === k) || TN[0]; st.tn = t[0]; const b = $('tnb'); b.children[0].style.background = t[2]; b.children[1].textContent = t[1]; import('./g3.js').then(m => { m.LOOK.tone = st.tn; if (h3 && !hx && hw.d) { h3.show(hw.d); h3.spin(false); } if (api && !$('vw').hidden && vd) { api.show(vd); api.view('low'); } }).catch(() => {}); save(); };
+$('hz').onclick = e => { const b = e.target.closest('button'); if (!b || !h3 || hx) return; if (b.id === 'tnb') return toneSet(TN[(TN.findIndex(x => x[0] === st.tn) + 1) % 4][0]); +b.dataset.z ? h3.zoom(+b.dataset.z) : hfit(hw.d); };
+// ऊपर वाले हिस्से पर दो उंगली से पूरा पेज बड़ा न हो, सिर्फ़ मंगलसूत्र
+for (const k of ['gesturestart', 'gesturechange', 'touchmove']) $('hd').addEventListener(k, e => e.preventDefault(), { passive: false });
+const holdHome = () => { if (cur !== 'calc' || !$('sc').hidden) return; const s = num(st.s), z = s >= 10 && s <= 40 ? s : 24, ds = ALL().find(d => d.c === st.dc), pm = num(st.pm), ok = known(st) && s === z;
+  hold('hh', ds ? ds.ring ? ds : nowD(ds) : wear({ k: 'sc', z, l: st.ln, mm: 4, tk: st.t, xk: st.k === 'mk' ? '' : st.k, g: [], ...(pm ? { pen: 'pendal', pw: Math.max(8, Math.min(90, pm)) } : {}) }), st.dc, { src: ds && PH(ds), pos: ds && TH(ds), same: ds && same(ds), t: ok ? '₹' + cost(s).up : '', u: s ? s + ' इंच, ' + st.ln + ' लाइन' : '', }); };
+let cur = 'calc';
+const look = d => { clearTimeout(lk); if (!hx || !d || d.ring || same(d) || !SC) return; const id = d.c; lk = setTimeout(async () => { try { const u = await SC.thumb(nowD(d)); if (st.dc === id && !same(d)) $('si').src = u; } catch (e) {} }, 400); };
+// अपनी जोड़ी चिड़ भी "लड़ी किसकी है" में
+const XK0 = [...$('xk').children].map(b => [b.dataset.x, b.textContent]); let xks = '';
+const xkr = () => { const L = [...XK0, ...list('x').map(([c, q]) => [c, q.n])]; if (CU.x[st.k] && !L.some(x => x[0] === st.k)) L.push([st.k, CU.x[st.k].n]); const j = JSON.stringify(L); if (j === xks) return; xks = j; $('xk').textContent = ''; $('xk').classList.toggle('wrap', L.length > 5); for (const [k, n] of L) { const b = document.createElement('button'); b.dataset.x = k; b.textContent = n; $('xk').append(b); } };
+function draw() {
+  save(); document.documentElement.classList.toggle('nt', !!st.nt);
+  const s = num(st.s), ds = ALL().find(d => d.c === st.dc), kn = known(st), ok = s >= 10 && s <= 40 && kn;
+  document.querySelectorAll('.dz').forEach(b => { const d = ALL().find(x => x.c === b.dataset.d), c = cfgOf(d); b.classList.toggle('on', d.c === st.dc); b.querySelector('em').textContent = known(c) ? '₹' + cost(d.z, c).up : 'रेट बाकी'; });
+  xkr(); document.querySelectorAll('#xk button').forEach(b => b.classList.toggle('on', b.dataset.x === st.k)); $('xk').hidden = st.k === 'mk'; document.querySelectorAll('#ty button').forEach(b => b.classList.toggle('on', b.dataset.t === st.t)); document.querySelectorAll('#ls button').forEach(b => b.classList.toggle('on', +b.dataset.l === st.ln)); look(ds); holdHome();
+  $('pml').textContent = kat() ? 'कटोरी की चौड़ाई (mm)' : 'पेंडल की चौड़ाई (mm)'; $('pmn').textContent = kat() ? 'कटोरी लटकती है, इसलिए रेट वही रहेगा, 3D बदलेगी' : 'पेंडल बड़ा होगा तो चिड़ के दाने उतने कम लगेंगे'; if (kat() && !st.kw) { st.kw = cfgOf(ds).kw; $('pm').value = st.kw; }
+  $('sel').hidden = !ds; if (ds) { $('si').alt = ds.c + ' की 3D फ़ोटो'; $('sn').textContent = ds.c + (ds.n ? ', ' + ds.n : ''); $('sm').textContent = KN[ds.k]; }
+  $('more').hidden = !(s >= 10 && s <= 40) || st.k === 'mk'; for (const id of ['br', 'cg', 'lf']) $(id).parentElement.classList.toggle('off', !ok && id !== 'lf'); $('wa').hidden = !ok; $('net').textContent = '';
+  if (!ok) { $('big').textContent = ''; $('tl').textContent = noR() ? 'भाव नहीं भरे हैं। मेन्यू, "रेट बदलो" में भर दो' : !kn ? st.k === 'mk' ? 'माखी की मज़दूरी और 8-0 चिड़ का रेट अभी नहीं पता' : kn(st.k) + (CU.x[st.k] ? ' का भाव बाकी है। मेन्यू, "मेरी जोड़ी चीज़ें" में भर दो' : ' का रेट नहीं पता। मेन्यू, "रेट बदलो" में सबसे नीचे भर दो') : s ? '10 से 40 इंच के बीच का साइज़ डालो' : 'साइज़ लिखते ही रेट यहाँ आएगा'; return; }
+  const c = cost(s), q = Math.floor(num(st.q));
+  const w = num(st.r.pg) * pack(s);
+  $('wc').hidden = !!st.k;
+  $('wt').innerHTML = [['1 पीस में', gm(w)], [q + ' पीस में', gm(w * q)], [q + ' पीस के लिए पैकेट', (q * pack(s)).toFixed(2)]].map(x => `<div class="ro"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const dn = x => Math.round(x).toLocaleString('en-IN') + ' दाने', h = chid(s), i2 = x => x.toFixed(2) + ' इंच', pl = (a, b) => `<div class="ro"><span>${a}</span><b>${b}</b></div>`;
+  if (document.activeElement !== $('cd')) $('cd').value = Math.round(h.d / st.ln / 2);
+  const gt = st.gm.reduce((a, x) => a + num(x[1]), 0);
+  $('lf').innerHTML = pl('टायर + गोल्डन', num(st.n) + ' + ' + gt + ' मोती') + pl('मोती और पेंडल ने जगह ली', i2(s - h.inch)) + pl('चिड़ के लिए जगह बची', i2(h.inch)) + (h.inch ? '' : '<p class="er">मोती साइज़ से ज़्यादा जगह ले रहे हैं, गिनती या साइज़ जाँचो</p>');
+  $('cg').innerHTML = pl('टोटल साइज़', i2(s)) + h.use.map(x => pl('घटाओ: ' + x[0], '− ' + i2(x[1]))).join('') + pl('बची चिड़, दोनों तरफ़ की', i2(h.inch)) + pl('एक तरफ़ की लंबाई', i2(h.inch / 2)) + pl(`एक तरफ़, 1 लाइन (× ${Math.round(dpi(st.k) * 10) / 10} दाने)`, dn(h.d / st.ln / 2)) + pl(`एक तरफ़, ${st.ln} लाइन`, dn(h.d / 2)) + pl(`दोनों तरफ़, ${st.ln * 2} लाइन`, dn(h.d));
+  document.querySelectorAll('#ls button').forEach(b => b.classList.toggle('on', +b.dataset.l === st.ln));
+  $('tl').textContent = `${s} इंच, ${st.ln} लाइन, 1 पीस का रेट`; $('big').textContent = '₹' + c.up; $('net').textContent = `नेट ${rs(c.net)}, पूरे रुपये में ऊपर किया${S.includes(s) ? '' : ' (मज़दूरी का अंदाज़ा)'}`;
+  $('br').innerHTML = c.p.map(x => `<div class="ro"><span>${x[0]}</span><b>${rs(x[1])}</b></div>`).join('') + `<div class="ro"><span>${q} पीस × ₹${c.up}</span><b>${rs(q * c.up, 0)}</b></div>`;
+  document.querySelectorAll('#ty button').forEach(b => b.classList.toggle('on', b.dataset.t === st.t));
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(`गठाई रेट${ds ? ', डिज़ाइन ' + ds.c : ''}, ${s} इंच, ${st.ln} लाइन\n${c.p.map(x => x[0] + ': ' + rs(x[1])).join('\n')}\nनेट: ${rs(c.net)}\n1 पीस: ₹${c.up}\n${q} पीस: ${rs(q * c.up, 0)}${st.k ? '' : `\nचिड़ का वज़न: 1 पीस ${gm(w)}, ${q} पीस ${gm(w * q)}`}`);
+}
+function form() {
+  $('rf').innerHTML = G.map(([h, f]) => `<div class="card"><h3>${h}</h3><div class="two">${f.map(([k, l]) => `<div><label for="${k}">${l}</label><input id="${k}" data-k="${k}" inputmode="decimal"></div>`).join('')}</div></div>`).join('');
+  document.querySelectorAll('[data-k]').forEach(e => e.value = st.r[e.dataset.k]);
+}
+{ const h = document.querySelector('header'), f = () => document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); new ResizeObserver(f).observe(h); f(); }
+function go(v) { cur = v; if (v !== 'calc') { if (h3 && $('sc').hidden) h3.stop(); } else setTimeout(holdHome);
+  for (const x of ['scan', 'design', 'calc', 'rate', 'menu']) $('s-' + x).hidden = x !== v;
+  document.querySelectorAll('#bn button').forEach(b => b.classList.toggle('on', b.dataset.go === (v === 'rate' ? 'menu' : v)));
+  $('ttl').textContent = { scan: 'माला स्कैन', design: 'डिज़ाइन', calc: 'गठाई रेट', rate: 'रेट बदलो', menu: 'मेन्यू' }[v]; scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) go(b.dataset.go);
+  if (b.dataset.w && b.closest('#vws')) { st.vw = +b.dataset.w; strip(); draw(); }
+  if (b.dataset.j) { const di = dpi(st.k), z = Math.round((num(st.s) + b.dataset.j * 2 / di) * 100) / 100; if (di && z >= 10 && z <= 40 && Math.round(chid(num(st.s)).d / st.ln / 2) + +b.dataset.j >= 0) { st.s = String(z); $('s').value = st.s; draw(); } }
+  if (b.dataset.l) { st.ln = +b.dataset.l; draw(); }
+  if (b.dataset.d) { const d = ALL().find(x => x.c === b.dataset.d); Object.assign(st, cfgOf(d), { dc: d.c, s: String(d.z) }); fill(); draw(); go('calc'); }
+  if (b.dataset.c != null) { kind = b.dataset.c; strip(); draw(); }
+  if (b.id === 'b3') go('design');
+  if (b.dataset.m) { st.gm.push([+b.dataset.m, '0']); st.gm.sort((a, c) => a[0] - c[0]); const m = +b.dataset.m; gmRows(); draw(); $('g' + st.gm.findIndex(x => x[0] === m && !x[2])).focus(); }
+  if (b.dataset.n) { const c = b.dataset.n; st.gm.push([LEN({}, c), '0', c]); gmRows(); draw(); $('g' + (st.gm.length - 1)).focus(); }
+  if (b.dataset.p) { Object.assign(st, { tx: 0, n: '0', pm: '0', gm: [[4, '0'], [6, '0']], k: '', dc: '' }); fill(); draw(); }
+  if (b.dataset.x !== undefined && b.closest('#xk')) { st.k = b.dataset.x; draw(); }
+  if (b.closest('#pmc')) { const k = kat() ? 'kw' : 'pm', v = Math.max(k === 'kw' ? 8 : 0, Math.min(90, num(st[k]) + +b.dataset.w)); st[k] = String(v); $('pm').value = st[k]; draw(); return; }
+  if (b.dataset.t) { st.t = b.dataset.t; draw(); }
+});
+document.addEventListener('input', e => { const t = e.target; if (t.id === 'bhi' || t.closest('#sc') || t.closest('#pk1')) return; if (t.id === 'pm') { st[kat() ? 'kw' : 'pm'] = t.value; draw(); return; } if (t.id === 'cd') { seeds(Math.round(num(t.value))); return; } if (t.dataset.g) { st.gm[t.dataset.g][1] = t.value; draw(); return; } if (t.dataset.k) st.r[t.dataset.k] = t.value; else st[t.id] = t.value; draw(); });
+$('mn').onclick = () => { st.nt = st.nt ? 0 : 1; draw(); };
+let sure = 0;
+$('rs').onclick = () => { if (!sure) { sure = 1; $('rs').textContent = 'पक्का? फिर से दबाओ'; setTimeout(() => { sure = 0; $('rs').textContent = 'पुराने रेट वापस लाओ'; }, 3000); return; } st.r = { ...D }; form(); draw(); };
+$('s').onfocus = e => e.target.select();
+const MORE = [2, 3, 5, 8, 10, 12, 21];
+const esc = x => String(x).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const gmRows = () => {
+  $('gm').innerHTML = st.gm.map(([l, , k], i) => `<div><label for="g${i}">${CU.b[k] ? esc(CU.b[k].n) : l + ' mm के गोल्डन मोती'}</label><input id="g${i}" data-g="${i}" inputmode="numeric"></div>`).join('');
+  document.querySelectorAll('[data-g]').forEach(e => e.value = st.gm[e.dataset.g][1]);
+  $('ga').innerHTML = '<span class="mu">और साइज़ जोड़ो:</span>' + MORE.filter(m => !st.gm.some(x => x[0] === m && !x[2])).map(m => `<button class="ch" data-m="${m}">+ ${m} mm</button>`).join('') + list('b').filter(([c]) => !st.gm.some(x => x[2] === c)).map(([c, q]) => `<button class="ch" data-n="${c}">+ ${esc(q.n)}</button>`).join('');
+};
+const fill = () => { gmRows(); for (const i of ['s', 'n', 'q']) $(i).value = st[i]; $('pm').value = kat() ? st.kw : st.pm; };
+fill();
+let kind = '';
+function strip() {
+  document.querySelectorAll('#vws button').forEach(b => b.classList.toggle('on', +b.dataset.w === (st.vw || 0)));
+  $('dk').innerHTML = [['', 'सब'], ...Object.entries(KN).filter(x => x[0] !== 'sc')].map(([k, n]) => `<button class="ch${k === kind ? ' on' : ''}" data-c="${k}">${n}</button>`).join('');
+  const card = d => `<button class="dz" data-d="${d.c}"><img src="${st.vw && PH(d) || TH(d)}" alt="" loading="lazy" width="560" height="760"><b>${d.c}</b><small>${d.z} इंच, ${d.l} लाइन${d.ed ? ', बदला हुआ' : ''}</small><em></em></button>`, sl = SC ? SC.list() : [];
+  $('ds').innerHTML = (SC ? DS.map(SC.view) : DS).filter(d => !kind || d.k === kind).map(card).join('');
+  $('scg').innerHTML = sl.map(card).join(''); $('sn0').hidden = sl.length > 0;
+}
+const BG = [['पिस्ता', '#b9d8cc', '#7fae9d'], ['आसमानी', '#bcd6f0', '#7fa9d6'], ['गुलाबी', '#f3c9d3', '#d893a6'], ['क्रीम', '#f3e6cb', '#d9c08f'], ['मैरून', '#a3405a', '#641a2e'], ['सफ़ेद', '#ffffff', '#e4e9f4']];
+const CLOTH = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="a"><feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 .5 0 0 -.38"/></filter><rect width="220" height="220" filter="url(#a)"/></svg>') + '")';
+const bgSet = i => { st.bg = BG[i] ? i : 0; const [, a, b] = BG[st.bg]; $('hd').style.background = $('vw').style.background = `${CLOTH},radial-gradient(90% 60% at 50% 35%,${a},${b})`; document.querySelectorAll('#bgs button').forEach((x, k) => { x.classList.toggle('on', k === st.bg); x.setAttribute('aria-pressed', k === st.bg); }); save(); };
+$('bgs').innerHTML = BG.map(([n, a, b], i) => `<button data-bg="${i}" aria-label="${n}" title="${n}" style="background:linear-gradient(${a},${b})"></button>`).join('');
+$('bgs').onclick = e => { const b = e.target.closest('button'); if (b) bgSet(+b.dataset.bg); }; bgSet(st.bg || 0);
+// 3D: उसी डिज़ाइन का घूमने वाला मॉडल
+// असली फ़ोटो बड़ी: दो उंगली से ज़ूम, एक से खिसकाओ, दो बार दबाओ तो पास
+let pz = [1, 0, 0], pf = null, pt0 = 0; const pp = new Map(), pset = () => { const W = innerWidth / 2 * pz[0], H = innerHeight / 2 * pz[0]; pz[1] = Math.max(-W, Math.min(W, pz[1])); pz[2] = Math.max(-H, Math.min(H, pz[2])); if (pz[0] <= 1) pz = [1, 0, 0]; $('pvi').style.transform = `translate(${pz[1]}px,${pz[2]}px) scale(${pz[0]})`; };
+const pzoom = (k, x, y) => { const n = Math.max(1, Math.min(8, pz[0] * k)), r = n / pz[0], cx = x - innerWidth / 2, cy = y - innerHeight / 2; pz = [n, cx - (cx - pz[1]) * r, cy - (cy - pz[2]) * r]; pset(); };
+function openP(src, from) { pf = from; pp.clear(); pz = [1, 0, 0]; pset(); $('pvi').src = src; $('pv').hidden = false; $('pvx').focus(); }
+const shutP = () => { if ($('pv').hidden) return; $('pv').hidden = true; if (pf && pf.isConnected) pf.focus({ preventScroll: true }); };
+{ const b = $('pvb'); b.onpointerdown = e => { b.setPointerCapture(e.pointerId); pp.set(e.pointerId, [e.clientX, e.clientY]); if (pp.size === 1) { const n = performance.now(); if (n - pt0 < 300) { pz[0] > 1.2 ? (pz = [1, 0, 0], pset()) : pzoom(3, e.clientX, e.clientY); pt0 = 0; } else pt0 = n; } else pt0 = 0; };
+  b.onpointermove = e => { const p = pp.get(e.pointerId); if (!p) return; const A = [...pp.values()].map(x => [...x]); p[0] = e.clientX; p[1] = e.clientY; const B = [...pp.values()]; if (B.length === 1) { pz[1] += B[0][0] - A[0][0]; pz[2] += B[0][1] - A[0][1]; pset(); } else { const h = q => Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]) || 1, m = q => [(q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2], a = m(A), c = m(B); pz[1] += c[0] - a[0]; pz[2] += c[1] - a[1]; pzoom(h(B) / h(A), c[0], c[1]); } };
+  b.onpointerup = b.onpointercancel = e => pp.delete(e.pointerId); b.onwheel = e => { e.preventDefault(); pzoom(Math.exp(-e.deltaY * .002), e.clientX, e.clientY); }; }
+$('pvx').onclick = shutP; addEventListener('keydown', e => { if (e.key === 'Escape') shutP(); });
+let api = null, vd = null;
+let bk = null;
+$('v3').onclick = () => { if (hw.open) return hw.open(); const d = ALL().find(x => x.c === st.dc); if (d) open3(d.ring ? d : nowD(d), d.c); else open3(hw.d, 'पूरी चिड़ वाली'); };
+// note = माला में क्या लगा है, from = बंद करने पर जहाँ लौटना है
+async function open3(d, t, note, from) {
+  vd = d; bk = from || $('v3'); $('vn').hidden = !note; $('vn').textContent = note || '';
+  $('vw').hidden = false; $('vt').textContent = t; $('vm').textContent = '3D खुल रहा है…'; $('vx').focus();
+  try {
+    if (!api) { const { create } = await import('./g3.js'); api = create($('cv'), { still: matchMedia('(prefers-reduced-motion:reduce)').matches }); }
+    if ($('vw').hidden) return;
+    api.show(d); api.view(d.ring ? 'all' : 'low', true); api.spin(true); $('vm').textContent = 'उंगली से घुमाओ, दो उंगली से ज़ूम करो';
+  } catch (e) { $('vm').textContent = 'इस फ़ोन में 3D नहीं खुला'; }
+}
+const shut = () => { if ($('vw').hidden) return; $('vw').hidden = true; if (api) api.stop(); if (bk && bk.isConnected) bk.focus({ preventScroll: true }); };
+$('vx').onclick = shut; addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+$('va').onclick = () => api && api.view('all'); $('vl').onclick = () => api && api.view('low');
+addEventListener('resize', () => { if (api && !$('vw').hidden) api.size(); });
+const seeds = n => { const c = chid(num(st.s)), di = dpi(st.k), used = c.use.reduce((a, x) => a + x[1], 0); if (!(n >= 0) || !di) return; const z = Math.round((used + n * 2 / di) * 100) / 100; if (z < 10 || z > 40) return; st.s = String(z); $('s').value = st.s; draw(); };
+const pickD = d => { Object.assign(st, cfgOf(d), { dc: d.c, s: String(d.z) }); fill(); };
+SC = setup({ $, open3, photo: openP, hold: (d, key, o) => hold('hs', d, key, o), release: () => { $('hs').hidden = true; if (h3) h3.stop(); holdHome(); },  base: DS, dim: d => { const c = cfgOf({ ...d, g: [] }), r = k => num(st.r[k]); return { di: c.k !== 'mk' && dpi(c.k) || r('di') || 21, fix: num(c.pm) / 25.4 + r('lp') + (d.mid ? 18 / 25.4 : 0), bead: (x, z) => ('ts'.includes(x) ? r('l' + (d.tk || 't3')[1]) + TX(z, d.tk) : LEN(d, x, z)) / 25.4 }; }, form: (...a) => AD.form(...a), redraw: () => { strip(); if (!document.activeElement || !document.activeElement.dataset.g) gmRows(); draw(); }, rate: d => {
+  const c = cfgOf(d), n = chid(d.z, c); return { kind: c.k ? kn(c.k) : 'चिड़, करीब', dane: !known(c) ? 'रेट बाकी' : n.d.toLocaleString('en-IN') + ' दाने', text: known(c) ? 'रेट ₹' + cost(d.z, c).up : 'इस चिड़ का रेट बाकी है' };
+}, choose: (d, note) => { if (d) pickD(d); else st.dc = ''; $('nt1').hidden = !note; $('nt1').textContent = note || ''; strip(); draw(); go('calc'); } });
+$('pk').append(...SC.picks()); $('mf').onclick = () => SC.manual(); $('sed').onclick = () => { const d = ALL().find(x => x.c === st.dc); if (d) SC.fix(d, PH(d)); };
+$('pb').onclick = () => openP($('pi').src, $('pb'));
+// मेन्यू: नई चीज़ें जोड़ना
+const AD = setupAdd({ $, thumb: SC.thumb, use: k => { const d = ALL().find(x => x.c === st.dc); return k === 'x' ? { t: 'इस चिड़ का रेट और 3D देखो', f: c => { if (st.k === 'mk') return go('design'); st.k = c; draw(); go('calc'); } } : d && !d.ring ? { t: d.c + ' में लगाओ', f: () => SC.fix(d, PH(d)) } : { t: 'डिज़ाइन चुनो और लगाओ', f: () => go('design') }; } });
+$('s-menu').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a; if (a === 'rate') go('rate'); else if (a === 'new') SC.manual(); else if (a === 'mine') AD.mine(); else if (a === 'scan') AD.scan(); else if (a === 'edit') edits(); else if (a === 'keep') KP.backup(); else if (a === 'ai') KP.ai(); else AD.form(a); };
+// सेव हो चुकी माला फिर से खोलो
+const edits = () => { const P = $('pk1'), c = document.createElement('div'), p = document.createElement('p'), g = document.createElement('div'), x = document.createElement('button'); p.textContent = 'कौन सी माला सुधारनी है?'; g.className = 'dg'; const A = ALL(); A.sort((a, b) => (b.c === st.dc) - (a.c === st.dc));
+  for (const d of A) { const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), t = document.createElement('small'); b.className = 'dz'; b.type = 'button'; i.src = TH(d); i.alt = ''; i.loading = 'lazy'; i.width = 560; i.height = 760; n.textContent = d.c; t.textContent = d.c === st.dc ? 'अभी खुली है' : d.z + ' इंच' + (d.ed ? ', बदला हुआ' : ''); b.append(i, n, t); b.onclick = () => { P.hidden = true; SC.fix(d, PH(d)); }; g.append(b); }
+  x.className = 's wd'; x.type = 'button'; x.textContent = 'बंद करो'; x.onclick = () => { P.hidden = true; }; c.append(p, g, x); P.textContent = ''; P.append(c); P.hidden = false; P.onclick = e => { if (e.target === P) P.hidden = true; }; };
+const KP = setupKeep({ $, use: () => window.claude && window.claude.use ? window.claude.use('downloads') : null });
+if (window.GWEB) { $('aib').hidden = $('bhp').hidden = false; $('rs').hidden = true; addEventListener('photos', () => { strip(); draw(); }); $('bhb').onclick = () => { if (window.takeRates($('bhi').value)) location.reload(); else { $('bhm').className = 'er'; $('bhm').textContent = 'ये भाव वाला लिंक नहीं है, पूरा कॉपी करके डालो।'; } }; }
+$('rb').onclick = () => go('menu');
+strip(); form(); draw(); go('calc'); toneSet(st.tn);
+}
+</script>
+</body>
+</html>
